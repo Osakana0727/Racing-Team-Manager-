@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.12.0 -->
+<!-- レーシングチームマネージャー ver 1.12.1 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.12.0">
+<meta name="version" content="1.12.1">
 <meta name="build" content="20261127-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -3972,7 +3972,7 @@ body.career.pcRace .dock .pcMenu .pmTg{display:flex!important;justify-content:sp
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.12.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.12.1</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -7605,12 +7605,12 @@ const wingTeamName = t => {
   const n = String(t.name || '').trim(), first = n.split(/[・\s]/)[0] || n;
   if(/^[\x20-\x7e]+$/.test(first)) return first.toUpperCase();   // 英字の名前
   const core = first.replace(/[A-Za-z.]+$/, '');                // 「ブロッサムGP」の GP などは外す
-  return WING_EN[core] || WING_EN[first] || kanaEn(core || first) || (palOf(t)[1] || '');
+  return WING_EN[core] || WING_EN[first] || kanaEn(core || first) || '';
 };
 function carBrandOf(teamId){
   if(typeof career === 'undefined' || !career || teamId == null) return null;
   const t = teamOf(teamId); if(!t) return null;
-  const P = palOf(t), short = P[1] || t.short || '';
+  const P = palOf(t), short = P[1] || '';
   if(t.id === career.team){
     const T = career.title && career.title.on ? career.title : null, sp = career.sponsor;
     return { cover: T && SP_IMG[T.co] ? SP_IMG[T.co] : teamLogoImg(t), side: sp && SP_IMG[sp.name] ? SP_IMG[sp.name] : null,
@@ -16611,7 +16611,7 @@ function ivDeclSettle(order, myCars){
 }
 function ivHeadline(v){
   const me = myTeam(), main = v.ans.find(a => a.res === 'decl') || v.ans.find(a => a.res !== 'nc') || v.ans[0];
-  return `${me.short || me.name}代表、${main ? main.hl : 'ノーコメント'}`;
+  return `${okShort(me.short) || me.name}代表、${main ? main.hl : 'ノーコメント'}`;
 }
 function ivPopupHtml(v){
   const done = v.ans.length >= v.qs.length, q = v.qs[Math.min(v.ans.length, v.qs.length - 1)], me = myTeam();
@@ -18764,6 +18764,8 @@ let career = lsGet(LS_CAREER, null);
   const fix = nm => { const k = String(nm || '').replace(/\s*GP$/, ''); return GP_OLD[k] ? GP_OLD[k] + 'GP' : nm; };
   if(career){ (career.calendar || []).forEach(r => r.name = fix(r.name)); (career.raceLog || []).forEach(r => r.name = fix(r.name)); if(career.last) career.last.name = fix(career.last.name); lsSet(LS_CAREER, career); } }
 if(career && (!career.teams || !career.calendar)) career = null;
+// 色の名前から来た英字3文字の略称（PNKなど）を消す（2026-11-29）
+if(career){ const PC = new Set(PALETTE.map(p => p[1])); let ch = false; career.teams.forEach(t => { if(t.short && PC.has(t.short)){ delete t.short; ch = true; } }); if(career.sister && career.sister.orig && PC.has(career.sister.orig.short)){ career.sister.orig.short = null; ch = true; } if(ch) lsSet(LS_CAREER, career); }
 /* 成長システムより前に作ったキャリアのドライバーに、年齢と伸びしろを付ける */
 if(career){ Object.values(career.drivers).forEach(d => { if(d.st && d.age == null) setAgePot(d, ageFor(ovr(d))); if(d.st && !d.gt) d.gt = pickGT(d.age, ovr(d)); }); lsSet(LS_CAREER, career); }   // 成長タイプより前のキャリアにもタイプを付ける
 if(career){ Object.values(career.drivers).forEach(d => { if(d.st && !d.rabRolled) rollRab(d); }); lsSet(LS_CAREER, career); }
@@ -18908,7 +18910,12 @@ let armed = { key: '', until: 0 };     // 2回押して確定する操作（画�
 const saveCareer = () => { if(career) lsSet(LS_CAREER, career); };
 const teamOf = id => career.teams.find(t => t.id === id);
 const myTeam = () => teamOf(career.team);
-const palOf = t => t.col ? [t.col, t.short || '', t.col2] : PALETTE[t.pal % PALETTE.length];
+/* チームの略称（2026-11-29）：色の名前から来た英字3文字（PNK・REDなど）や、身売りで付いた英字3文字は使わない。
+   palOf の2番目（略称）は、自分で付けた略称だけを返す（なければ空） */
+let BAD_SHORT = null;
+const badShort = s => { if(!s) return true; if(!BAD_SHORT){ BAD_SHORT = new Set(PALETTE.map(p => p[1])); try{ [...TAKE_BUY, ...TAKE_TITLE, ...TAKE_MAKER].forEach(x => BAD_SHORT.add(x.s)); }catch(e){ BAD_SHORT = null; return PALETTE.some(p => p[1] === s); } } return BAD_SHORT.has(s); };
+const okShort = s => badShort(s) ? '' : s;
+const palOf = t => { const P0 = PALETTE[(t.pal || 0) % PALETTE.length]; return t.col ? [t.col, okShort(t.short), t.col2] : [P0[0], okShort(t.short), P0[2]]; };
 /* 本部の見た目（2026-11 UI改善）：チームカラーから、ヘッダーのグラデーション・白文字を載せられる濃さのアクセントを作る */
 const hexRGB = c => { const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '').trim()); if(!m) return [128, 128, 128]; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const hexMix = (a, b, t) => { const A = hexRGB(a), B = hexRGB(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v)*t).toString(16).padStart(2, '0')).join(''); };
@@ -20885,7 +20892,7 @@ function titleMakeOffer(renew){
 }
 // 名前・カラーを変える／戻す
 function titleApplyBrand(t, o){
-  const base = t.tbase || t.name, short = palOf(t)[1] || t.short || null;
+  const base = t.tbase || t.name, short = palOf(t)[1] || null;
   takeApplyBrand(t, { name: `${o.brand}・${base}`, short, logo: t.logo || null, col: o.col, col2: o.col2 }, base);
 }
 function titleEnd(why){
@@ -20970,7 +20977,7 @@ function titleCardHtml(){
   if(!o && !T) return '';
   const sw = (a, b) => `<span class="tkSw" style="background:linear-gradient(135deg,${a} 58%,${b} 58%)"></span>`;
   if(o){
-    const base = me.tbase || (T && T.prev ? T.prev.name : me.name), newT = { ...me, name: `${o.brand}・${base}`, col: o.col, col2: o.col2, short: palOf(me)[1] || me.short };
+    const base = me.tbase || (T && T.prev ? T.prev.name : me.name), newT = { ...me, name: `${o.brand}・${base}`, col: o.col, col2: o.col2, short: palOf(me)[1] || undefined };
     return `<div class="sec spSec ttlSec"><h2><span class="spHd">${sponsorLogo(o.co, 26)}</span><span class="kick spTier ttlTag">${o.renew ? 'タイトルスポンサー：継続の提案' : 'タイトルスポンサーの提案'}</span></h2>
       ${o.renew ? '' : `<div class="tkBr"><span class="tkT">${teamLogo(me, 26)}<span><b>${esc(me.name)}</b>${sw(palOf(me)[0], palOf(me)[2])}</span></span><span class="tkArr">→</span><span class="tkT">${teamLogo(newT, 26)}<span><b>${esc(newT.name)}</b>${sw(o.col, o.col2)}</span></span></div>`}
       <div class="spTiles" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px"><div><small>契約金</small><b class="num">${money(o.bonus)}</b></div><div><small>毎戦</small><b class="num">${money(o.base)}</b></div><div><small>期間</small><b>${o.years}シーズン</b></div><div><small>目標（期間中に）</small><b>${o.goal}位以上</b></div></div>
@@ -21577,7 +21584,7 @@ function renderSponsorPick(msg){
     <div class="ofSteps">${OFF_STEPS.map((x, j) => `<span class="ofDot${j < fi ? ' done' : j === fi ? ' on' : ''}"><i class="num">${j + 1}</i><small>${x.s}</small></span>`).join('')}</div><h2 class="ofTitle">${fi + 1}. ${OFF_STEPS[fi].n}</h2></div>` : '';
   el.innerHTML = `${flowHead}
   <div class="hqTop">
-    <div class="hqTeam">${teamLogo(me, 40)}<div style="min-width:0"><small>TEAM PRINCIPAL${me.short ? ` · ${esc(me.short)}` : ''}</small><b>${esc(me.name)}</b></div></div>
+    <div class="hqTeam">${teamLogo(me, 40)}<div style="min-width:0"><small>TEAM PRINCIPAL${okShort(me.short) ? ` · ${esc(me.short)}` : ''}</small><b>${esc(me.name)}</b></div></div>
     <div class="hqMoney"><div><span class="kick">資金</span><b class="${career.money < 0 ? 'lossT' : ''}">${money(career.money)}</b></div></div>
   </div>
   <div class="sec spPick spGate">
@@ -23756,7 +23763,7 @@ function renderHQView(msg){
             ${cBtn('signd' + code + slot, `data-signd="${code}" data-slot="${slot}"`, `${c}はリザーブへ`, why || `${c}の契約はそのまま・チーム愛 −${demoteLove(career.drivers[c])}`, can && !inProgress && !why, 'ghost')}</div>`; }).join('');
         const rf = r1(d.sal*SIGN_K), rsal = r1(Math.max(0.2, d.sal*conMult(d.age, signYrs))), rs = resList(me), ok = career.money >= rf && !inProgress;
         const resRow = `<div class="mkRow"><span class="mkWho"><b>リザーブ</b><small>${money(pr(rsal))}/戦・契約金 ${money(rf)}</small></span>${rs.length < MAX_RES ? cBtn('signr' + code, `data-signr="${code}"`, rs.length ? '2人目のリザーブに' : 'リザーブにする', '', ok, 'ghost') : rs.map(rc => cBtn('signr' + code + rc, `data-signr="${code}" data-rout="${rc}"`, `${rc}と入れ替え`, `リザーブの${rc}と入れ替え`, ok, 'ghost')).join('')}</div>`;
-        const sisRow = sisTeam() ? (() => { const S = sisTeam(); return `<div class="mkRow"><span class="mkWho"><b>${esc(S.short || S.name)}</b><small>セカンドチーム（費用は姉妹チーム）</small></span>${S.drivers.map((c, slot) => isLoan(c) ? '' : cBtn('sissign' + code + slot, `data-sissign="${code}:${slot}"`, `${c}と交代`, '', !inProgress, 'ghost')).join('')}</div>`; })() : '';
+        const sisRow = sisTeam() ? (() => { const S = sisTeam(); return `<div class="mkRow"><span class="mkWho"><b>${esc(okShort(S.short) || S.name)}</b><small>セカンドチーム（費用は姉妹チーム）</small></span>${S.drivers.map((c, slot) => isLoan(c) ? '' : cBtn('sissign' + code + slot, `data-sissign="${code}:${slot}"`, `${c}と交代`, '', !inProgress, 'ghost')).join('')}</div>`; })() : '';
         const acts = !open ? `<button type="button" class="b sm go mkOpen" data-mkopen="${code}" ${inProgress ? 'disabled' : ''}>契約する<i>▾</i></button>`
           : `<div class="mkPanel"><div class="mkHead"><b>契約年数</b>${yrsSeg(y => Math.max(0.2, d.sal*conMult(d.age, y)))}<span class="${can ? '' : 'bad'}">契約金 ${money(fee)}</span><button type="button" class="b sm ghost mkClose" data-mkopen="${code}" aria-label="閉じる">×</button></div>${regRows}<p class="mkWhat"><b>放出</b>：外した選手は移籍市場へ移り、年俸の支払いは終わります（戻すには契約し直し）。<b>リザーブへ</b>：契約と年俸はそのまま控えに回り、チーム愛が下がります（${me.drivers.map(c => `${c} −${demoteLove(career.drivers[c])}`).join('・')}。強い選手ほど大きく下がる）。</p>${sisRow}${resRow}</div>`;
         return `<div class="dCard faCard">
@@ -23866,7 +23873,7 @@ function renderHQView(msg){
   el.innerHTML = `
     ${(() => { const P = popOf(me), pd = career.last && career.last.pop ? career.last.pop.d : 0, ln = career.loan && career.loan.bal > 0 ? career.loan.bal : 0;
       return `<div class="hqHero${hqTab === 'ov' ? '' : ' sm'}" id="hqHero">
-      <div class="hhTop">${teamLogo(me, 56)}<div class="hhName"><span class="kick">TEAM PRINCIPAL${me.short ? ` · ${esc(me.short)}` : ''}</span><b>${esc(me.name)}</b><small>${SY(career.season)}年シーズン ・ ${seasonOver ? '全戦終了' : `第${career.round + 1}戦 / ${career.calendar.length}戦`}</small></div>${hqTab === 'ov' ? '<canvas class="hhCar" id="hhCar" aria-hidden="true"></canvas>' : ''}</div>
+      <div class="hhTop">${teamLogo(me, 56)}<div class="hhName"><span class="kick">TEAM PRINCIPAL${okShort(me.short) ? ` · ${esc(me.short)}` : ''}</span><b>${esc(me.name)}</b><small>${SY(career.season)}年シーズン ・ ${seasonOver ? '全戦終了' : `第${career.round + 1}戦 / ${career.calendar.length}戦`}</small></div>${hqTab === 'ov' ? '<canvas class="hhCar" id="hhCar" aria-hidden="true"></canvas>' : ''}</div>
       <div class="hhTiles">
         <div class="hht"><span>選手権</span><b class="num">P${myPos}</b><small>${career.cpts[me.id] || 0} pt</small></div>
         <div class="hht"><span>資金</span><b class="num ${career.money < 0 ? 'neg' : ''}">${money(career.money)}</b><small>${ln ? `融資 ${money(ln)}` : '融資なし'}</small></div>
@@ -28192,7 +28199,7 @@ let TAKE_CODES = null;
 function tShortOwn(t){
   if(!t || !t.short || !career) return false;
   if(!TAKE_CODES) TAKE_CODES = new Set([...TAKE_BUY, ...TAKE_TITLE, ...TAKE_MAKER].map(x => x.s));
-  if(TAKE_CODES.has(t.short)) return false;
+  if(TAKE_CODES.has(t.short) || badShort(t.short)) return false;
   return t.id === career.team || !!(career.sister && t.id === career.sister.id);
 }
 const tShort = t => t ? (tShortOwn(t) ? t.short : String(t.name).split(/[・ ]/)[0]) : '—';
@@ -29346,7 +29353,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.12.0';
+const APP_VER = '1.12.1';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -29386,6 +29393,11 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){} updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.12.1', items: [
+    ['チーム', [
+      'チームの色の名前から来る英字3文字の略称（ブロッサムGPの「PNK」など）を使わないように。タイトルスポンサーや身売りのあとに表示されることがあった',
+    ]],
+  ] },
   { v: '1.12.0', items: [
     ['レース', [
       'スマホの決勝画面の上部を、周回数・天気予報（5周先まで）・路面温度・コンディションをまとめた1本の帯に。雨は傘のマークで表示',
