@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.12.1 -->
+<!-- レーシングチームマネージャー ver 1.12.2 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.12.1">
+<meta name="version" content="1.12.2">
 <meta name="build" content="20261127-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -3972,7 +3972,7 @@ body.career.pcRace .dock .pcMenu .pmTg{display:flex!important;justify-content:sp
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.12.1</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.12.2</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -12412,15 +12412,24 @@ function stepCar(c, dt){
   if(c.inPit && T.pit.P){ const pp = pitPos(T, best); c.lat = (pitOff(T, best) + (c.x - pp[0])*pp[2] + (c.y - pp[1])*pp[3])*pitSide(T); }   // ピットレーンからのずれで表す
   c.off = Math.abs(c.lat) > half + (onCurb(T, best) ? CURB_OFF : 0);   // 縁石の上はコース内
   if(c.inPit) c.off = false;
+  // 動けなくなったかの判定（2026-11-29）：速さが0でなくても、車どうしが重なって押し合い、位置がほとんど変わらないことがある（ハンガリーGPなど）。
+  // 2.5秒のあいだに1.5も進んでいなければ「止まっている」とみなす
+  { const mc = c.mvChk; if(!mc || Math.hypot(c.x - mc.x, c.y - mc.y) > 1.5){ c.mvChk = { x: c.x, y: c.y, t: race.t }; } }
+  const noMove = c.mvChk && race.t - c.mvChk.t > 2.5 && race.state === 'racing' && !race.paused;
+  // 安全策：ピットの入口の手前・出た直後（ピット側の白線ぎわ）で、ほかの車と重なって動けなくなったときは、コースに沿って少し先へ進める
+  if(!c.inPit && noMove && !c.out && !c.parked && !c.redParked && !c.gridding && !race.red && !race.form && c.finish === null && (c.pitReq || c.exitHoldTo) && race.t > 5){
+    const j = (best + Math.max(1, Math.round(22/T.sp))) % N, q = T.pts[j], lat = clamp(c.lat ?? 0, -half + 3, half - 3);
+    c.x = q.x + q.nx*lat; c.y = q.y + q.ny*lat; c.h = q.a; c.v = Math.max(c.v, 60); c.lane = lat; c.mvChk = null; c.pitUnstuck = (c.pitUnstuck || 0) + 1;
+  }
   // 安全策：作業を終えた車がピットレーンで止まったまま動けなくなったら（1.2秒）、レーンに沿って少し先（約25）へ進めて走り出させる
-  if(c.inPit && c.served && !race.red && !c.redSpot && race.t > (c.stopUntil || 0) + 0.5 && c.v < 2){
+  if(c.inPit && c.served && !race.red && !c.redSpot && race.t > (c.stopUntil || 0) + 0.5 && (c.v < 2 || noMove)){
     c.pitStuck = (c.pitStuck || 0) + dt;
     if(c.pitStuck > 1.2){
       const j = (best + Math.max(1, Math.round(25/T.sp))) % N, j2 = (j + 1) % N, P = pitPos(T, j), P2 = pitPos(T, j2);
       c.x = P[0]; c.y = P[1]; c.h = Math.atan2(P2[1] - P[1], P2[0] - P[0]); c.v = Math.max(c.v, PIT_LIM*0.7);
       c.lane = pitOff(T, j)*pitSide(T); c.pitStuck = 0; c.pitUnstuck = (c.pitUnstuck || 0) + 1;
     }
-  } else if(c.inPit && !c.served && !race.red && !c.redSpot && !c.postIn && c.v < 2 && race.t > (c.stopUntil || 0) + 0.5 && c.boxIdx != null){
+  } else if(c.inPit && !c.served && !race.red && !c.redSpot && !c.postIn && (c.v < 2 || noMove) && race.t > (c.stopUntil || 0) + 0.5 && c.boxIdx != null){
     // 安全策：作業の前に、ピットレーンの途中（自分の停止位置の手前）で止まったまま動けなくなったとき（ダブルスタックの待ちなど）
     c.pitStuck = (c.pitStuck || 0) + dt;
     if(c.pitStuck > 1.2){
@@ -24033,7 +24042,7 @@ function renderHQView(msg){
   });
   el.querySelectorAll('details[data-fold]').forEach(d => d.addEventListener('toggle', () => { d.open ? hqOpen.add(d.dataset.fold) : hqOpen.delete(d.dataset.fold); }));
   const ns = $('#nextSeason'); if(ns) ns.onclick = nextSeason;
-  if(hqView !== 'new'){ showAwakenFx(); showBreakFx(); setTimeout(() => { try{ showCampAsk(); }catch(e){} }, 500); }   // オフシーズン：合宿のポップアップ
+  if(hqView !== 'new'){ showAwakenFx(); showBreakFx(); }   // 合宿の案内のポップアップは廃止（オフシーズンの流れの「合宿」の画面で決める・2026-11-29）
   if($('#saveIO')) $('#saveIO').onclick = openSaveIO;
 
 }
@@ -29353,7 +29362,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.12.1';
+const APP_VER = '1.12.2';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -29393,6 +29402,14 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){} updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.12.2', items: [
+    ['レース', [
+      'ピットレーンやピットの入口・出口で、マシンどうしが重なって動けなくなることがあったのを修正',
+    ]],
+    ['オフシーズン', [
+      'トレーニング合宿の案内のポップアップを廃止（オフシーズンの「合宿」の画面で決める）',
+    ]],
+  ] },
   { v: '1.12.1', items: [
     ['チーム', [
       'チームの色の名前から来る英字3文字の略称（ブロッサムGPの「PNK」など）を使わないように。タイトルスポンサーや身売りのあとに表示されることがあった',
