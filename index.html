@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.14.0 -->
+<!-- レーシングチームマネージャー ver 1.14.1 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,8 +29,8 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.14.0">
-<meta name="build" content="20261208-1">
+<meta name="version" content="1.14.1">
+<meta name="build" content="20261208-2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4233,7 +4233,7 @@ body.career.pcRace .dock .pcMenu .pmTg{display:flex!important;justify-content:sp
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.14.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.14.1</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -14851,6 +14851,7 @@ function gridPenAfterRace(){
     if(c.dtPen){ gridPenAdd(c, GP_DROP.dt, '未消化のドライブスルー'); c.dtPen = null; }
   }
   const L = race.gpen || [], next = career.round + 1;
+  race.gpen = [];                                           // 渡したら空にする（以前は空にしておらず、同じ降格が毎戦くり返し記事になり、降格もくり返されていた・2026-12）
   if(!L.length) return [];
   if(next >= career.calendar.length) return L.map(x => ({ ...x, void: true }));   // シーズン最終戦：消える
   career.gridPen = (career.gridPen || []).filter(x => x.s === career.season && x.r >= next);
@@ -16224,7 +16225,7 @@ function setSetupLocked(lock){
 }
 
 function startRace(){
-  race.skipped = false;                                     // スキップしたレースの印（チームラジオのSEを鳴らさない）は、新しいレースで消す
+  race.skipped = false; race.gpen = [];                     // 前のレースのグリッド降格の記録を持ち越さない                                     // スキップしたレースの印（チームラジオのSEを鳴らさない）は、新しいレースで消す
   for(const k in UI_EL) delete UI_EL[k];                    // 設定の要素を覚え直す（画面が作り直されていても古い要素を読まないように）
   if(careerRace && (!track || !race.cars.length) && !ensureRaceReady('start')) return;   // グリッドが空：作り直してからスタート
   if(!track) return;
@@ -31790,7 +31791,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.14.0';
+const APP_VER = '1.14.1';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -31830,6 +31831,11 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){} updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.14.1', items: [
+    ['不具合の修正', [
+      '一度「次戦グリッド降格」になったドライバーの記事が毎戦出続け、降格も毎戦くり返されていた不具合を修正'
+    ]]
+  ] },
   { v: '1.14.0', items: [
     ['ニュース', [
       'レース後のニュースをネットニュース風に。トップ記事と一覧、配信元と時刻、記事ごとの写真',
