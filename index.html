@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.14.1 -->
+<!-- レーシングチームマネージャー ver 1.15.0 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,8 +29,8 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.14.1">
-<meta name="build" content="20261208-2">
+<meta name="version" content="1.15.0">
+<meta name="build" content="20261209-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -954,10 +954,13 @@ body.guideOpen{overflow:hidden}
 .mailPay b{display:block;font-size:21px;line-height:1.25}.mailPay small{font-size:11px;color:var(--muted)}
 .mailNote{margin:0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
 .mailBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mailBtns .b{min-height:48px;font-weight:800}
+@media (max-width:560px){.mailBtns{margin-bottom:22px}}   /* スマホ：画面の下端から少し離す（2026-12） */
 .mailSent{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#1b1d21;color:#fff;border-radius:12px;padding:14px 22px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:mailIn .2s ease-out}
 .mailSent b{display:block;font-size:15px}.mailSent small{font-size:12px;color:#c9ced4}
 @keyframes mailIn{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .nfDotd{position:absolute;left:6px;bottom:6px;z-index:2;font:800 9px/1 system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,#e10600,#ff5a1f);padding:4px 6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.4);white-space:nowrap}.nfDotd b{font-weight:900}
+.nfFirst{position:absolute;right:6px;top:6px;z-index:2;font:900 9px/1 system-ui,sans-serif;letter-spacing:.08em;color:#2a2000;background:linear-gradient(135deg,#ffe27a,#f2b705);padding:4px 6px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.4);white-space:nowrap}
+.nfFirst .l{display:none}.nfTh.big .nfFirst .l{display:inline}.nfTh.big .nfFirst .s{display:none}.nfTh.big .nfFirst{font-size:11px;padding:5px 8px;right:10px;top:10px}
 .nfDotd .l{display:none}.nfTh.big .nfDotd .l{display:inline}.nfTh.big .nfDotd .s{display:none}
 .nfTh.big .nfDotd{font-size:11px;padding:5px 8px;left:10px;bottom:10px}
 .nfIt .nfVote{margin:0 12px 12px}
@@ -3077,6 +3080,15 @@ body.career.pcRace .radio .rw{font-size:9.5px;padding:1px 4px}
 #hq .sreqSec.on{border-color:var(--hqGood);box-shadow:inset 4px 0 0 var(--hqGood)}
 .sreqTxt{margin:0 0 8px;font-size:13px;line-height:1.65}
 .sreqSec .cActs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sqCard{display:flex;align-items:center;gap:12px}
+.sqIco{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--hqGood) 14%,transparent);color:var(--hqGood)}
+.sqGoal{min-width:0}.sqGoal small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}.sqGoal b{display:block;font-size:18px;line-height:1.35}
+.sqLogo{display:inline-flex}
+.sqPay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sqPay span{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:8px;border-radius:10px;font-weight:800;font-size:17px;border:1.5px solid}
+.sqPay i{font-style:normal;font-size:11px}.sqPay small{font-size:11px;font-weight:700;opacity:.8}
+.sqPay .ok{color:#1f9d5a;border-color:#1f9d5a;background:rgba(31,157,90,.08)}.sqPay .ng{color:#d7263d;border-color:#d7263d;background:rgba(215,38,61,.07)}
+.sqNote{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 
 /* ===== 上部の情報カード ===== */
 .hqCards{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1.5fr);gap:10px}
@@ -4233,7 +4245,7 @@ body.career.pcRace .dock .pcMenu .pmTg{display:flex!important;justify-content:sp
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.14.1</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.15.0</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -11213,6 +11225,7 @@ function stepYPend(){
   const due = race.yPend.filter(y => y.at <= race.t); if(!due.length) return;
   race.yPend = race.yPend.filter(y => y.at > race.t);
   for(const y of due){
+    if(y.car && y.car.out) continue;                       // スピンのあとクラッシュ・リタイアした車は、もうクラッシュの知らせが出ているのでスピンの知らせは出さない（2026-12）
     showFlag('yellow', 'YELLOW FLAG', `${yLabel(y.ms)} · ${y.name} SPIN`);
     addYellow(y.ms, race.t + 9, false);                  // すぐ走り出せばシングルイエローだけで短く終わる
   }
@@ -14909,7 +14922,7 @@ function startSpin(c, dir){
   crowdCheer(c.x, c.y, 0.8);
   const ms = miniOf(c.idx);
   // 黄旗はすぐには出さない：マーシャルが気づいて振るまで少し遅れる（2026-12）
-  (race.yPend = race.yPend || []).push({ at: race.t + YEL_LAG_MIN + Math.random()*(YEL_LAG_MAX - YEL_LAG_MIN), ms, name: c.m.name });
+  (race.yPend = race.yPend || []).push({ at: race.t + YEL_LAG_MIN + Math.random()*(YEL_LAG_MAX - YEL_LAG_MIN), ms, name: c.m.name, car: c });
   if(uiEl('#pitOn').checked) c.wear += 0.03 + Math.random()*0.03;          // 回りながら滑るのでタイヤが削れる
 }
 /* ---------- スピン（2026-10 作り直し） ----------
@@ -21875,6 +21888,11 @@ function recordRace(){
   ensureStats();
   const preSt = {}; order.forEach(c => { const s = statD(c.m.name); preSt[c.m.name] = { wins: s.wins, pod: s.podiums, best: s.bestPos, starts: s.starts }; });   // 覚醒の判定用（このレースより前の成績）
   let recBefore = null; try{ recBefore = recSnap(); }catch(e){ console.error(e); }
+  // 初優勝（2026-12）：最初のシーズンは過去の成績が分からないので、新人のドライバーだけ。チームの初優勝は2シーズン目から
+  let firstWin = null; try{ const w = order[0];
+    if(w && w.finish !== null){ const code = w.m.name, d = career.drivers[code] || {}, pre = preSt[code] || {}, tw = statT(w.m.team).wins;
+      const drv = !pre.wins && (career.season >= 2 || !!d.rookie), team1 = !tw && career.season >= 2;
+      if(drv || team1) firstWin = { code, team: w.m.team, drv, team1, starts: (pre.starts || 0) + 1, best: pre.best, grid: w.grid }; } }catch(e){ console.error(e); }
   recordStats(order, rows, rd);
   // 新記録の知らせ：記録がまだ育っていない最初のシーズンは出さない。よく起きる「連続完走」も知らせない（歴代記録の画面には出る）
   let newRecs = []; try{ if(recBefore && career.season >= 2) newRecs = recDiff(recBefore, recSnap()).filter(x => x.id !== 's_fin'); }catch(e){ console.error(e); }
@@ -21986,7 +22004,7 @@ function recordRace(){
     gain: { d: Object.fromEntries(rows.map(r => [r.code, r.pts])), c: gainC }, to: (race.toLog || []).slice(0, 12), pop: { d: popD[career.team] || 0, v: popOf(me) }, sreq: sreqRes,
     grow: Object.fromEntries([...new Set([...myTeam().drivers, ...order.filter(c => c.m.team === career.team).map(c => c.m.name), ...resList(myTeam())])].filter(code => growLog[code]).map(code => [code, growLog[code]])),
     inj: injLog, acadG,
-    abil: abLog, form: formLog, goals: goalRes, awk: awkLog, brk: brkLog, recs: newRecs, sisInv, dotd };
+    abil: abLog, form: formLog, goals: goalRes, awk: awkLog, brk: brkLog, recs: newRecs, sisInv, dotd, firstWin };
   try{ career.last.gray = grayAfterRace(order); }catch(e){ console.error(e); }   // 鬼才：疑惑度・指摘・新しい提案
   if(career.sister){ career.sister.lag = carSnap(me); career.sister.techRun = 0; }   // 技術提携の基準：このレースの自チームの仕様（次のレースで使う＝1戦遅れ）
   career.offseason = null;
@@ -26234,10 +26252,13 @@ function renderHQView(msg){
     return `<div class="sec todoSec"><h2>やること${it.length ? `<span class="todoN num">${it.length}</span>` : '<span class="kick">なし</span>'}</h2>${it.length ? `<div class="todoL">${it.map(([lv, t, tab, sub]) => `<button type="button" class="todo ${lv}" data-hqt="${tab}"${sub ? ` data-dsub="${sub}"` : ''}><i aria-hidden="true">${ico[lv]}</i><span>${esc(t)}</span><small>${HQ_TABS.find(x => x[0] === tab)[1]} ›</small></button>`).join('')}</div>` : '<p class="muted" style="margin:0;font-size:12.5px">いま対応が必要なことはありません。</p>'}</div>`;
   })();
   const sreqCard = (() => { const q = career.sreq; if(!q || q.state === 'offer' || q.season !== career.season || q.round !== career.round || seasonOver) return '';   // 返事待ちの依頼はポップアップだけに出す（受けた依頼だけカードに残す）
-    const body = `次戦（${rd ? esc(rd.name) : ''}）で <b>「${esc(goalText(q.g))}」</b> を達成したら、今季の残り（${q.left}戦）は基本スポンサー収入が毎戦 <b class="gainT">+${money(pr(q.up))}</b>。失敗すると毎戦 <b class="lossT">−${money(pr(q.down))}</b>。`;
-    return `<div class="sec sreqSec ${q.state}"><h2>スポンサーからの依頼<span class="kick">${q.state === 'on' ? '受諾済み' : '返事待ち'}</span></h2>
-      <p class="sreqTxt">${q.from ? `<b>${esc(q.from)}</b>より：` : ''}${body}</p>
-      ${q.state === 'offer' ? `<div class="cActs"><button type="button" class="b sm go" data-sreq="1" ${inProgress ? 'disabled' : ''}>受ける</button><button type="button" class="b sm" data-sreq="0" ${inProgress ? 'disabled' : ''}>断る</button><span class="muted" style="font-size:11.5px">返事をせずにレースを始めると、断ったことになります</span></div>` : '<p class="muted" style="margin:4px 0 0;font-size:12px">結果は次戦のあとに反映されます。</p>'}</div>`; })();
+    // 受けた依頼：メールと同じく、目標・達成・失敗をひと目で（2026-12）
+    const sp = career.sponsor, from = q.from || (sp && sp.name) || 'スポンサー';
+    return `<div class="sec sreqSec ${q.state}"><h2>スポンサーからの依頼<span class="kick">受諾済み</span></h2>
+      <div class="sqCard"><span class="sqIco"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${SQ_ICO[sqIco(q.g)]}</svg></span>
+        <div class="sqGoal"><small>${sp ? `<span class="sqLogo" title="${esc(from)}">${sponsorLogo(sp.name, 14)}</span>` : esc(from)} ・ ${rd ? esc(rd.name) : '次戦'}で</small><b>${esc(goalText(q.g))}</b></div></div>
+      <div class="sqPay"><span class="ok"><i>達成</i>+${money(pr(q.up))}<small>/戦</small></span><span class="ng"><i>失敗</i>−${money(pr(q.down))}<small>/戦</small></span></div>
+      <p class="sqNote">今季の残り${q.left}戦の基本スポンサー収入が変わります。結果は次戦のあとに反映。</p></div>`; })();
   const ivCard = (() => { const v = ivPending(); if(!v || seasonOver || true) return '';   // 2026-12：インタビューはポップアップだけに出す
     return `<div class="sec evSec"><h2>インタビュー<span class="kick">返事待ち</span></h2><p class="evH"><b>${esc(v.media)}の記者が、チーム代表のコメントを求めている</b></p>
       <p class="evB">質問 ${v.qs.length}問（${v.ans.length}問 回答済み）。答えはドライバーのチーム愛・調子やオーナーの信頼に響きます。</p>
@@ -31791,7 +31812,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.14.1';
+const APP_VER = '1.15.0';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -31831,6 +31852,18 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){} updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.15.0', items: [
+    ['ニュース', [
+      '初優勝のときの特別なニュース。見出しが変わり、「初優勝までの道のり」の特集とライバルたちの祝福の記事が加わる。写真に「FIRST WIN」の印、初優勝向けのコメント'
+    ]],
+    ['チーム運営', [
+      'ホームの「スポンサーからの依頼（受諾済み）」を見やすく：目標を大きく、達成・失敗のお金をタイルで',
+      'スマホで、スポンサーからの依頼メールの返信ボタンを少し上に'
+    ]],
+    ['不具合の修正', [
+      'スピンのあとにクラッシュした車で、クラッシュの知らせのあとにスピンの知らせも出ていたのを修正'
+    ]]
+  ] },
   { v: '1.14.1', items: [
     ['不具合の修正', [
       '一度「次戦グリッド降格」になったドライバーの記事が毎戦出続け、降格も毎戦くり返されていた不具合を修正'
@@ -32227,6 +32260,7 @@ const NW_QUOTE = {
   '優勝': { q: ['最高の週末だった', 'チームに感謝したい', 'マシンが完璧だった', 'この瞬間のために走ってきた', '最後まで集中できた', '言葉にならない', 'まだまだ勝ち続けたい', '最高のチームだ'],
     first: ['ずっと夢見ていた瞬間だ', 'やっと勝てた。信じられない', '支えてくれた全員のおかげ'],
     tail: (c, gp) => [`${gp}で優勝`, `${gp}制覇`, '会心の勝利'] },
+  '初優勝': { q: ['ずっと夢見ていた瞬間だ', 'やっと勝てた。信じられない', '支えてくれた全員のおかげ', '今夜は眠れそうにない', 'この1勝はチームみんなのもの'], tail: (c, gp) => ['初優勝を語る', `${gp}の初優勝を振り返る`] },
   '表彰台': { q: ['いいレースだった', '表彰台はうれしい', '次は真ん中に立ちたい', 'チームの努力が実った', 'タイヤの管理がうまくいった'],
     tail: (c) => [`${c ? c.pos + '位' : ''}表彰台`, '表彰台を喜ぶ'] },
   '追い上げ': { q: ['抜くたびに楽しくなった', '戦略がはまった', 'あきらめなくてよかった', 'マシンの速さを感じた', '予選の悔しさを晴らせた'],
@@ -32272,6 +32306,7 @@ function nwQuote(n, code, car, gp){
   n.b = (n.b || '') + `レース後、${sur}は「${q}」と話した。`;
   n.quote = q;
 }
+const p2Of = order => order[1];
 function makeNews(){
   const L = career.last, order = ranking(), me = career.team, laps = race.laps, ev = race.ev || { sc:0, vsc:0, red:0 };
   let newsPod = null;                                            // 表彰台の3人（ポディウムの写真用）
@@ -32321,6 +32356,21 @@ function makeNews(){
     let b = `${tn(win)}の${win.m.name}が${laps}周を走り切ってトップチェッカー。`;
     if(gap != null) b += gap < 1 ? `2位の${sec.m.name}とはわずか${gap.toFixed(3)}秒差の接戦だった。` : gap > 20 ? `2位に${gap.toFixed(1)}秒の大差をつける完勝。` : `2位の${sec.m.name}とは${gap.toFixed(1)}秒差。`;
     b += win.pits === 0 ? 'ピットに入らないノーストップ作戦が決まった。' : `タイヤは${(win.myLog && win.myLog.length ? win.myLog.map(x => x.comp) : (win.stints || [])).join('→')}の${win.pits}ストップ。`;
+    const FW = L.firstWin && L.firstWin.code === win.m.name ? L.firstWin : null;
+    if(FW){   // 初優勝（2026-12）：見出しを差し替え、特集と祝福の記事を足す
+      const nth = FW.starts, tnm = tn(win);
+      const hF = FW.drv && FW.team1 ? nwPick([`${dn(win)}と${tnm}、そろって悲願の初優勝`, `${tnm}に初勝利をもたらしたのは${dn(win)}。${gp}で歴史的な1勝`])
+        : FW.drv ? nwPick([`${dn(win)}、悲願の初優勝`, `${dn(win)}がGP-1初優勝。${gp}で歴史を刻む`, `${nth}戦目でつかんだ初勝利。${dn(win)}が${gp}を制す`, `ついに頂点へ。${dn(win)}が初優勝`])
+        : nwPick([`${tnm}、チーム初優勝`, `${tnm}がついに勝った。${dn(win)}がチームに初勝利`]);
+      add('優勝', 'win', 100, hF, b + (FW.drv ? `${win.m.name}にとって、デビューから${nth}戦目での初優勝となった。` : '') + (FW.team1 ? `${tnm}にとっても、これがGP-1での初めての勝利だ。` : ''));
+      const bestTx = FW.best ? `これまでの最高位は${FW.best}位だった。` : '';
+      if(FW.drv) add('初優勝', 'win', 93, nwPick([`【特集】${dn(win)}、初優勝までの${nth}戦`, `涙の初優勝。${dn(win)}が歩んできた道`, `${dn(win)}の初優勝、何が変わったのか`]),
+        `デビューから${nth}戦。${bestTx}${FW.grid === 1 ? 'この日はポールポジションからレースを支配した。' : FW.grid >= 8 ? `この日は${FW.grid}番手からの逆転で、ついに表彰台の真ん中に立った。` : `${FW.grid}番手から勝利をつかんだ。`}チェッカーの瞬間、無線からは喜びの声が響き、ガレージではスタッフが抱き合って喜んだ。`);
+      const rv = [p2Of(order), order[2]].filter(c => c && c.finish !== null && c.m.team !== win.m.team)[0];
+      add('初優勝', 'win', 88, FW.team1 && !FW.drv ? nwPick([`${tnm}のガレージは歓喜の渦。チーム初優勝の夜`, `${tnm}、初優勝を祝福。スタッフも涙`])
+        : nwPick([`パドックからも祝福の声。${dn(win)}の初優勝`, `「おめでとう」ライバルたちも${dn(win)}の初優勝をたたえる`]),
+        `${rv ? `表彰台で並んだ${tn(rv)}の${rv.m.name}は「彼の初優勝は当然の結果。今日は完敗だった」と祝福した。` : ''}${tnm}のガレージ前には、初優勝を祝うスタッフの記念撮影の列ができた。${FW.team1 ? 'チームにとっても記念すべき初勝利となった。' : ''}`);
+    } else
     add('優勝', 'win', 100, h, b);
     const p2 = order[1], p3 = order[2];
     if(p2 && p3 && fin(p2) && fin(p3)) newsPod = [win, p2, p3].map(c => ({ c: c.m.name, t: c.m.team }));
@@ -32438,10 +32488,10 @@ function makeNews(){
   const wetNow = (race.wet || 0) > 0.3;
   // ドライバーのコメントを見出しにする（2026-12）：対象の記事の4割ほど。1本もなければ、いちばん重要な対象記事を1本
   out.forEach(n => { if(dotdH && n.h === dotdH) n.isDotd = true; });
-  { const Q = out.map(n => ({ n, sj: nfSubject(n) })).filter(x => x.sj.code && NW_QUOTE[x.n.tag]);
+  { const Q = out.map(n => ({ n, sj: nfSubject(n) })).filter(x => x.sj.code && NW_QUOTE[x.n.tag] && !(x.n.tag === '優勝' && /初優勝|初めての勝利/.test(x.n.b || '')));   // 初優勝の見出しはコメントで置き換えない
     const pick = Q.filter(() => Math.random() < 0.4); if(!pick.length && Q.length) pick.push(Q[0]);
     pick.forEach(({ n, sj }) => { try{ nwQuote(n, sj.code, order.find(c => c.m.name === sj.code), gp, n === dotdH); }catch(e){ console.error(e); } }); }
-  out.forEach(n => { if(n.isDotd){ n.dotd = L.dotd.v; delete n.isDotd; } Object.assign(n, nfSubject(n)); n.wet = wetNow; if(newsPod && (n.tag === '優勝' || n.tag === '表彰台')) n.pod = newsPod; n.pic = nfPic(n); n.ago = ago; ago += 3 + Math.floor(Math.random()*9); });
+  out.forEach(n => { if(n.isDotd){ n.dotd = L.dotd.v; delete n.isDotd; } Object.assign(n, nfSubject(n)); n.wet = wetNow; if(newsPod && (n.tag === '優勝' || n.tag === '表彰台' || n.tag === '初優勝')) n.pod = newsPod; n.pic = nfPic(n); n.ago = ago; ago += 3 + Math.floor(Math.random()*9); });
   return out;
 }
 /* ---------- レース後のニュース：ネットニュース風（2026-12） ----------
@@ -32490,6 +32540,7 @@ function nfPic(n){
     return r < 0.55 ? 'wreck' : r < 0.67 ? 'crash' : r < 0.77 && n.tag === '接触' && n.team2 ? 'battle' : 'face';
   }
   if(n.tag === 'DOTD') return r < 0.6 ? 'face' : r < 0.85 ? 'photo' : 'finish';
+  if(n.tag === '初優勝') return /祝福|ガレージ|歓喜/.test(n.h0 || n.h || '') ? (r < 0.6 ? 'photo' : 'face') : n.pod && r < 0.5 ? 'podium' : r < 0.8 ? 'face' : 'finish';   // 初優勝の特集
   if(n.tag === 'インタビュー') return r < 0.6 ? 'igf' : 'face';                // 記者会見の部屋かキャップ姿の顔
   if(n.tag === '話題') return n.team2 && r < 0.25 ? 'battle' : r < 0.7 ? 'face' : 'photo';
   if(n.pod && n.tag === '表彰台') return r < 0.7 ? 'podium' : 'photo';
@@ -32812,6 +32863,7 @@ function nfThumb(n, big){
   let h = nfThumb0(n, big);
   // IGFが関わる記事は、半分ほどの写真の左上にIGFのロゴ
   if(NF_IGF_TAGS.includes(n.tag) && nfHash((n.h || '') + 'igf') % 2 === 0) h = h.replace(/<\/div>$/, `<span class="nfIgf"><img src="${IGF_LOGO}" alt="IGF"></span></div>`);
+  if(n.tag === '初優勝' || (n.tag === '優勝' && /初優勝|初勝利|初めての勝利/.test((n.h0 || '') + n.h + (n.b || '')))) h = h.replace(/<\/div>$/, `<span class="nfFirst"><span class="l">FIRST WIN</span><span class="s">初V</span></span></div>`);
   if(n.tag === 'DOTD') h = h.replace(/<\/div>$/, `<span class="nfDotd"><span class="l"><b>DRIVER</b> OF THE DAY</span><span class="s">DOTD</span></span></div>`);   // ドライバー・オブ・ザ・デイの帯
   return h;
 }
@@ -32928,6 +32980,7 @@ const NF_CM_MORE = {
   '': ['ハイライト動画、何回も見てる', '次のGPのチケット取った', '今週末も楽しかった', 'レースのある週末は最高', '記事が早くてありがたい', 'このメディアの記事、読みやすい', '友だちと見てて盛り上がった', '録画を見るまでネタバレ避けてたのに…']
 };
 for(const k in NF_CM_MORE){ if(!NF_CM_MORE[k].length) continue; NF_CM[k] = (NF_CM[k] || []).concat(NF_CM_MORE[k]); }
+NF_CM['初優勝'] = ['初優勝おめでとう！！', 'ずっとこの日を待ってた', '泣いた', '{d}の初優勝、一生忘れない', 'ついにやった！', 'ここから{d}の時代が始まる', '{t}のガレージの喜び方が最高', '初優勝のシャンパン、特別な味だろうな', 'デビューの頃から応援してきてよかった', '無線の声で泣いた', 'この1勝は大きい', '次は2勝目だ', 'パドック中が祝福ムード', 'ライバルからの祝福もいいね', '今日はお祝いだ'];
 NF_CM['インタビュー'] = ['代表のコメント、なかなか興味深い', 'この会見は見ておきたかった', '{t}の代表、言うね', 'チームの考えが分かってよかった', '記者の質問がいじわるだった', '会見の全文が読みたい', '代表の表情が気になる', '言葉選びが上手い', 'このコメント、あとで話題になりそう'];
 NF_CM['話題'] = ['{t}、いろいろ動きがあるね', 'これは気になるニュース', '次のレースに影響しそう', '続報を待ちたい', 'チームの対応は悪くないと思う', 'こういう裏話が好き', '{t}の判断、どう出るかな', 'パドックはいつも話題が尽きない'];
 NF_CM['tone_hot'] = ['強気だなあ。結果で示してほしい', 'ここまで言うなら結果を見せて', 'こういう強気な発言、嫌いじゃない', '言いすぎな気もする', 'これは荒れそう', '火に油を注いでない？'];
@@ -33011,7 +33064,7 @@ function nfComments(n){
   const crash = /クラッシュ|スピン|バリア|コースオフ/.test((n.h || '') + (n.b || ''));
   const mineArt = n.cls === 'mine' || (n.team && career && n.team === career.team), sad = n.cls === 'bad' || NF_SAD_TAGS.includes(n.tag);
   const neutral = ['規則', '技術指令', 'PU', 'ADUO', '展望', '開幕', 'チーム', '移籍市場', '噂'].includes(n.tag);   // 自チームの応援コメントは混ぜない
-  let pool = (crash && (n.tag === 'リタイア' || n.tag === '接触') ? NF_CM['クラッシュ'] : []).concat(n.tone != null && NF_CM['tone_' + n.tone] ? NF_CM['tone_' + n.tone] : [], NF_CM[n.tag] || [], mineArt && !neutral ? (sad ? NF_CM_MINE_SAD : NF_CM_MINE) : []);
+  let pool = (crash && (n.tag === 'リタイア' || n.tag === '接触') ? NF_CM['クラッシュ'] : []).concat(n.tone != null && NF_CM['tone_' + n.tone] ? NF_CM['tone_' + n.tone] : [], n.tag === '優勝' && /初優勝|初めての勝利/.test(n.b || '') ? NF_CM['初優勝'] : [], NF_CM[n.tag] || [], mineArt && !neutral ? (sad ? NF_CM_MINE_SAD : NF_CM_MINE) : []);
   pool = pool.filter(x => (!x.includes('{d}') || d) && (!x.includes('{t}') || t) && nfCmFits(x, n));   // 記事の中身と合わないコメントは外す（2026-12）
   if(pool.length < 3) pool = pool.concat(NF_CM['']);
   const cnt = 2 + seed % 3, picked = [], used = new Set();
