@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.16.0 -->
+<!-- レーシングチームマネージャー ver 1.16.1 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,8 +29,8 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.16.0">
-<meta name="build" content="20261213-1">
+<meta name="version" content="1.16.1">
+<meta name="build" content="20261213-2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4429,8 +4429,8 @@ td.rg[data-rlog]{cursor:pointer}
 .facCard.flash{animation:ofFl 1.2s ease-out}
 .sisTD>summary{cursor:pointer;font-size:12.5px;font-weight:700;padding:4px 0}.sisTD>summary span{font-weight:400;margin-left:4px}
 /* 2026-12 オフシーズン：固定のバー・押せるステップ・確認の一覧・総括の折りたたみ */
-.ofWrap{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.ofPad{height:calc(78px + env(safe-area-inset-bottom))}
-.ofBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.ofWrap{padding-bottom:calc(84px + var(--tabPadB))}.ofPad{height:calc(84px + var(--tabPadB))}
+.ofBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:8px 12px calc(10px + var(--tabPadB))}   /* 2026-12：スマホで低すぎたので、下のタブと同じ余白（ブラウザでは最低18px）を足す */
 .ofBarIn{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px}
 .ofBar .ofBk{flex:0 0 46px;min-height:46px;font-size:18px;padding:0}
 .ofBar .ofLeft{flex:0 0 auto;display:flex;align-items:baseline;gap:2px;padding:6px 10px;border-radius:10px;border:1px solid rgba(215,38,61,.35);background:color-mix(in srgb,#d7263d 9%,var(--panel));color:#d7263d;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -4452,7 +4452,7 @@ button.ofFinR{width:100%;background:none;border:0;border-bottom:1px solid var(--
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.16.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.16.1</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -33086,7 +33086,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.16.0';
+const APP_VER = '1.16.1';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -33126,6 +33126,11 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){} updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.16.1', items: [
+    ['不具合の修正', [
+      'スマホで、オフシーズンの下の帯（←・残り・次へ）のボタンが低すぎたのを少し上に'
+    ]]
+  ] },
   { v: '1.16.0', items: [
     ['オフシーズン', [
       'オフシーズンの流れを見直し：上の点から各ステップへ移動、下の固定バー（戻る・残り・次へ）、最後に確認リスト',
