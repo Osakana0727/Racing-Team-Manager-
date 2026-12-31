@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.20.0 -->
+<!-- レーシングチームマネージャー ver 1.20.1 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.20.0">
+<meta name="version" content="1.20.1">
 <meta name="build" content="20261221-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -4214,6 +4214,7 @@ body.phoneRace .wxPg{grid-template-columns:repeat(8,1fr)}
 .rcY2{grid-column:2;display:flex;align-items:center;gap:10px;font-size:12px}@media (max-width:350px){.rcY2{gap:7px}}.rcY2>.muted{white-space:nowrap}.rcY2 .rcP{min-width:34px;width:auto;box-sizing:border-box;padding:1px 6px;text-align:center}.rcY2 .rcYp{min-width:52px;text-align:right;font-size:15px;font-weight:700}.rcYp small{font-weight:500;font-size:11px;margin-left:2px}
 @media (max-width:350px){.rcY2 .rcYp{min-width:46px}}
 @media (max-width:640px){.rcYrs{display:none}.rcYc{display:block}}
+.rcYc.pop{display:block;margin-top:10px}.rcYc.pop .rcY{padding:7px 0}.rcYc.pop .rcY:last-child{border-bottom:0}.rcYy{font-size:15px}
 
 /* 結果のお知らせ（画面の下） */
 .hqToast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:150;display:flex;align-items:flex-start;gap:10px;width:min(460px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:#1b1f25;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;cursor:pointer}
@@ -5893,7 +5894,7 @@ body.career.phoneRace.mateAskOn #radioBox .radio.radio::after{display:none}
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.20.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.20.1</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -28177,7 +28178,7 @@ function luActs(code){
 let luSel = null;
 /* 入れ替えのシート（2026-12-30に作り直し）：先に相手の顔を選び、そのあと替え方を決める。
    前は「操作」を並べていて、同じ選手が何度も出ていた。操作の中身は luActs のまま（p：相手、h：替え方の名前） */
-let luP = null;                                                 // 選んでいる相手（選手コード、'mk'＝移籍市場）
+let luP = null;                                                 // 選んでいる相手（選手コード）
 function luPanel(code, a, i, o = {}){                           // 選んだ操作の内容と「決定」。o：go（決定の属性）・known（能力の数字が分かるか）・extra（決定の上に足すもの）
   if(a.why) return `<p class="luWhy lsWhy">${esc(a.why)}</p>`;
   const S = sisTeam(), dv = career.drivers, suit = c => career.fa.includes(c) ? FACE_FA_SUIT : S && S.drivers.includes(c) ? teamSuit(S) : teamSuit(myTeam());
@@ -28192,7 +28193,7 @@ function luPanel(code, a, i, o = {}){                           // 選んだ操�
     if(q){ const inn = q[0], out = inn === code ? a.p : code, hid = o.known === false && inn === code, A0 = pt100(ovr(dv[out])), A1 = pt100(ovr(dv[inn])), df = A1 - A0;
       ov = `<p class="lsOv"><span>${esc(bare(q[2]))}のOVR</span><b>${gradeTag(ovr(dv[out]), true)}<i class="lsAr">→</i>${gradeQ(ovr(dv[inn]), !hid)}</b>${hid ? '' : `<em class="${df > 0 ? 'up' : df < 0 ? 'dn' : ''}">${df > 0 ? '+' + df : df < 0 ? '−' + -df : '±0'}</em>`}</p>`; }
   } else if(a.mv.length) mid = a.mv.map(([c, f, t]) => `<p class="lsOne"><b>${esc(c)}</b>${esc(f)} → ${esc(t)}</p>`).join('');
-  const bt = a.pick ? '移籍市場を開く' : a.sub === 2 ? '代走を取り消す' : a.sub ? `次戦だけ${a.p === code ? code : (a.mv[0] || [code])[0]}を走らせる` : a.bt || (a.p ? '入れ替える' : a.t);
+  const bt = a.sub === 2 ? '代走を取り消す' : a.sub ? `次戦だけ${a.p === code ? code : (a.mv[0] || [code])[0]}を走らせる` : a.bt || (a.p ? '入れ替える' : a.t);
   return `${mid}${ov}${a.cost.length ? `<ul class="luCost">${a.cost.map(x => `<li class="${/−/.test(x) ? 'neg' : /\+/.test(x) ? 'pos' : ''}">${esc(x)}</li>`).join('')}</ul>` : ''}${o.extra || ''}<button type="button" class="b go luGo${a.danger ? ' dng' : ''}" ${o.go || 'data-lugo'}="${i}">${esc(bt)}</button>`;
 }
 function luSheetHtml(code){
@@ -28204,8 +28205,8 @@ function luSheetHtml(code){
   const row = ({ a, i }) => { const on = luSel === i; return `<div class="lsRow${a.danger ? ' dng' : ''}${a.why ? ' off' : ''}"><button type="button" data-lua="${i}" ${a.why ? 'aria-disabled="true"' : ''} ${a.go ? '' : `aria-expanded="${on}"`}><span>${esc(a.t)}</span>${a.why && !busy ? `<small class="luWhy">${esc(a.why)}</small>` : a.go ? '<small>申し出のカードを開く ›</small>' : ''}</button>${on ? `<div class="lsPan">${luPanel(code, a, i)}</div>` : ''}</div>`; };
   const tile = c => { const X = L.filter(x => x.a.p === c), ok = X.some(x => !x.a.why), on = luP === c, q = career.drivers[c], sub = X.some(x => x.a.sub === 2);
     return `<button type="button" class="lsT${on ? ' on' : ''}${ok ? '' : ' off'}" data-lup="${esc(c)}" aria-pressed="${on}" ${ok ? '' : 'aria-disabled="true"'} aria-label="${esc(q.name)}"><span class="lsF">${driverFace(c, suitOf(c), 38)}</span><span class="lsTx"><b>${esc(c)}<i class="lsNb lsRk">${gradeTag(ovr(q), true)}</i></b><small>${esc(LU_SEAT[luWhere(c)] || '')}</small>${isInj(c) ? '<small class="luWhy">負傷中</small>' : ''}${sub ? '<small class="lsSub">次戦の代走</small>' : ''}${ok || busy ? '' : `<small class="luWhy">${esc(X[0].a.why)}</small>`}</span></button>`; };
-  const mk = pick ? `<button type="button" class="lsT${luP === 'mk' ? ' on' : ''}${pick.a.why ? ' off' : ''}" data-lup="mk" aria-pressed="${luP === 'mk'}" ${pick.a.why ? 'aria-disabled="true"' : ''}><span class="lsF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="lsTx"><b>移籍市場</b><small>${d.con && d.con.yrs <= 0 ? '後任を探す' : '新しい選手を探す'}</small></span></button>` : '';
-  const how = luP && luP !== 'mk' ? L.filter(x => x.a.p === luP) : [], pSel = sel && (sel.a.p ? sel.a.p === luP : sel === pick);
+  const mk = pick ? `<button type="button" class="lsT${pick.a.why ? ' off' : ''}" data-lup="mk" ${pick.a.why ? 'aria-disabled="true"' : ''}><span class="lsF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="lsTx"><b>移籍市場</b><small>${d.con && d.con.yrs <= 0 ? '後任を探す' : '新しい選手を探す'}</small></span></button>` : '';
+  const how = luP ? L.filter(x => x.a.p === luP) : [], pSel = sel && sel.a.p && sel.a.p === luP;
   const pan = pSel ? `<div class="lsPan main" id="lsPan">${how.length > 1 ? `<div class="lsSeg" role="group" aria-label="替え方">${how.map(({ a, i }) => `<button type="button" class="${luSel === i ? 'on' : ''}" data-lua="${i}" aria-pressed="${luSel === i}">${esc(a.h)}</button>`).join('')}</div>` : ''}${luPanel(code, sel.a, sel.i)}</div>` : '';
   const rs = renew.find(x => x.i === luSel);
   const rw = renew.length ? `${lab('契約を更改する')}<div class="lsSeg" role="group" aria-label="契約年数">${renew.map(({ a, i }) => `<button type="button" class="${luSel === i ? 'on' : ''}" data-lua="${i}" aria-pressed="${luSel === i}">${esc(a.t.replace(/で更改$/, ''))}</button>`).join('')}</div>${rs ? `<div class="lsPan">${luPanel(code, { ...rs.a, bt: rs.a.t + (/更改$/.test(rs.a.t) ? 'する' : '更改する') }, rs.i)}</div>` : ''}` : '';
@@ -28229,6 +28230,7 @@ function luOpen(code){
     ['.ciSheet', '.ciBody'].forEach((q, k) => { const e = m.querySelector(q); if(e) e.scrollTop = y[k]; });
     if(luSel !== null){ const e = m.querySelector('.lsPan'); if(e) e.scrollIntoView({ block: 'nearest' }); }
     m.querySelectorAll('[data-lup]').forEach(b => b.onclick = () => { const p = b.dataset.lup, L = luActs(code), i = L.findIndex(a => p === 'mk' ? a.pick && !a.why : a.p === p && !a.why); if(i < 0) return;
+      if(p === 'mk'){ if(luBusy()) return; close(); mkPickStart(L[i].pick); return; }   // 移籍市場：押したらそのまま開く（2026-12-31：前は「移籍市場を開く」をもう一度押す必要があった）
       if(luP === p){ luP = null; luSel = null; } else { luP = p; luSel = i; } paint(); const e = m.querySelector(`[data-lup="${p}"]`); if(e) e.focus({ preventScroll: true }); });
     m.querySelector('.ciX').onclick = close;
     { const pb = m.querySelector('[data-luprof]'); if(pb) pb.onclick = () => { close(); openProf(pb.dataset.luprof); }; }   // 2026-12-21：ラインアップのカードから戦績へ
@@ -28236,7 +28238,6 @@ function luOpen(code){
       if(a.go){ close(); a.run(); return; }
       if(a.p) luP = a.p; else luP = null; luSel = luSel === i && !a.p ? null : i; paint(); const e = m.querySelector(`[data-lua="${i}"]`); if(e) e.focus({ preventScroll: true }); });
     m.querySelectorAll('[data-lugo]').forEach(b => b.onclick = () => { const a = luActs(code)[+b.dataset.lugo]; if(!a || a.why) return;
-      if(a.pick){ close(); mkPickStart(a.pick); return; }   // 移籍市場から選ぶ：移籍市場の画面そのものを開く
       close(); try{ a.run(); }catch(err){ quiet(err, true); } });
   };
   m.onclick = ev => { if(ev.target === m) close(); };
@@ -28906,7 +28907,8 @@ function nextSeason(){
   career.owner.goal = makeOwnerGoal(); career.owner.goalSeason = career.season;   // 新しいシーズンの主目標（新しい性格で選ぶ）
   career.owner.subs = makeOwnerSubs(); career.owner.subSeason = career.season;   // 新しいシーズンの副目標（新しい性格で選ぶ）
   if(regAnnounced()) assignRegPol();
-  careerRace = null; saveCareer(); renderHQ();
+  careerRace = null; saveCareer(); hqHit = null; renderHQ();       // hqHit：押したボタンの位置を保つ処理をしない
+  { const go = () => window.scrollTo({ top: 0, behavior: 'instant' }); go(); requestAnimationFrame(() => { go(); requestAnimationFrame(go); }); }   // 2026-12-31：オフシーズンの最初の画面は、必ずいちばん上から
   if(career.takePop){ career.takePop = null; saveCareer(); openTake(); }
 }
 function driverTable(){
@@ -37818,7 +37820,7 @@ function profPanel(key){
             ${items.map(([k, lab]) => `<div class="prCar"><span>${lab}</span><span class="skill"><i style="width:${t.car[k]*10}%"></i></span><b class="num">${t.car[k].toFixed(1)}</b><small class="${rk(k) <= 3 ? 'top' : ''}">${rk(k)}位</small></div>`).join('')}</div>`).join('')}
           ${dsOf(t) ? `<div class="prDrv"><small class="muted">設計責任者</small><span>${esc(dsOf(t).name)}（${DS_TYPES[dsOf(t).type].n}）</span></div>` : ''}<div class="prDrv"><small class="muted">ドライバー</small>${t.drivers.map(c => `<button type="button" class="recLink" data-spk="d:${c}">${natFlag(c, 12)}<b>${c}</b> <span class="muted">${esc(career.drivers[c].name)}</span></button>`).join('')}</div></div>
         <div class="prBox"><h4>戦績<span class="muted">今季 ${career.cpts[id] || 0}pts${pos ? `・${pos}位` : ''}</span></h4>${nums(s)}
-          ${seasons.length ? `<div class="wrapx"><table class="stand"><tr><th>シーズン</th><th class="n">ポイント</th><th class="n">順位</th><th>ドライバー</th></tr>${seasons.map(([sn, x]) => `<tr><td>${SY(sn)}</td><td class="n">${x.pts}</td><td class="n">${x.pos}位</td><td class="muted">${(x.drivers || []).join(' / ')}</td></tr>`).join('')}</table></div>` : '<p class="note">シーズンを終えると、ここにシーズンごとの順位が記録されます。</p>'}</div>
+          ${seasons.length ? teamYears(id, seasons, true) : '<p class="note">シーズンを終えると、ここにシーズンごとの順位が記録されます。</p>'}</div>
       </div></div>`;
   }
   return '';
@@ -38508,6 +38510,12 @@ function raceLogOpen(i){
   m.querySelector('.ciX').onclick = close; m.onclick = ev => { if(ev.target === m) close(); };
   m.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { close(); openProf(b.dataset.rp); });
 }
+/* チームの年ごとの一覧（記録タブのチーム詳細と、チームの戦績の小窓で共通。2026-12-31）。pop：小窓。幅が狭いので、PCでも1年を2段で出し、年は押せない */
+function teamYears(id, seasons, pop){
+  const Y = seasons.map(([sn, x], i) => { const e = teamAt(id, +sn), p = seasons[i + 1] && teamAt(id, +seasons[i + 1][0]); return { sn, x, nm: () => teamLogo(e, 18) + `<span>${esc(e.name)}</span>`, ren: p && p.name !== e.name ? '<span class="rcRen">改名</span>' : '', dr: (x.drivers || []).join(' / ') }; });   // nm は使うたびに作る（隠れている方の表とロゴの色のidが重なると、色が消えるため）。その年のチーム名。前の年と違えば「改名」
+  const cards = `<div class="rcYc${pop ? ' pop' : ''}">${Y.map(({ sn, x, nm, ren, dr }) => `<div class="rcY">${pop ? `<b class="rcYy">${SY(sn)}</b>` : `<button type="button" class="recLink" data-rsn="${sn}" aria-label="${SY(sn)}年シーズンの順位表">${SY(sn)}</button>`}<span class="rcYn">${nm()}</span><div class="rcY2"><span class="rcP ${rcMedal(x.pos)}">${x.pos}位</span><span class="rcYp">${x.pts}<small class="muted">pts</small></span><span class="muted">${dr}</span>${ren}</div></div>`).join('')}</div>`;
+  return pop ? cards : `<div class="wrapx rcYrs"><table class="stand"><tr><th>シーズン</th><th>チーム名</th><th class="n">ポイント</th><th class="n">順位</th><th>ドライバー</th></tr>${Y.map(({ sn, x, nm, ren, dr }) => `<tr><td><button type="button" class="recLink" data-rsn="${sn}">${SY(sn)}年シーズン</button></td><td><span class="rcYn">${nm()}${ren}</span></td><td class="n">${x.pts}</td><td class="n"><span class="rcP ${rcMedal(x.pos)}">${x.pos}</span></td><td class="muted">${dr}</td></tr>`).join('')}</table></div>` + cards;
+}
 function renderRecords(){
   ensureStats();
   const S = career.stats;
@@ -38602,10 +38610,7 @@ function renderRecords(){
       const seasons = Object.entries(s.seasons).sort((a, b) => b[0] - a[0]);
       detail = `<div class="recDetail"><div class="recTitle">${teamLogo(t, 22)}<b>${esc(t.name)}</b>${close}</div>
         <div class="recNums">${[['出走', s.starts], ['タイトル', s.titles], ['優勝', s.wins], ['表彰台', s.podiums], ['ポール', s.poles], ['FL', s.fl], ['ポイント', s.points], ['勝率', recPct(recRate(s.wins, s.starts))], ['最高位', posTxt(s.bestPos)]].map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>
-        ${seasons.length ? (() => {
-          const Y = seasons.map(([sn, x], i) => { const e = teamAt(id, +sn), p = seasons[i + 1] && teamAt(id, +seasons[i + 1][0]); return { sn, x, nm: () => teamLogo(e, 18) + `<span>${esc(e.name)}</span>`, ren: p && p.name !== e.name ? '<span class="rcRen">改名</span>' : '', dr: (x.drivers || []).join(' / ') }; });   // nm は使うたびに作る（隠れている方の表とロゴの色のidが重なると、色が消えるため）。その年のチーム名。前の年と違えば「改名」
-          return `<div class="wrapx rcYrs"><table class="stand"><tr><th>シーズン</th><th>チーム名</th><th class="n">ポイント</th><th class="n">順位</th><th>ドライバー</th></tr>${Y.map(({ sn, x, nm, ren, dr }) => `<tr><td><button type="button" class="recLink" data-rsn="${sn}">${SY(sn)}年シーズン</button></td><td><span class="rcYn">${nm()}${ren}</span></td><td class="n">${x.pts}</td><td class="n"><span class="rcP ${rcMedal(x.pos)}">${x.pos}</span></td><td class="muted">${dr}</td></tr>`).join('')}</table></div>
-          <div class="rcYc">${Y.map(({ sn, x, nm, ren, dr }) => `<div class="rcY"><button type="button" class="recLink" data-rsn="${sn}" aria-label="${SY(sn)}年シーズンの順位表">${SY(sn)}</button><span class="rcYn">${nm()}</span><div class="rcY2"><span class="rcP ${rcMedal(x.pos)}">${x.pos}位</span><span class="rcYp">${x.pts}<small class="muted">pts</small></span><span class="muted">${dr}</span>${ren}</div></div>`).join('')}</div>`; })() : '<p class="note">シーズンを終えると、ここにシーズンごとの順位が記録されます。</p>'}</div>`;
+        ${seasons.length ? teamYears(id, seasons) : '<p class="note">シーズンを終えると、ここにシーズンごとの順位が記録されます。</p>'}</div>`;
     }
   }
   const hint = { alltime: '水色＝自チーム' }[recView];
@@ -39491,7 +39496,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.20.0';
+const APP_VER = '1.20.1';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -39531,6 +39536,15 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){ quiet(e); } updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.20.1', items: [
+    ['使いやすさ', [
+      'ラインアップの「移籍市場」を押すと、1回で移籍市場が開くように',
+      'チームの戦績の画面にも、年ごとの成績にその年のロゴとチーム名を表示'
+    ]],
+    ['不具合の修正', [
+      'オフシーズンの最初の画面が、途中から表示されることがあった'
+    ]]
+  ] },
   { v: '1.20.0', items: [
     ['レース・フリー走行', [
       'セーフティカーは、隊列がまとまるまで待つように。速さも少し落とし、離れた車は追いつきやすく',
