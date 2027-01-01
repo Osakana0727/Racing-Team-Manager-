@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.20.1 -->
+<!-- レーシングチームマネージャー ver 1.21.0 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.20.1">
+<meta name="version" content="1.21.0">
 <meta name="build" content="20261221-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -241,9 +241,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .lead-txt{display:flex;align-items:baseline;gap:10px;padding:6px 13px 6px 14px;font-size:16px;letter-spacing:.03em;line-height:1.1}
 .lead-name{letter-spacing:.05em}
 .lead-msg{color:#f2f3f5}
+.lead.hasFace{position:relative;overflow:visible}.lead.hasFace .lead-cap{min-width:56px;padding:0;border-radius:0 4px 4px 0}
+.lead-face{position:absolute;right:7px;bottom:0;width:38px;height:38px;overflow:hidden}.lead-face svg{display:block;width:100%;height:100%}.lead-face.rim svg{filter:drop-shadow(0 0 .8px rgba(255,255,255,.9))}
 .lead-cap{display:flex;align-items:center;justify-content:center;min-width:38px;padding:0 9px 0 14px;font-size:13px;
   clip-path:polygon(12px 0,100% 0,100% 100%,0 100%)}
-@media (max-width:640px){ .lead-txt{font-size:11.5px;gap:6px;padding:5px 8px 5px 9px} .lead-cap{min-width:28px;font-size:10px;padding:0 6px 0 11px} }
+@media (max-width:640px){ .lead-txt{font-size:11.5px;gap:6px;padding:5px 8px 5px 9px} .lead-cap{min-width:28px;font-size:10px;padding:0 6px 0 11px} .lead.hasFace .lead-cap{min-width:44px} .lead-face{right:4px;width:32px;height:32px} }
+@media (max-width:350px){ .lead.hasFace .lead-txt{font-size:10.5px} .lead.hasFace .lead-cap{min-width:36px} .lead-face{right:0} }
 .warn{background:#fff4cc;color:#5a4500;border-radius:8px;padding:8px 10px;font-size:13px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px;overscroll-behavior:contain}
 .modal.show{display:flex}
@@ -1413,7 +1416,7 @@ body.phoneRace .lead-txt{min-width:0;flex-wrap:wrap;row-gap:2px}
 /* 限界突破：金色のバッジと演出（覚醒の虹色と区別する） */
 .gp2Tag{display:inline-block;margin-left:5px;padding:0 6px;border-radius:4px;font-size:10.5px;font-weight:800;line-height:1.6;letter-spacing:.04em;vertical-align:1px;white-space:nowrap;color:#fff;background:linear-gradient(90deg,#3b4bd8,#7a3fd8)}
 .bidT{display:inline-block;margin-left:4px;padding:0 7px;border-radius:4px;font-size:10.5px;font-weight:800;line-height:1.7;color:#fff;background:#d7263d;white-space:nowrap}.bidT.ok{background:#17803f}
-.bidA{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:6px}.bidA .b{min-height:40px;margin:0}.bidA .bidE{justify-content:center}.bidR{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.bidR:first-of-type{border-top:0}.bidN{flex:1;min-width:0}.bidN>b{display:block;font-size:14.5px;line-height:1.4}.bidN small{font-size:12.5px;color:var(--muted)}.bidN .bidOk{display:block;color:var(--text);font-weight:700}.bidLg{display:flex;align-items:center;gap:4px;margin-top:3px}.bidR .b{flex:none}.bidE{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}.bidE small{font-size:12px;font-weight:700}.bidR.end .bidN{opacity:.75}
+.bidA{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:6px}.bidA .b{min-height:40px;margin:0}.bidA .bidE{justify-content:center}.bidR{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.bidR:first-of-type{border-top:0}.bidN{flex:1;min-width:0}.bidN>b{display:block;font-size:14.5px;line-height:1.4}.bidN small{font-size:12.5px;color:var(--muted)}.bidN .bidOk{display:block;color:var(--text);font-weight:700}.bidTg{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 1px}.bidTg>span{margin:0!important}.bidLg{display:flex;align-items:center;gap:4px;margin-top:3px}.bidR .b{flex:none}.bidE{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}.bidE small{font-size:12px;font-weight:700}.bidR.end .bidN{opacity:.75}
 .bidDl{margin:0 0 6px;font-size:13px;font-weight:700}
 .bidB{padding-top:12px!important}.ngH{display:flex;gap:10px;align-items:center;margin-bottom:10px}.ngH b{font-size:16px}.ngH small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
 .ngW{background:var(--btn);border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:12px;line-height:1.6}.ngW ul{list-style:none;margin:3px 0 0;padding:0}.ngW li b{font-size:14.5px}.ngW li{line-height:1.45;margin-top:2px}.ngW li small{font-size:12px;color:var(--muted);margin-left:8px}
@@ -2092,6 +2095,23 @@ tr.rcChampRow.mine td{background:rgba(0,200,255,.08)}
 .hallRecs{display:flex;flex-wrap:wrap;gap:6px}
 .hallRec{font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:#f0dfa8}
 .hallRec b{color:#fff}
+/* 自チームのタイトル獲得の祝い（全画面。土台は殿堂入り式典と同じ） */
+#titleCer .hcS{z-index:1}#titleCer.ttc{background:radial-gradient(120% 60% at 50% 34%,color-mix(in srgb,var(--t1) 58%,#0b0c10),#0b0c10 80%)}
+.ttc .hcS{padding:calc(58px + env(safe-area-inset-top)) 18px calc(78px + env(safe-area-inset-bottom))}
+.ttArt{position:relative;width:min(100%,430px);height:min(43vh,350px);margin:0 auto}.ttArt svg.ttMan{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);overflow:hidden}
+.ttArt::before{content:"";position:absolute;left:50%;top:42%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.16) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent);animation:ttSpin 40s linear infinite}
+@keyframes ttSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.ttArt svg.ttMan.c{width:100%}
+.ttPlate{position:relative;z-index:2;width:min(100%,400px);margin-top:-4px;padding:11px 10px 10px;background:linear-gradient(100deg,#8f5c0a,#f3c03a 22%,#fff2b0 48%,#f3c03a 72%,#a86f10);color:#1d1300;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);overflow:hidden}
+.ttPlate::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-100%);animation:ttShine 3.4s 1.3s infinite}@keyframes ttShine{35%,100%{transform:translateX(100%)}}
+.ttPlate small{display:block;font:italic 700 12.5px/1.2 "Chakra Petch",sans-serif;letter-spacing:.14em}.ttPlate b{display:block;font-size:clamp(21px,6.3vw,27px);font-weight:900;line-height:1.3;letter-spacing:.03em}
+.hcer .ttN{display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(20px,6.2vw,27px);font-weight:900;line-height:1.3;margin-top:13px}.hcer .ttN.lg{font-size:clamp(14px,4.1vw,22px);gap:7px}.ttN .logo,.ttN svg{flex:none;margin:0}.hcer .ttS{color:#ffd978;font-weight:700;font-size:14.5px;margin-top:3px}
+.ttc .hcNum{margin-top:11px}.ttc .hcNum span b{color:#fff}.ttc .hcNum span:first-child b{color:#ffd35a}.hcer .ttW{font-size:13px;color:#c8cdd4;margin-top:9px}
+.ttCf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.ttCf i{position:absolute;top:-20px;width:var(--w);height:calc(var(--w)*.55);background:var(--k);animation:ttFall var(--d) var(--s) linear infinite}
+@keyframes ttFall{from{transform:translate3d(0,0,0) rotateZ(0) rotateX(0)}to{transform:translate3d(var(--x),112vh,0) rotateZ(var(--r)) rotateX(900deg)}}
+@media(max-height:680px){.ttArt{height:34vh}.ttc .hcM{margin-top:9px;padding-block:7px}.ttc .hcM small{display:none}.ttc .hcTop{min-height:30px}.ttc .hcS{padding-top:44px;padding-bottom:64px}.hcer .ttW{margin-top:6px}.hcer .ttN{margin-top:8px}}@media(max-width:350px){.ttPlate small{letter-spacing:.04em}}@media(prefers-reduced-motion:reduce){.ttCf i{animation-play-state:paused;top:var(--py)}.ttArt::before,.ttPlate::after{animation:none}}
+/* ほかのチームのタイトル決定（小さい知らせ） */
+.clRow .clIco svg,.clRow .clIco .logo{display:block;margin:0;border-radius:10px}
 /* 殿堂入り式典（「開幕へ」のあと） */
 .hcer{position:fixed;inset:0;z-index:9000;background:#08090c;color:#eef0f3;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;outline:0;transition:opacity .35s}.hcer.out{opacity:0;pointer-events:none}body.hcOn{overflow:hidden}
 .hcBeam{position:absolute;left:50%;top:-12%;width:min(170vw,900px);height:95%;transform:translateX(-50%);background:conic-gradient(from 161deg at 50% 0,transparent 0deg,color-mix(in srgb,var(--c) 26%,transparent) 15deg,color-mix(in srgb,var(--c) 26%,transparent) 23deg,transparent 38deg);-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent);animation:hcFade .9s both;pointer-events:none}
@@ -2495,6 +2515,7 @@ body.owsLock{overflow:hidden}
 .owsSt .pkCard{width:100%}
 .ows button:focus-visible,.owsOt:focus-within{outline:2.5px solid var(--blue);outline-offset:2px}
 @media (max-height:720px){.owsLv{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(62px,1fr))}.owsLv span{font-size:11.5px}}
+@media (max-width:350px) and (max-height:720px){.owsLv span{font-size:10.5px;white-space:nowrap}}
 @media (max-height:720px) and (min-width:360px){.owsLg{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 1px}}
 @media (max-height:640px){.owsB{padding-top:10px}.owsP{gap:10px}.owsCs{gap:7px 0}.owsCs button{width:40px;height:40px}.owsF{padding:7px 14px 8px}.owsF button{height:46px}}
 @media (min-width:700px){   /* PC・タブレット・スマホの横向き：左にマシン、右に選ぶ項目 */
@@ -3126,6 +3147,11 @@ body.career.pcRace .radio .rw{font-size:9.5px;padding:1px 4px}
 .dcHead .face{border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .dcHead .dcRec{margin-left:auto;flex:none}   /* カードの「戦績」 */
 #profModal .profBox{width:min(820px,100%)}
+#profModal.boxM .box.hasSign{padding-bottom:0}
+.prSign{position:sticky;bottom:0;z-index:3;display:flex;gap:12px;align-items:center;margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.prSm{flex:none;display:grid;gap:2px;font-size:12px;color:var(--muted)}.prSm b{font-family:"Chakra Petch","M PLUS 1p",sans-serif;font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}.prSm b.lossT{color:var(--red,#d3202f)}.prSm small{font-size:11px;font-weight:500}
+.prSign .b{flex:1;min-width:0;min-height:50px;font-size:15px;font-weight:700}
+@media (max-width:640px){.prSign{margin:12px -12px 0;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}}
 #profModal .recDetail{margin:0;border:0;padding:0;background:none}   /* 選手の顔（デフォルメの似顔絵） */
 .dcHead .face{flex:none}
 @media (max-width:480px){
@@ -4503,6 +4529,7 @@ button.spbQ.wait{cursor:pointer;background:rgba(255,178,0,.18);border-color:rgba
 @media (min-width:561px){.detPage .dpBackB{display:none}.detPage .dpAct.noAct{display:none}}
 @media (max-width:560px){.detPage .dpTop{display:none}}
 @media (min-width:561px){.detPage .dpAct{bottom:12px}}
+.detPage .dpAct.noAct .dpBackB{flex:1;justify-content:center;text-align:center}
 .detPage.recOn .mkRD{display:none}
 .detPage .detRec .prHead .prClose{display:none}
 .detPage .detRec .prGrid>.prBox:first-child{display:none}   /* 戦績の画面では能力は出さない（能力の画面で見られる） */
@@ -4672,7 +4699,9 @@ body.career #resultModal .boxX{display:none}
 @media (max-width:560px){
   .ciModal,.modal.boxM,#resultModal.boxM{align-items:center;padding:12px 10px calc(12px + 10vh + env(safe-area-inset-bottom))}
   .ciModal>.ciSheet,.modal.boxM>.box,#resultModal.boxM>.box{border-radius:22px;max-height:calc(100vh - 24px - 10vh - env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - 10vh - env(safe-area-inset-bottom));padding-bottom:0;animation-name:ciPop}
-  .ciModal:not(.popTall) .ciGrab,.modal.boxM:not(.popTall) .ciGrab{display:none}
+  .ciModal:not(.popTall) .ciGrab,.modal.boxM:not(.popTall) .ciGrab,.modal.noGrab .ciGrab{display:none}
+  .modal.noGrab .ciHead{top:0}
+  .ciGrab{touch-action:none}
   .ciModal:not(.popTall) .ciHead,.modal.boxM:not(.popTall) .ciHead{top:0}
   .modal.boxM.profM:not(.popTall) .prHead{top:0}
   .ciModal.closing:not(.popTall) .ciSheet{animation-name:ciPopOut}
@@ -4726,8 +4755,6 @@ body.hqNoHdr > header{display:none}
 /* 順位表：名前は2行で高さをそろえる。自チームはチームカラーの帯。トップとの差はスマホでは PTS の下に */
 .rcDrv{display:inline-flex;align-items:center;gap:6px;text-align:left}
 .rcNm{display:flex;flex-direction:column;line-height:1.2;min-width:0}.rcNm b{font-size:13.5px}.rcNm .muted{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
-#records .rcStand tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--tc,#17b8c4)}
-#records .rcStand tr.mine{background:color-mix(in srgb,var(--tc,#17b8c4) 10%,transparent)}
 .rcGap{display:none}
 .rcViews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:var(--btn)}
 .rcViews button{min-height:40px;padding:2px 4px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:700 12.5px inherit;font-family:inherit;line-height:1.25;word-break:keep-all;cursor:pointer}
@@ -4738,7 +4765,7 @@ body.hqNoHdr > header{display:none}
 .rcLeg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 6px;font-size:12px;color:var(--muted)}
 .rcLeg span{display:inline-flex;align-items:center;gap:5px}
 .rcLeg i{width:14px;height:12px;border-radius:3px}
-.rcLeg i.mine{background:color-mix(in srgb,var(--tc,#17b8c4) 22%,transparent);box-shadow:inset 3px 0 0 var(--tc,#17b8c4)}
+.rcLeg i.mine{background:color-mix(in srgb,#00c8ff 24%,transparent);box-shadow:inset 3px 0 0 #00a9da}
 .rcLeg i.sis{background:rgba(255,154,60,.2);box-shadow:inset 3px 0 0 #ff9a3c}
 #records .rcStand tr.sis{background:rgba(255,154,60,.1)}
 #records .rcStand tr.sis td:first-child{box-shadow:inset 4px 0 0 #ff9a3c}
@@ -5279,10 +5306,6 @@ button.b.skipBtn:hover{background:rgba(255,255,255,.24)}
 #records .muted,#records small.muted,#records .kick,#records .rcLeg,#records .atWhen,#records .rcDCs,#records .rcDCname,#records .rlB,#records .stand th{color:var(--recMuted)!important}
 #records .stand td.n,#records .rcPts,#records .rcDCs b,#records .rcDCr b,#records .atT td.n,#records .rcP{font-family:"Chakra Petch",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 #records .stand th{font-weight:700}
-/* 自チームの行：左の線をやめて、薄いチームカラーの地に黒い文字 */
-#records .rcStand tr.mine td:first-child{box-shadow:none}
-#records .rcStand tr.mine,#records .atT tr.atMine,#records .atT tr.atMine td{background:color-mix(in srgb,var(--tc,#17b8c4) 13%,transparent)!important}
-#records .rcDC.mine{box-shadow:none;background:color-mix(in srgb,var(--tc,#17b8c4) 13%,var(--bg))}
 /* 各戦の結果の色：文字の色ではなく、色の付いた小さな四角 */
 .rlMy b.p1,.rlMy b.pod,.rlMy b.dnf{color:var(--text)!important;padding:0 5px;border-radius:3px}
 .rlMy b.p1{background:#f5c518}.rlMy b.pod{background:#cfe9da}.rlMy b.dnf{background:#f6d3d6}
@@ -5332,6 +5355,12 @@ button.b.skipBtn:hover{background:rgba(255,255,255,.24)}
 #records .rcDrvCards{border-top:2px solid var(--text)}
 #records .rcDC{margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent;padding:8px 6px}
 #records .rcDC.champRow{background:rgba(245,197,24,.14)}
+/* 自チームの行（2027-01-01）：水色の地と左の帯。前はチームカラーを薄く敷いていて、グレーや黒のチームでは目立たなかった。王者経験者（黄色の地）でも水色を優先する */
+#records{--mineBg:color-mix(in srgb,#00c8ff 20%,var(--bg));--mineBar:#00a9da}
+#records .stand tr.mine,#records .atT tr.atMine,#records .rcDC.mine{background:var(--mineBg)!important}
+#records .stand tr.mine td,#records .atT tr.atMine td{background:none!important}
+#records .stand tr.mine td:first-child,#records .atT tr.atMine td:first-child,#records .rcDC.mine{box-shadow:inset 4px 0 0 var(--mineBar)}
+@media (max-width:640px){#records .atT tr.atMine{box-shadow:inset 4px 0 0 var(--mineBar);padding-left:9px!important}#records .atT tr.atMine td:first-child{box-shadow:none}}
 #records .rcDC .rcDCn{font-family:"Chakra Petch",sans-serif;font-weight:700;color:var(--text);font-size:14px}
 #records .rcDrvSort .seg2 button{border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);font-weight:700}
 #records .rcDrvSort .seg2 button.on{background:#23272e;border-color:#23272e;color:#fff}
@@ -5894,7 +5923,7 @@ body.career.phoneRace.mateAskOn #radioBox .radio.radio::after{display:none}
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.20.1</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.21.0</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -10435,7 +10464,7 @@ function drawCarBrand(ctx, B, tilt){                        // tilt：リアウ�
 /* ===== 2026-12 マシンのラインの模様（リバリー）。車の座標：右（+x）が前、左右は ±y。
    車体（エンジンカバー〜サイドポッド＋モノコック〜ノーズ）の形で切り抜いて、サブの色の模様を塗る。
    リアウイングはどの模様でもサブの色（いつもの描き方のまま）。フロントウイングの線は模様しだい */
-const LIVS = [ ['std', '標準'], ['center', 'センター', 'センターライン'], ['side', 'サイド', 'サイドストライプ'], ['split', 'ツートン', '前後ツートン'], ['chevron', 'シェブロン'], ['tips', 'ノーズ', 'ノーズ＆ウイング'], ['sash', 'たすき'] ];   // [id, ボタンの名前, 正式な名前]
+const LIVS = [ ['std', '標準'], ['center', 'センター', 'センターライン'], ['side', 'サイド', 'サイドストライプ'], ['split', 'ツートン', '前後ツートン'], ['chevron', 'シェブロン'], ['tips', 'ノーズ', 'ノーズ＆ウイング'], ['speed', 'スピード', 'スピードライン'], ['flame', 'フレイム'] ];   // [id, ボタンの名前, 正式な名前]
 const LIV_FW_MAIN = new Set(['side', 'split']);
 let NOSE_M = 1.55, NOSE_T = 0.78;   // ノーズの太さ（中ほど x=12.2 と先端の手前 x=18.6 の、中心からの幅）。2026-12-26：丸くて太い形から、細くしぼって先を小さな丸にした形へ
 function livBody(g, D){                                  // 車体の輪郭（サイドポッド〜エンジンカバー〜ノーズ）。2026-12-22：曲線に
@@ -10463,13 +10492,20 @@ const LIV_DRAW = {   // 2026-12：スタイリッシュ版（細くしていく�
   tips: (g, c1, c2, D) => livClip(g, D, c2, () => {   // ノーズは斜めに切り、後ろへ細い帯を2本。エンジンカバーの先も斜め
     livPoly(g, [[12.5,-3],[22,-3],[22,3],[10.5,3]]); livPoly(g, [[9.7,-3],[10.7,-3],[9.2,3],[8.2,3]]); livPoly(g, [[7.6,-3],[8.1,-3],[6.6,3],[6.1,3]]);
     livPoly(g, [[-15,-1.3],[-7.5,-1.3],[-9,1.3],[-15,1.3]]); }),
-  sash: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 細めのたすき＋両側の細い線
-    livPoly(g, [[-8,-8],[-5,-8],[6.5,8],[3.5,8]]); livPoly(g, [[-9.6,-8],[-9.0,-8],[2.5,8],[1.9,8]]); livPoly(g, [[-4,-8],[-3.4,-8],[8.1,8],[7.5,8]]); })
+  speed: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 2027-01-01：後ろはサブの色、前へ行くほど細くなる斜めの線6本
+    livPoly(g, [[-15,-8],[-6.5,-8],[-9.5,8],[-15,8]]);
+    for(let i = 0, x = -5.4, w = 2.1; i < 6; i++){ livPoly(g, [[x,-8],[x+w,-8],[x+w-3,8],[x-3,8]]); x += w + 0.95 + i*0.08; w *= 0.72; } }),
+  flame: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 2027-01-01：ノーズから後ろへ流れる炎（「たすき」と入れ替え）。[炎の先の x, y, 次の谷の x, y]
+    let px = 9, py = -4; g.beginPath(); g.moveTo(21, -4); g.lineTo(px, py);
+    for(const [x, y, nx, ny] of [[-5,-5.1,5,-3.1],[-10,-2.9,4,-1.15],[-14,0,4,1.15],[-10,2.9,5,3.1],[-5,5.1,9,4]]){
+      g.bezierCurveTo((px + x)/2 + 1, py - 0.35, (px + x)/2 - 1, y - 0.35, x, y); g.bezierCurveTo((nx + x)/2 - 1, y + 0.35, (nx + x)/2 + 1, ny + 0.35, nx, ny); px = nx; py = ny; }
+    g.lineTo(21, 4); g.fill(); })
 };
 // AIのチームは、はじめて見たときにランダムで模様を決める（自チームは自分で選んだものだけ）。2026-12
 function livRand(not){ const ids = LIVS.map(x => x[0]).filter(id => id !== not); return ids[Math.floor(Math.random()*ids.length)]; }
 const livOfTeam = t => {
   if(!t) return 'std';
+  if(t.liv === 'sash') t.liv = 'flame';                        // なくした「たすき」のチームは、入れ替えた「フレイム」に
   if(t.liv === undefined && typeof career !== 'undefined' && career && t.id !== career.team) t.liv = livRand();
   return LIV_DRAW[t.liv] ? t.liv : 'std';
 };
@@ -10564,7 +10600,7 @@ function drawF1Car(ctx, col, col2, tcam, D, liv, o){
   // フロントウイング（欠けた側は、付け根に切れ端だけ残る）
   if(!noseOff) f1Wing(g, { D, fwL, fwR, col, col2, main: LP && LIV_FW_MAIN.has(liv) });
   // ノーズの先（ウイングの上にかぶせる）
-  if(!noseOff){ g.save(); g.beginPath(); g.rect(16.2, -NOSE_T - 0.45, 5, NOSE_T*2 + 0.9); g.clip(); livBody(g, D); g.fillStyle = !LP || liv === 'split' || liv === 'tips' ? col2 : col; g.fill();
+  if(!noseOff){ g.save(); g.beginPath(); g.rect(16.2, -NOSE_T - 0.45, 5, NOSE_T*2 + 0.9); g.clip(); livBody(g, D); g.fillStyle = !LP || liv === 'split' || liv === 'tips' || liv === 'flame' ? col2 : col; g.fill();
     const q = g.createLinearGradient(0, -NOSE_T - 0.25, 0, NOSE_T + 0.25); q.addColorStop(0, 'rgba(0,0,0,.4)'); q.addColorStop(0.5, 'rgba(255,255,255,.35)'); q.addColorStop(1, 'rgba(0,0,0,.4)'); g.fillStyle = q; g.fill(); g.restore(); }
   // 煤と砂ぼこり（車体の上にまだらに）
   if(D && (D.soot || D.dust)){
@@ -14532,6 +14568,14 @@ function showLeader(c){
   const txtCol = relLum(hexToRgb(c.m.color)) > 0.38 ? '#15171a' : '#ffffff';
   el.innerHTML = `<span class="lead-txt"><span class="lead-name" style="color:${chartColor(c.m.color)}">${esc(c.m.name)}</span><span class="lead-msg">NEW RACE LEADER</span></span>`
     + `<span class="lead-cap num" style="background:${esc(c.m.color)};color:${txtCol}">P1</span>`;
+  // キャリアでは「P1」の代わりにドライバーの顔（2026-12-31）。頭が少し上に飛び出す。顔がないときは「P1」のまま
+  const d = careerRace && career && career.drivers[c.m.name], t = d && teamOf(c.m.team);
+  if(d && d.face) try{
+    const svg = faceSvg(d.face, { size: 48, age: d.age, suit: t ? teamSuit(t) : FACE_FA_SUIT, mouth: false, bare: true }).replace('viewBox="0 0 64 64"', 'viewBox="9 6.5 46 46"');
+    const a = relLum(hexToRgb(FACE_HAIR[d.face.hc] || FACE_HAIR[0])), b = relLum(hexToRgb(c.m.color)), low = (Math.max(a, b) + 0.05)/(Math.min(a, b) + 0.05) < 1.8;   // 髪とチームカラーの明るさが近いときは縁取る
+    el.classList.add('hasFace'); el.querySelector('.lead-cap').textContent = '';
+    el.insertAdjacentHTML('beforeend', `<span class="lead-face${low ? ' rim' : ''}" aria-hidden="true">${svg}</span>`);
+  }catch(e){ quiet(e, true); }
   box.prepend(el);
   requestAnimationFrame(()=> el.classList.add('show'));
   setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(), 300); }, BANNER_MS + 400);
@@ -24862,7 +24906,8 @@ const FACE_GREY = '#9aa0a6', FACE_WHITE = '#e8e5de';
 const FACE_SHAPES = ['round','oval','square','chin','long','wide','heart'];   // 2026-12：面長・横長・逆三角を追加
 const FACE_HAIRS  = ['short','side','spiky','buzz','fringe','curly','slick','long','wave','bald','twoblock','pony','bun','afro','parted'];   // 2026-12：ツーブロック・ポニーテール・お団子・アフロ・七三分けを追加
 const FACE_HAIR_W = [ 14,     14,    9,      9,     10,      7,      9,      5,     8,     3,     8,         3,     3,    3,     8      ];
-const FACE_EYES   = ['round','dot','sharp','sleepy','big','narrow','droopy','upturn'];   // 2026-12：切れ長・たれ目・つり目を追加
+const FACE_EYES   = ['round','dot','sharp','sleepy','big','narrow','droopy','upturn','almond','double','lash','hooded','half','sanpaku','deep','smiley'];   // 2026-12：切れ長・たれ目・つり目を追加。12-31：almond から後ろの8種類を追加
+const FACE_IRIS   = ['#26262e','#6b4226','#a06a2c','#4f7d4a','#3f78b5','#7d8b99'];   // 瞳の色（黒・茶・こはく・緑・青・灰）。白目の見える almond・hooded・half・sanpaku だけに付く
 const FACE_BROWS  = ['straight','arch','thick','angled','thin','stubby','worried','raised'];   // 2026-12：太く短い・八の字・上がり眉を追加
 const FACE_MOUTHS = ['smile','flat','grin','smirk','small'];
 const FACE_FACIAL = ['none','stubble','mustache','goatee','beard','chin','chinstrap','sideburns'];   // 2026-12：あごひげだけ・あご線のひげ・もみあげを追加
@@ -24894,7 +24939,12 @@ const FACE_NAT_REGION = {
   GB:'mixed', FR:'mixed', CA:'mixed', AU:'mixed', US:'mixed', ZA:'safrica', IN:'southAsia', TH:'seAsia', CN:'east',
   JP:'east', KR:'east', MX:'latam', CL:'latam', BR:'brazil', KZ:'centralAsia'
 };
-function makeFace(rnd = Math.random, nat = ''){
+// 瞳の色（FACE_IRIS の番号）の出やすさ。国ではなく、選ばれた肌と髪の色に合わせる（2026-12-31）
+function faceIris(rnd, skin, hc){
+  const w = skin >= 5 ? [60,37,3,0,0,0] : skin >= 3 ? [44,42,10,3,1,0] : hc >= 4 && hc <= 6 ? [5,14,14,20,33,14] : hc >= 2 && hc <= 3 ? [16,34,17,12,14,7] : [44,40,8,3,3,2];
+  return facePick(rnd, [0,1,2,3,4,5], w);
+}
+function makeFace(rnd = Math.random, nat = '', old = false){   // old：2026-12-31より前の目だけ（同じ種から毎回作る顔を変えないため）
   const R = FACE_REGION[FACE_NAT_REGION[nat]] || null;
   const skin = R ? FACE_SKIN.indexOf(facePick(rnd, FACE_SKIN, R.skin)) : Math.floor(rnd()*FACE_SKIN.length);
   // 髪の色：国の重みに加えて、肌の色が濃いほど金髪・赤毛は出にくくする
@@ -24902,13 +24952,13 @@ function makeFace(rnd = Math.random, nat = ''){
   // 髪型：くせ毛の出やすさを国ごとに変える
   const curl = (R ? R.curl : 1) * (skin >= 6 ? 2.2 : 1);
   const hairW = FACE_HAIR_W.map((w, i) => FACE_HAIRS[i] === 'curly' || FACE_HAIRS[i] === 'wave' || FACE_HAIRS[i] === 'afro' ? w*curl : w);
-  return {
+  const F = {
     v: 1,
     shape: facePick(rnd, FACE_SHAPES, [5,5,5,5,3,3,3]),
     skin,
     hair: facePick(rnd, FACE_HAIRS, hairW),
     hc: facePick(rnd, [0,1,2,3,4,5,6,7], hw),
-    eyes: facePick(rnd, FACE_EYES, [5,5,5,5,5,4,4,4]),
+    eyes: facePick(rnd, FACE_EYES, old ? [5,5,5,5,5,4,4,4,0,0,0,0,0,0,0,0] : [5,5,5,5,5,4,4,4,5,5,3,4,3,3,4,2]),
     brows: facePick(rnd, FACE_BROWS, [5,5,5,5,5,3,3,3]),
     mouth: facePick(rnd, FACE_MOUTHS, [6,3,3,3,2]),
     facial: facePick(rnd, FACE_FACIAL, [62,16,8,7,7,5,4,4]),
@@ -24922,6 +24972,8 @@ function makeFace(rnd = Math.random, nat = ''){
     scar: rnd() < 0.03,
     greyAt: 31 + Math.floor(rnd()*8)          // 白髪が混じり始める年齢の目安（faceSvg で＋7年して使う＝38〜45歳）
   };
+  if(!old) F.ic = faceIris(rnd, skin, F.hc);   // 瞳の色（以前の顔は黒のまま）
+  return F;
 }
 /* 色を明るく（k>0）・暗く（k<0）する */
 function faceShade(hex, k){
@@ -25025,6 +25077,7 @@ function faceSvg(f, o = {}){
   if(f.scar && !small) P.push(`<path d="M41.6 33.4 L44.2 37" stroke="${faceShade(skin, -0.3)}" stroke-width=".9" stroke-linecap="round" opacity=".8"/>`);
   if(f.earring && !small) P.push(`<circle cx="16" cy="35.2" r="1.05" fill="none" stroke="#e6c35a" stroke-width=".8"/>`);
   // 目（左を描いて、右は左右反転して描く）
+  const IR = FACE_IRIS[f.ic || 0] || FACE_IRIS[0], INK = '#26262e', pupil = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${IR}"/>${f.ic ? `<circle cx="${x}" cy="${y}" r="${(r*0.5).toFixed(2)}" fill="${INK}"/>` : ''}<circle cx="${x + r*0.4}" cy="${y - r*0.42}" r="${(r*0.34).toFixed(2)}" fill="#fff"/>`;
   const E = {
     round:  `<ellipse cx="25" cy="31" rx="2.9" ry="3.5" fill="#26262e"/><circle cx="26" cy="29.7" r="1.05" fill="#fff"/>`,
     dot:    `<circle cx="25" cy="31" r="2" fill="#26262e"/>`,
@@ -25033,7 +25086,15 @@ function faceSvg(f, o = {}){
     big:    `<ellipse cx="25" cy="31" rx="3.4" ry="4.1" fill="#fff" stroke="#26262e" stroke-width=".9"/><ellipse cx="25.5" cy="31.6" rx="2.2" ry="2.7" fill="#26262e"/><circle cx="26.4" cy="30.3" r=".9" fill="#fff"/>`,
     narrow: `<path d="M21 31.2 Q25 29.2 29.2 31 Q25 32.6 21 31.2Z" fill="#26262e"/>`,
     droopy: `<path d="M21.2 30.4 Q24.6 28 28.6 30.6 Q28.4 33.2 25 33.4 Q22.4 33.2 21.2 30.4Z" fill="#26262e" transform="rotate(-10 25 31)"/><circle cx="26" cy="30.2" r=".85" fill="#fff"/>`,
-    upturn: `<path d="M21.2 32 Q24 29 28.8 29.6 Q28 32.4 25 33 Q22.6 33.2 21.2 32Z" fill="#26262e" transform="rotate(8 25 31)"/><circle cx="26" cy="30.4" r=".85" fill="#fff"/>`
+    upturn: `<path d="M21.2 32 Q24 29 28.8 29.6 Q28 32.4 25 33 Q22.6 33.2 21.2 32Z" fill="#26262e" transform="rotate(8 25 31)"/><circle cx="26" cy="30.4" r=".85" fill="#fff"/>`,
+    almond: `<path d="M20.6 31.8 Q24.2 26.8 29.4 31.2 Q25.6 35.8 20.6 31.8Z" fill="#fff"/>${pupil(25.2, 31.3, 2.45)}<path d="M20.2 32 Q24.2 26.8 29.5 31.2" fill="none" stroke="${INK}" stroke-width="1.35" stroke-linecap="round"/>`,
+    double: `<ellipse cx="25" cy="31.8" rx="2.7" ry="2.9" fill="${INK}"/><circle cx="26" cy="30.7" r=".95" fill="#fff"/><path d="M21.2 29.4 Q24.8 26.2 28.9 28.7" fill="none" stroke="${line}" stroke-width=".95" stroke-linecap="round"/>`,
+    lash:   `<ellipse cx="25.2" cy="31.5" rx="2.7" ry="3" fill="${INK}"/><circle cx="26.2" cy="30.4" r=".95" fill="#fff"/><path d="M21.4 30.6 Q24.8 26.9 28.8 29.6 M21.7 30.3 L20 29.2" fill="none" stroke="${INK}" stroke-width="1.05" stroke-linecap="round"/>`,
+    hooded: `<ellipse cx="25" cy="31.6" rx="3.6" ry="2.7" fill="#fff"/>${pupil(25.2, 31.9, 1.95)}<path d="M20.9 31.3 Q21.6 27.4 25.2 27.4 Q28.8 27.4 29.3 31 Q25 29.6 20.9 31.3Z" fill="${skinD}"/><path d="M20.8 31.4 Q25 29.5 29.4 31" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`,
+    half:   `<path d="M20.9 30 H29.3 Q29 34.6 25.1 34.6 Q21.2 34.6 20.9 30Z" fill="#fff"/><path d="M22.9 30 H27.5 Q27.6 33.6 25.2 33.6 Q22.8 33.6 22.9 30Z" fill="${IR}"/>${f.ic ? `<path d="M24 30 H26.4 Q26.4 32 25.2 32 Q24 32 24 30Z" fill="${INK}"/>` : ''}<path d="M20.4 29.9 H29.6" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+    sanpaku:`<ellipse cx="25" cy="31.2" rx="3.9" ry="3" fill="#fff" stroke="${INK}" stroke-width=".7"/>${pupil(25.4, 30.6, 1.45)}<path d="M20.9 30.4 Q24.6 27 29.2 30.2" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`,
+    deep:   `<path d="M20.2 30.6 Q24.8 25.8 29.8 30 Q29.4 32 28 32.6 Q24.4 29.6 20.2 30.6Z" fill="${skinD}"/><path d="M21.4 31.4 Q25 28.4 28.9 31.2 Q28.2 34.6 25.2 34.6 Q22.2 34.6 21.4 31.4Z" fill="${INK}"/><circle cx="26.1" cy="31.3" r=".9" fill="#fff"/>`,
+    smiley: `<path d="M20.9 33 Q24.8 26.6 29.1 33 Q25 30.4 20.9 33Z" fill="${INK}" stroke="${INK}" stroke-width=".7" stroke-linejoin="round"/>`
   }[f.eyes] || '';
   P.push(`<g transform="${eyeT}">${E}</g><g transform="translate(64 0) scale(-1 1)"><g transform="${eyeT}">${E}</g></g>`);
   // 眉
@@ -26674,18 +26735,138 @@ function checkClinch(){
   if(!cl.c){ const ct = teamTable(); if(ct[1] && ct[0].pts - ct[1].pts > R*(PTS[0] + PTS[1])){ cl.c = ct[0].id; out.c = { id: ct[0].id, gap: ct[0].pts - ct[1].pts, pts: ct[0].pts }; } }
   return out.d || out.c ? out : null;
 }
+const clGapTxt = g => g > 0 ? `最終戦で、2位に${g}ポイント差をつけて決めた。` : '最終戦で、2位と同点ながら上位に入った回数の差で決めた。';
+// 最終戦で決まったタイトル（それまでに決まっていないものだけ）
+function finalClinch(){
+  if(career.round < career.calendar.length) return null;
+  if(!career.clinch || career.clinch.season !== career.season) career.clinch = { season: career.season };
+  const cl = career.clinch, out = { season: career.season, R: 0 }, dt = driverTable(), ct = teamTable();
+  if(!cl.d && dt[1] && dt[0].pts > 0) out.d = { code: dt[0].code, team: dt[0].team ? dt[0].team.id : null, gap: dt[0].pts - dt[1].pts, pts: dt[0].pts };
+  if(!cl.c && ct[1] && ct[0].pts > 0) out.c = { id: ct[0].id, gap: ct[0].pts - ct[1].pts, pts: ct[0].pts };
+  return out.d || out.c ? out : null;
+}
+/* 横から見たマシン（2027-01-01）：右向き。座標は地面が y=0・上が −、全長 0〜480。c1：車体、c2：差し色、liv：ラインの種類、o.drv：ヘルメットを描く、o.co：スポンサー、o.name：チーム名の英字、o.no：フィンの番号、o.team：リアウイングの横の板にロゴを付けるチーム */
+let csSeq = 0;
+const csRgb = c => { c = c.replace('#', ''); if(c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16)); };
+const csNear = (p, q, k = 125) => { const A = csRgb(p), B = csRgb(q); return Math.hypot((A[0] - B[0])*0.9, (A[1] - B[1])*1.25, (A[2] - B[2])*0.75) < k; };   // 見分けにくいほど近い色か
+// チームのロゴの、地の四角がない形（48四方）。W：下の色。シンボルはチームのもう1色、見えにくければ白か黒
+function csTeamSym(t, W){
+  const own = !!t.logo, p = own ? null : palOf(t), a = own ? t.col || PALETTE[t.pal % PALETTE.length][0] : p[0], b = own ? t.col2 || (t.pal != null && PALETTE[t.pal % PALETTE.length][2]) || '#f5f5f5' : p[2];
+  const ink = lumOf(W) > 0.45 ? '#14161a' : '#ffffff', fg = [b, a].find(c => !csNear(c, W, 150)) || ink;
+  if(own){ const L = t.logo, S = OWN_SYM[L.sym] || OWN_SYM.bolt; return S.f(fg, W, logoTx(L.tx) || t.short); }
+  const f = LOGO_SYM[t.id]; if(!f) return '';
+  if(t.id === 'azu') return csNear('#ffffff', W, 190) || lumOf(W) > 0.45 ? f('@', W).replace('#fff', fg).replace('@', csNear('#ffffff', fg) ? ink : '#ffffff') : f(fg, W);   // A の字と横棒は別の色に
+  return f('@', W).replace(PALETTE[19][0], W).replace(/@/g, fg);   // 馬の目は下の色に抜く
+}
+const CS_BODY = 'M58 -43 C88 -46 118 -53 146 -66 C172 -79 190 -94 212 -100 Q222 -102 226 -95 L231 -80 C236 -72 242 -69 250 -68 L292 -67 C322 -65 352 -58 384 -49 C418 -40 446 -31 468 -20 Q477 -15 470 -11 L452 -11 C424 -14 400 -18 380 -21 L330 -14 L118 -12 C98 -14 76 -28 58 -36Z';
+const CS_LIV = {
+  std: 'M96 -12 C120 -34 176 -40 246 -36 L300 -30 L322 -14 L118 -11Z M430 -50 L480 -50 V0 H442 Z',
+  center: 'M50 -60 C90 -62 130 -82 190 -106 H240 L232 -88 C190 -82 150 -56 58 -33Z M250 -72 H300 C350 -68 420 -44 476 -18 L470 -11 C420 -34 350 -54 292 -59 H246Z',
+  side: 'M50 -44 C110 -44 170 -52 236 -50 C300 -48 380 -40 474 -16 L470 -10 C390 -30 310 -36 236 -37 C170 -38 110 -34 62 -32Z',
+  split: 'M286 -110 H490 V4 H238 Z M262 -110 H274 L226 4 H214 Z',
+  chevron: 'M196 -110 H214 L262 -52 L206 4 H188 L242 -52Z M164 -110 H180 L228 -52 L172 4 H156 L208 -52Z M232 -110 H254 L302 -52 L246 4 H224 L280 -52Z',
+  tips: 'M40 -110 H150 L112 4 H40Z M396 -60 H408 L392 4 H380Z M418 -60 H490 V4 H402Z',
+  speed: 'M70 -110 H122 L92 4 H40Z M134 -110 H152 L122 4 H104Z M166 -110 H181 L151 4 H136Z M195 -110 H207 L177 4 H165Z M221 -110 H230 L200 4 H191Z M243 -110 H249 L219 4 H213Z',
+  flame: 'M490 -60 H330 C290 -72 250 -70 196 -82 C226 -68 246 -62 270 -58 C220 -60 170 -58 112 -62 C160 -50 210 -48 248 -42 C200 -38 160 -36 104 -30 C160 -26 220 -28 268 -26 C240 -20 210 -18 176 -12 C240 -8 300 -10 340 4 H490Z'
+};
+function carSide(c1, c2, liv, o = {}){
+  const id = 'cs' + (++csSeq), dk = (c, k) => faceShade(c, -k), lt = (c, k) => faceMix(c, '#ffffff', k), L = CS_LIV[liv] ? liv : 'std', fw = L === 'split' || L === 'tips' || L === 'flame' ? c2 : c1, fw2 = fw === c1 ? c2 : c1, rw = L === 'std' || L === 'side' || L === 'flame' ? c2 : c1;
+  /* スポンサー（背景の板なし）：マーク＋英字。文字は車体に合わせて白か黒。マークは会社の色のまま使い、車体の色に近くて見えない色だけ、白か黒に置きかえる。
+     どちらも、ラインに重なっても読めるよう車体の色でふちどる */
+  const decal = (co, x, y, w, mh, fs0) => { const K = SP_LOGO[co]; if(!K) return ''; const ink = lumOf(c1) > 0.45 ? '#14161a' : '#ffffff', F = spFit(K, mh, mh*0.13, w, fs0), b = K.bx, map = {}; let n = 0;
+    const col = c => map[c] || (map[c] = c.toLowerCase() === K.bg.toLowerCase() ? c1 : csNear(c, c1) ? (n++ ? faceMix(ink, c1, 0.42) : ink) : c), sym = K.sym().replace(/(fill|stroke)="(#[0-9a-fA-F]{3,6})"/g, (_, a, c) => `${a}="${col(c)}"`), sil = K.sym().replace(/ (stroke)="#[0-9a-fA-F]{3,6}"/g, '').replace(/fill="#[0-9a-fA-F]{3,6}"/g, `fill="${c1}"`).replace(/stroke-width="[\d.]+"/g, 'stroke-width="12"');
+    const at = `translate(${F.x - b[0]*F.s} ${-(b[2] + b[3])/2*F.s}) scale(${F.s}) translate(2.4 2.4) scale(.9)`;
+    return `<g transform="translate(${x} ${y}) rotate(-3)"><g transform="${at}"><g stroke="${c1}" stroke-width="7" stroke-linejoin="round">${sil}</g>${sym}</g><text x="${F.tx}" y="${F.ty}" style='font:${spWordFont(K, F.fs)};letter-spacing:${K.ws[2]}em' fill="${ink}" stroke="${c1}" stroke-width="4.6" paint-order="stroke" stroke-linejoin="round">${esc(K.w)}</text></g>`; };
+  const nbg = L === 'split' || L === 'flame' ? c2 : c1, nlt = lumOf(nbg) > 0.45, nm = (o.name || '').slice(0, 14), nfs = Math.min(14.5, 76/Math.max(3, nm.length));
+  const wheel = (x, k) => `<g transform="translate(${x} -36.5)"><circle r="36.5" fill="url(#${id}t)"/><circle r="36" fill="none" stroke="#3b3e45" stroke-width="1"/><circle r="29.5" fill="none" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="58 34.7" transform="rotate(${k})"/><circle r="23.5" fill="#0b0c0f"/><circle r="22" fill="url(#${id}r)"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path d="M0 -5 L3.4 -20.5 Q0 -21.6 -3.4 -20.5Z" fill="#0d0f13" opacity=".62" transform="rotate(${i*40 + 12})"/>`).join('')}<circle r="22" fill="none" stroke="${c2}" stroke-width="1.8" opacity=".9"/><circle r="4.6" fill="#c9ced6"/><circle r="2.2" fill="#30343c"/><path d="M-26 -17 A31 31 0 0 1 6 -30.6" fill="none" stroke="#fff" stroke-width="3" opacity=".16" stroke-linecap="round"/></g>`;
+  const far = x => `<ellipse cx="${x}" cy="-35" rx="34" ry="35" fill="#08090b"/>`;
+  return `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".22" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient><radialGradient id="${id}t"><stop offset=".62" stop-color="#1b1d21"/><stop offset=".84" stop-color="#26282d"/><stop offset="1" stop-color="#0c0d0f"/></radialGradient><radialGradient id="${id}r" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#7b828d"/><stop offset=".55" stop-color="#3a3f48"/><stop offset="1" stop-color="#1a1d22"/></radialGradient><linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><clipPath id="${id}c"><path d="${CS_BODY}"/></clipPath><clipPath id="${id}q"><path d="M112 -14 C120 -30 150 -44 186 -54 C214 -62 244 -63 262 -60 Q270 -58 268 -50 L262 -32 C256 -22 240 -16 222 -13Z"/></clipPath></defs>
+  <ellipse cx="238" cy="1" rx="236" ry="6" fill="#000" opacity=".5"/>
+  ${far(90)}${far(380)}
+  <path d="M40 -58 L36 -30 L64 -30 L72 -44Z" fill="#14161a"/><path d="M44 -34 H78" stroke="${dk(c2, 0.2)}" stroke-width="4"/>
+  <path d="M58 -40 L88 -34 M56 -33 L86 -44 M370 -40 L392 -30 M366 -30 L392 -40 M374 -46 L392 -44" stroke="#17191d" stroke-width="4"/>
+  <path d="M100 -12 Q108 -3 122 -3 H330 Q348 -4 356 -14 L330 -12Z" fill="#101216"/><path d="M122 -3.6 H330" stroke="#3a3e46" stroke-width="1.4"/>
+  <path d="M108 -18 H330 L396 -30 L376 -7 H112Z" fill="#101216"/>
+  ${(() => { // シャークフィン：エンジンカバーの背から後ろへ伸びる薄い板。吸気口の後ろは平らで、途中から折れて下がる。o.no：載せる番号
+    const d = 'M214 -100.500 L172 -98.500 L108 -79 L102 -46 L212 -84Z', fc = L === 'center' ? c2 : c1;
+    return `<clipPath id="${id}f"><path d="${d}"/></clipPath><path d="${d}" fill="${fc}"/><g clip-path="url(#${id}f)">${L === 'center' ? '' : `<path d="${CS_LIV[L]}" fill="${c2}"/>`}<path d="${d}" fill="#000" opacity=".16"/></g><path d="M206 -99.300 L172.200 -97.800 L108.600 -78.400 L107.500 -72" fill="none" stroke="#fff" stroke-width="1.4" opacity=".5"/>`; })()}
+  <path d="${CS_BODY}" fill="${c1}"/><g clip-path="url(#${id}c)"><path d="${CS_LIV[L]}" fill="${c2}"/><path d="${CS_BODY}" fill="url(#${id}b)"/><path d="M58 -38.5 C88 -41.5 118 -48.5 148 -62 C174 -75 191 -90 211 -95.5" fill="none" stroke="#fff" stroke-width="2.2" opacity=".35"/><path d="M262 -64 L292 -63 C322 -61 352 -54 384 -45 C418 -36 446 -27 466 -17" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/></g>
+  <path d="M120 -20 C142 -42 180 -52 226 -57" fill="none" stroke="#000" stroke-width="5" opacity=".16" transform="translate(0 -5)"/>
+  <path d="M112 -14 C120 -30 150 -44 186 -54 C214 -62 244 -63 262 -60 Q270 -58 268 -50 L262 -32 C256 -22 240 -16 222 -13Z" fill="${c1}"/><g clip-path="url(#${id}q)"><path d="${CS_LIV[L]}" fill="${c2}"/><rect x="100" y="-66" width="175" height="56" fill="url(#${id}p)"/></g>
+  <path d="M258 -58 Q270 -59 268 -50 L261 -33 Q256 -32 255 -40Z" fill="#07080a"/><path d="M112 -14 C120 -30 150 -44 186 -54 C214 -62 244 -63 262 -60" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><path d="M222 -13 C240 -16 256 -22 262 -32 L296 -24 L330 -14Z" fill="#000" opacity=".38"/>
+  ${[0, 1, 2, 3, 4].map(i => `<path d="M${142 + i*9} ${-43 - i*2.6} l9 6" stroke="#000" stroke-width="2" opacity=".55"/>`).join('')}
+  ${o.co ? decal(o.co, 197, -35, 112, 30, 18) : ''}${nm ? `<text transform="translate(317 -36) rotate(5)" text-anchor="middle" style='font:italic 700 ${nfs}px "Chakra Petch",sans-serif;letter-spacing:.04em' fill="${nlt ? '#14161a' : '#fff'}" stroke="${nbg}" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">${esc(nm)}</text>` : ''}
+  ${o.no != null && o.no !== '' ? `<text transform="translate(${L === 'tips' ? '153 -73.500' : '139 -69.500'}) rotate(-11)" text-anchor="middle" style='font:italic 700 20px "Chakra Petch",sans-serif' fill="${lumOf(L === 'center' ? c2 : c1) > 0.45 ? '#14161a' : '#fff'}" stroke="${L === 'center' ? c2 : c1}" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">${o.no}</text>` : ''}
+  <path d="M206 -99 Q216 -103 222 -97 L226 -84 L214 -83Z" fill="#07080a"/><path d="M226 -95 L231 -80 C236 -72 242 -69 250 -68 L240 -67 L222 -70Z" fill="#0b0c0f"/>
+  <path d="M236 -68 C238 -74 244 -74 250 -73 L284 -70 L292 -66 L246 -64Z" fill="#090a0c"/>
+  ${o.drv ? `<g transform="translate(252 -81)"><path d="M-12.5 9 Q-15 -13 0 -14 Q14 -14 14.4 1 L13 9 Q0 13 -12.5 9Z" fill="${c2}"/><path d="M-13 0 Q-6 -5 -2 -14 L-6 -13 Q-14 -9 -13 0Z" fill="${c1}"/><path d="M0 -6 Q8 -8 14 -4 L14.2 3 Q6 4 1 2Z" fill="#14171c"/><path d="M4 -5 Q9 -6 12.6 -4" stroke="#9fd4ff" stroke-width="1.5" fill="none"/></g>` : ''}
+  ${(() => { // ヘイロー：座席の両わきの付け根から細い輪が前へ伸び、前の1本の柱が斜め前へ下りて車体に付く
+    // 後ろは頭の横の台（ヘッドレスト）から水平に近い角度で出て、前でなめらかに細い柱へ移り、斜め前へ下りる
+    const ring = 'M223 -82.500 C236 -85.600 250 -89.200 266 -90 C275 -90.400 282.500 -90 287.500 -87.800 C291.500 -86 294 -82.800 296.800 -79 C300.500 -74 305 -68 314 -60.800 L301.500 -62.800 C298.500 -67.500 295 -73.500 291.600 -78.600 C289 -82.600 286.500 -84.800 282 -85.500 C276 -86.400 270 -86.100 263.500 -85.100 C254 -83.600 247.500 -80.800 243 -76.500 Q240 -72.500 234 -71 L206 -66.500 Q215 -74 223 -82.500Z';
+    const top = 'M229 -84 C240 -86.800 252 -89.200 266 -90 C275 -90.400 282.500 -90 287.500 -87.800 C291.500 -86 294 -82.800 296.800 -79 L294.600 -79.400 C292 -83.200 289.500 -85.700 286 -87 C281 -88.700 274 -88.700 266 -88 C253 -87 241 -84.600 229 -81.600Z';
+    return `<path d="M224 -94 L229 -88.500 L241 -76 Q245 -70.500 250 -67 L236 -67 L212 -72 Q219 -80 224 -94Z" fill="#15181d"/><path d="M226 -87 L232 -85.500 L240 -76" fill="none" stroke="#2c313a" stroke-width="1.6"/><path d="${ring}" fill="#101217"/><path d="M234 -71 Q240 -72.500 243 -76.500 C247.500 -80.800 254 -83.600 263.500 -85.100 C270 -86.100 276 -86.400 282 -85.500 C286.500 -84.800 289 -82.600 291.600 -78.600 C295 -73.500 298.500 -67.500 301.500 -62.800" fill="none" stroke="#000" stroke-width="1.5" opacity=".45"/><path d="${top}" fill="${c2}"/><path d="M232 -83.800 C243 -86.400 254 -88.500 266 -89.200 C275 -89.600 282 -89.200 286.800 -87.100 C289.800 -85.700 291.600 -83.800 293.200 -81.600" fill="none" stroke="#fff" stroke-width=".8" opacity=".5" stroke-linecap="round"/><path d="M297.500 -64.800 Q303 -66 307 -66.300 L315 -60.400 L297 -61.800Z" fill="#0b0c0f"/>`; })()}
+  <path d="M276 -62 L280 -72" stroke="#0d0e11" stroke-width="2"/><rect x="273" y="-79" width="13" height="7.5" rx="2" fill="${c2}"/>
+  <path d="M60 -84 L66 -46" stroke="#14161a" stroke-width="5"/><path d="M12 -98 H64 Q70 -98 70 -92 L66 -62 Q64 -52 54 -50 L36 -49 Q22 -50 18 -62Z" fill="${rw}"/><path d="M12 -98 H64 Q70 -98 70 -92 L66 -62 Q64 -52 54 -50 L36 -49 Q22 -50 18 -62Z" fill="url(#${id}p)"/><path d="M12 -98 H64 Q70 -98 70 -92" fill="none" stroke="#fff" stroke-width="1.6" opacity=".5"/>${o.team ? `<svg x="22.5" y="-96" width="39" height="39" viewBox="0 0 48 48">${csTeamSym(o.team, rw)}</svg>` : '<path d="M16 -86 L68 -81" stroke="#000" stroke-width="1.6" opacity=".35"/>'}
+  <path d="M424 -12 L470 -11 Q482 -10 484 -4 H420Z" fill="#101216"/><path d="M426 -26 Q446 -29 462 -19 L480 -9 Q486 -5 482 -3 H428 Q422 -6 423 -14Z" fill="${fw}"/><path d="M426 -26 Q446 -29 462 -19 L480 -9 Q486 -5 482 -3 H428 Q422 -6 423 -14Z" fill="url(#${id}p)"/><path d="M428 -18 Q448 -19 470 -9" fill="none" stroke="${fw2}" stroke-width="3.4"/>
+  ${wheel(82, 20)}${wheel(388, 65)}`;
+}
+/* 自チームのタイトル獲得の祝い（2027-01-01）：全画面で、ドライバーズ → コンストラクターズの順に1つずつ出す。タップで次へ
+   ・見た目と音だけ。ほかのチームのタイトルは、これまでどおり小さい知らせ（openClinch） */
+function titleCer(cl, done){
+  const me = myTeam(), H = career.history || [], Y = SY(cl.season), PS = [], [t1, t2] = teamSuit(me), L = myLivery(me);
+  const run = f => { let n = 1; for(let y = cl.season - 1; H.some(h => h.season === y && f(h)); y--) n++; return n; };
+  const nth = f => { const n = H.filter(f).length + 1, r = run(f); return r > 1 ? `${r}年連続${n > r ? `・通算${n}度目` : ''}の` : n > 1 ? `${n}度目の` : '初の'; };
+  const when = (g) => cl.R ? `残り${cl.R}戦で決定 ・ 2位に${g}点差` : g > 0 ? `最終戦で決定 ・ 2位に${g}点差` : '最終戦で決定 ・ 2位と同点';
+  const log = (career.raceLog || []).filter(q => q.season === cl.season && q.res), cnt = (f, k) => log.reduce((a, q) => a + q.res.filter(x => f(x) && x[2] && x[2] <= k).length, 0);
+  if(cl.d && cl.d.team === me.id) PS.push({ k: 'd', c: cl.d.code });
+  if(cl.c && cl.c.id === me.id) PS.push({ k: 'c' });
+  if(!PS.length){ done(); return; }
+  const other = career.clinch || {}, dbl = (cl.d ? cl.d.team === me.id : other.d && (me.drivers || []).includes(other.d)) && (cl.c ? cl.c.id === me.id : other.c === me.id);
+  const art = q => { const cs = q.k === 'd' ? [q.c] : me.drivers.slice(0, 2), K = nfPodKit({ h: 'title' + Y + q.k, pod: cs.map(c => ({ c, t: me.id })) }, 'T'), z = K.ppl.filter(Boolean);
+    const P = q.k === 'd' ? K.man(z[0], 0, 0, 1, PZ.up2, K.cup(0, -154, 1.05, 0))
+      : (z[1] ? K.man(z[1], 37, 0, .92, { l: { h: [-27, -152], a: -5 }, r: { h: [32, -133], k: 'one', a: 6 }, w: -1 }, '') : '') + K.man(z[0], z[1] ? -37 : 0, 0, .92, { l: { h: [-32, -133], k: 'one', a: -6 }, r: { h: [27, -152], a: 5 }, w: 1 }, '') + K.cup(0, -146, 1.05, 0) + `<g transform="translate(-121 8) scale(.505)">${carSide(t1, L.color2 || t2, L.liv, { team: me, no: carNo(me.drivers[0]) || '', co: wingCoOf(me), name: wingTeamName(career.title && career.title.on && career.title.prev ? { name: me.tbase || career.title.prev.name } : me) })}</g>`;
+    const bx = q.k === 'd' ? '-95 -216 190 176' : '-124 -206 248 215'; return `<svg class="ttMan${q.k === 'c' ? ' c' : ''}" preserveAspectRatio="xMidYMax meet" viewBox="${bx}" aria-hidden="true"><defs>${K.D.join('')}</defs>${P}</svg>`; };
+  const A = (i, c, h, t = 'div') => `<${t} class="hcA ${c}" style="--i:${i}">${h}</${t}>`, num = X => X.map(([l, v]) => `<span><b>${v}</b><small>${l}</small></span>`).join('');
+  const page = q => { const D = q.k === 'd', d = D && career.drivers[q.c], f = D ? x => x[0] === q.c : x => x[1] === me.id, top = D ? cl.d : cl.c;
+    return A(150, 'ttArt', art(q)) + A(700, 'hcF2 ttPlate', `<small>${Y} ${D ? "DRIVERS' CHAMPION" : "CONSTRUCTORS' CHAMPIONS"}</small><b>${D ? 'ドライバーズ王者' : 'コンストラクターズ王者'}</b>`)
+      + A(1100, 'ttN' + ((D ? d.name : me.name).length > 13 ? ' lg' : ''), D ? natFlag(q.c, 17) + `<span>${esc(d.name)}</span>` : teamLogo(me, 30) + `<span>${esc(me.name)}</span>`, 'p')
+      + A(1250, 'ttS', (D ? nth(h => h.champ === q.c) : nth(h => h.champTeam === me.id)) + (D ? '世界タイトル' : 'チームタイトル'), 'p')
+      + A(1500, 'hcNum', num([['ポイント', top.pts], ['優勝', cnt(f, 1)], ['表彰台', cnt(f, 3)], ['レース', log.length]]))
+      + A(1750, 'ttW', when(top.gap), 'p') + (dbl && q === PS[PS.length - 1] ? A(2100, 'hcM', `${teamLogo(me, 26)}<span>ダブルタイトル達成<small>ドライバーズとコンストラクターズの両方を制覇</small></span>`) : ''); };
+  const m = document.createElement('div'); let k = 0, t0 = 0, tm = [];
+  m.id = 'titleCer'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'タイトル獲得'); m.tabIndex = -1; m.className = 'hcer ttc';
+  m.style.setProperty('--t1', t1); m.style.setProperty('--c', '#ffd35a');
+  const conf = (() => { const C = ['#ffd35a', '#fff2b0', t1, t2, '#ffffff'], r = Math.sin; let o = '', z = 7; const q = (a, b) => { z = (z*16807) % 2147483647; return a + (z/2147483647)*(b - a); };
+    for(let i = 0; i < 54; i++) o += `<i style="left:${q(-4, 102).toFixed(1)}%;--w:${q(6, 12).toFixed(1)}px;--k:${C[i % 5]};--d:${q(3.6, 7).toFixed(2)}s;--s:${(-q(0, 7)).toFixed(2)}s;--x:${q(-50, 50).toFixed(0)}px;--r:${q(-500, 500).toFixed(0)}deg;--py:${q(0, 90).toFixed(0)}%"></i>`; return o; })();
+  const fan = () => { tm.forEach(clearTimeout); tm = []; try{ SFX.finish(); [500, 1300, 2000].forEach(w => { tm.push(setTimeout(() => { try{ SFX.fwLaunch(); }catch(e){ quiet(e); } }, w)); tm.push(setTimeout(() => { try{ SFX.fwBoom(); }catch(e){ quiet(e); } }, w + 420)); }); }catch(e){ quiet(e); } };
+  const fin = () => { tm.forEach(clearTimeout); document.removeEventListener('keydown', key, true); document.body.classList.remove('hcOn'); try{ done(); }finally{ m.classList.add('out'); setTimeout(() => m.remove(), 380); } };
+  const next = () => { if(m.classList.contains('out')) return; if(Date.now() - t0 < 2000 && !m.classList.contains('all')){ m.classList.add('all'); return; } if(++k >= PS.length) fin(); else draw(); };
+  const draw = () => { m.classList.remove('all');
+    m.innerHTML = `<div class="hcBeam" aria-hidden="true"></div><div class="ttCf" aria-hidden="true">${conf}</div><div class="hcTop"><span>${Y} WORLD CHAMPION</span></div><div class="hcS"><div class="hcI">${page(PS[k])}</div></div>
+      <div class="hcTap">${PS.length > 1 ? `<div class="hcD" aria-hidden="true">${PS.map((_, i) => `<i class="${i === k ? 'n' : ''}"></i>`).join('')}</div>` : ''}${k < PS.length - 1 ? 'タップで次へ' : 'タップで閉じる'}</div>`;
+    t0 = Date.now();
+    fan(); };
+  const key = ev => { if(!m.isConnected){ document.removeEventListener('keydown', key, true); return; } if(['Enter', ' ', 'ArrowRight', 'Escape'].includes(ev.key)){ ev.preventDefault(); ev.stopPropagation(); if(!ev.repeat) next(); } };
+  m.onclick = next; document.addEventListener('keydown', key, true); document.body.classList.add('hcOn'); document.body.appendChild(m); draw(); m.focus({ preventScroll: true });
+}
+// 知らせを出す順番：自チームのタイトルは全画面 → ほかのチームのタイトルは小さい知らせ
+function clinchShow(cl, after){
+  const me = career.team, a = { ...cl }, b = { ...cl }; if(cl.d) delete (cl.d.team === me ? b : a).d; if(cl.c) delete (cl.c.id === me ? b : a).c;
+  const rest = () => { if(b.d || b.c) openClinch(b); else if(after) after(); };
+  if(a.d || a.c){ try{ titleCer(a, rest); }catch(e){ quiet(e, true); const m = $('#titleCer'); if(m) m.remove(); document.body.classList.remove('hcOn'); openClinch(cl); } } else rest();
+}
 function clinchLines(cl){
   const me = career.team, L = [];
   if(cl.d){ const d = career.drivers[cl.d.code], t = teamOf(cl.d.team), mine = cl.d.team === me;
-    L.push({ mine, h: `${d ? d.name : cl.d.code}が${SY(cl.season)}年のドライバーズチャンピオンに決定`, b: `${t ? t.name + 'の' : ''}${cl.d.code}が${cl.d.pts}ポイント。残り${cl.R}戦を残して2位に${cl.d.gap}ポイント差をつけ、逆転の可能性がなくなった。` }); }
+    L.push({ mine, ic: d ? driverFace(cl.d.code, t ? teamSuit(t) : FACE_FA_SUIT, 48, t ? teamCap(t) : null) : '', h: `${d ? d.name : cl.d.code}が${SY(cl.season)}年のドライバーズチャンピオンに決定`, b: `${t ? t.name + 'の' : ''}${cl.d.code}が${cl.d.pts}ポイント。${cl.R ? `残り${cl.R}戦を残して2位に${cl.d.gap}ポイント差をつけ、逆転の可能性がなくなった。` : clGapTxt(cl.d.gap)}` }); }
   if(cl.c){ const t = teamOf(cl.c.id), mine = cl.c.id === me;
-    L.push({ mine, h: `${t ? t.name : ''}が${SY(cl.season)}年のコンストラクターズチャンピオンに決定`, b: `${cl.c.pts}ポイント。残り${cl.R}戦を残して2位に${cl.c.gap}ポイント差をつけ、逆転の可能性がなくなった。` }); }
+    L.push({ mine, ic: t ? teamLogo(t, 48) : '', h: `${t ? t.name : ''}が${SY(cl.season)}年のコンストラクターズチャンピオンに決定`, b: `${cl.c.pts}ポイント。${cl.R ? `残り${cl.R}戦を残して2位に${cl.c.gap}ポイント差をつけ、逆転の可能性がなくなった。` : clGapTxt(cl.c.gap)}` }); }
   return L;
 }
 function openClinch(cl){
   const L = clinchLines(cl), mine = L.some(x => x.mine);
   $('#clinchModalT').textContent = mine ? 'チャンピオン決定！おめでとうございます' : 'チャンピオン決定';
-  $('#clinchBody').innerHTML = L.map(x => `<div class="clRow${x.mine ? ' mine' : ''}"><div class="clIco">🏆</div><div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div></div>`).join('');
+  $('#clinchBody').innerHTML = L.map(x => `<div class="clRow${x.mine ? ' mine' : ''}"><div class="clIco">${x.ic || ''}</div><div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div></div>`).join('');
   $('#clinchModal').classList.add('show'); $('#clinchClose').focus();
 }
 {
@@ -26703,8 +26884,9 @@ function showHQ(){ try{ mateAskHide(); }catch(e){ quiet(e); }
   try{ syncDataBtns(); }catch(e){ quiet(e); }
   $('#resultModal').classList.remove('show');
   syncTabs('hq'); renderHQ(); window.scrollTo({ top: 0 });
-  if(career && career.clinchPop){ const cl = career.clinchPop; career.clinchPop = null; saveCareer(); openClinch(cl); }   // 最終戦の前にチャンピオンが決まった知らせ
-  else if(career && (career.takePop || career.takeAsk)){ career.takePop = null; saveCareer(); openTake(); }   // チームの身売りの知らせ（自チームなら名前を選ぶまで出す）
+  const take = () => { if(career && (career.takePop || career.takeAsk) && !$('#hq').hidden){ career.takePop = null; saveCareer(); openTake(); } };
+  if(career && career.clinchPop){ const cl = career.clinchPop; career.clinchPop = null; saveCareer(); if(cl.season === career.season) clinchShow(cl, take); else take(); }   // チャンピオンが決まった知らせ（見ないままシーズンが替わったら出さない）
+  else take();   // チームの身売りの知らせ（自チームなら名前を選ぶまで出す）
 }
 function syncTabs(v){
   $('#tabHQ').classList.toggle('on', v === 'hq'); $('#tabHQ').setAttribute('aria-selected', v === 'hq' ? 'true' : 'false');
@@ -26957,7 +27139,7 @@ function recordRace(){
   try{ if(career.pu && career.round === career.calendar.length - 3) puPlanMake(); }catch(e){ quiet(e, true); }   // 残り3戦：PUメーカーの参入・撤退の検討
   saveCareer();
   // 選手権の決着とレース後のニュース
-  if(career.last){ try{ const cl = checkClinch(); if(cl){ career.last.clinch = cl; career.clinchPop = cl; } }catch(e){ quiet(e, true); }
+  if(career.last){ try{ const cl = checkClinch(); if(cl){ career.last.clinch = cl; career.clinchPop = cl; } else { const fc = finalClinch(); if(fc) career.clinchPop = fc; } }catch(e){ quiet(e, true); }   // 最終戦で決まったときも知らせる（ニュースは前からの記事のまま）
     try{ career.last.news = makeNews(); saveCareer(); }catch(e){ quiet(e, true); } }
 }
 /* ---------- 開発・契約 ---------- */
@@ -27276,7 +27458,7 @@ function doPoachRival(code, slot, mode){
   renderHQ(`${code}（${d.name}）を${t.name}から引き抜きました（違約金 ${money(fee)}・${signYrs}年・年俸 ${money(pr(sal))}/戦）。${out}は${mode === 'res' ? `リザーブに回りました（チーム愛 −${demoteLove(o)}）` : '移籍市場に移りました'}。${isRes ? '' : `${t.name}は${fill}（${career.drivers[fill].name}）と契約しました。`}`);
 }
 const RV_SORTS = [['ovr', 'OVR', -1], ['chance', '移籍の意欲', -1], ['fee', '違約金', 1], ['age', '年齢', 1]];
-let rvSort = { k: 'ovr', dir: -1 }, rvDet = null, pchSel = null;
+let rvSort = { k: 'ovr', dir: -1 }, pchSel = null;
 function marketRvHtml(viewSeg){
   const me = myTeam(), sc = myFac('scout') >= 4, S = pchState(), open = pchWindow();
   // 2026-12：1行で並べ、並べ替えできるようにする。行を押すと能力、「交渉の内容を見る」で申し込みの画面
@@ -27285,17 +27467,9 @@ function marketRvHtml(viewSeg){
   items.sort((a, b) => (sv(a) - sv(b))*rvSort.dir || (a.code < b.code ? -1 : 1));
   const sortBar = items.length ? `<div class="mktBar"><span class="muted">並べ替え</span><div class="seg2 mktSort">${RV_SORTS.map(([k, lab]) => { const on = rvSort.k === k; return `<button type="button" data-rvsort="${k}" class="${on ? 'on' : ''}" aria-pressed="${on}">${lab}${on ? `<i>${rvSort.dir < 0 ? '▼' : '▲'}</i>` : ''}</button>`; }).join('')}</div><span class="muted mktCnt">${items.length}人</span></div>` : '';
   const rows = items.map(({ t, code, best }) => {
-    const d = career.drivers[code], fee = pchFee(d), tp = prevPos(t.id), tried = S.tried.includes(code), isOpen = pchOpen === code, det = isOpen || rvDet === code;
+    const d = career.drivers[code], fee = pchFee(d), tp = prevPos(t.id), tried = S.tried.includes(code), isOpen = pchOpen === code, det = isOpen;
     const [lab, cls] = pchLab(best);
-    const head = `<div class="dcHead">${driverFace(code, teamSuit(t))}${carNoTag(code, carNoOwn(code))}<span class="dcCode">${code}</span>${formTag(career.drivers[code])}<div class="dcName">${natFlag(code, 13)}<b>${esc(d.name)}</b>${kidTag(d)}${awkTag(d)}${brkTag(d)}${gp2Tag(d)}${gpeTag(d)}<small>${ageNow(d)}歳 ・ ${teamLogo(t, 13)} ${esc(t.name)}${t.drivers[0] === code ? '（ファースト）' : ''}</small></div><button type="button" class="b sm ghost dcRec" data-prof="d:${code}" aria-label="${code}の戦績を見る">戦績</button></div>`;
-    const chips = `<div class="dcChips"><span class="dcChip big"><small>OVR</small><b>${gradeQ(ovr(d), sc)}</b></span><span class="dcChip"><small>契約</small><b>${conTxt(d).replace('契約', '')}</b></span><span class="dcChip ${career.money >= fee ? '' : 'bad'}"><small>違約金</small><b>${money(fee)}</b></span><span class="dcChip"><small>年俸（${PCH_LV[pchLv].n}）</small><b>${money(pr(pchSal(d, pchLv)))}<i>/戦</i></b></span><span class="dcChip pch-${tried ? 'done' : cls}"><small>移籍の意欲</small><b>${tried ? '交渉済み' : lab}</b></span><span class="dcChip" title="スカウト評価：これから伸びる余地の目安"><small>伸びしろ</small><b><span class="stars">${starTxt(scoutStars(d))}</span></b></span><span class="dcChip gt" title="${esc(gtTip(d))}"><small>成長</small><b>${gtChip(d)}</b></span></div>`;
-    // 能力（移籍市場と同じ見え方：スカウト部門Lv4未満はランクと、ランクの中央のバー）と特殊能力（押すと説明）
-    const abs = d.ab.map(id => { const k = 'rv:' + code + ':' + id, on = drvAbOpen.has(k); return `<button type="button" class="abBtn${on ? ' on' : ''}" data-abo="${k}" aria-expanded="${on}">${abChip(id)}</button>`; }).join('');
-    const rk = 'rv:' + code + ':r:' + (d.rab || ''), rOn = d.rab && drvAbOpen.has(rk);
-    const rab = d.rab ? `<button type="button" class="abBtn${rOn ? ' on' : ''}" data-abo="${rk}" aria-expanded="${rOn}">${rabChip(d.rab)}</button>` : '';
-    const desc = d.ab.filter(id => drvAbOpen.has('rv:' + code + ':' + id)).map(id => `<p class="abDesc">${abChip(id, false)}<span>${esc(ABIL[id].d)}（レギュラー時に効く）</span></p>`).join('') + (rOn ? `<p class="abDesc">${rabChip(d.rab)}<span>${esc(RABIL[d.rab].d)}（リザーブ時に効く）</span></p>` : '');
-    const stats = `<div class="dst3${sc ? '' : ' est'}" role="table" aria-label="${code}の能力">${statCells(d, { known: sc })}</div>
-      <div class="dcAbs">${abs}${rab}${abs || rab ? '' : '<span class="muted" style="font-size:11.5px">特殊能力なし</span>'}</div>${desc}`;
+    const chips = `<div class="dcChips"><span class="dcChip"><small>契約</small><b>${conTxt(d).replace('契約', '')}</b></span><span class="dcChip"><small>伸びしろ</small><b><span class="stars">${starTxt(scoutStars(d))}</span></b></span></div>`;
     let body = '';
     if(isOpen){
       // 席ごとに1行：脈ありの度合いと、プラス・マイナスの数だけ出す（理由は「？」で開く）
@@ -27319,14 +27493,13 @@ function marketRvHtml(viewSeg){
         ${acts}${prev || `<p class="note" style="margin:4px 0 0">外す選手のボタンを選ぶと、申し込みの内容が出ます。</p>`}<p class="muted pchNote">断られたときはお金はかかりません。</p>`;
     }
     const nAb = d.ab.length + (d.rab ? 1 : 0);
-    const row = `<button type="button" class="mkRB" data-rvdet="${code}" aria-expanded="${det}">${driverFace(code, teamSuit(t), 34)}
+    const row = `<button type="button" class="mkRB" data-rvdet="${code}" ${isOpen ? 'aria-expanded="true"' : 'aria-haspopup="dialog"'}>${driverFace(code, teamSuit(t), 34)}
       <span class="mkRN"><b>${carNoTag(code)}${natFlag(code, 11)}${code}${formTag(d)}<span class="mkRTg">${[awkTag(d), brkTag(d)].filter(Boolean).join('')}</span><span class="mkRNm">${esc(d.name)}</span></b>
         <small>${ageNow(d)}歳 ・ ${teamLogo(t, 11)} ${esc(okShort(t.short) || t.name)}${t.drivers[0] === code ? '（1st）' : t.aiRes === code ? '（リザーブ）' : ''}</small>
         <small class="mkRM">違約金 <span class="${career.money >= fee ? '' : 'lossT'}">${money(fee)}</span> ・ 移籍の意欲 <span class="pchT pch-${tried ? 'done' : cls}">${tried ? '交渉済み' : lab}</span></small></span>
       <span class="mkRO"><small>OVR</small><span class="mkRG">${gradeQ(ovr(d), sc)}</span></span><i class="mkRC" aria-hidden="true"></i></button>`;
     return `<div class="mkR pchR${det ? ' on' : ''}${tried ? ' tried' : ''}"><div class="mkRH">${row}</div>
-      ${det ? `<div class="mkRD">${chips}${stats}${body}
-        <div class="mkRA"><button type="button" class="b sm ghost" data-prof="d:${code}">戦績</button><button type="button" class="b sm ${isOpen ? 'ghost' : 'go'}" data-pchopen="${code}" aria-expanded="${isOpen}" ${tried || S.done ? 'disabled' : ''}>${tried ? '交渉済み' : isOpen ? '交渉を閉じる' : '交渉の内容を見る'}</button></div></div>` : ''}</div>`;
+      ${det ? `<div class="mkRD">${chips}${body}</div>` : ''}</div>`;
   }).join('');
   const status = !open ? `<p class="warn" style="margin:0 0 10px">引き抜きができるのは、シーズンの最初（第1戦の前）だけです。いまは候補の確認だけできます。</p>`
     : S.done ? `<p class="note" style="margin:0 0 10px">今季の引き抜きは済んでいます（${S.done}が加入）。次のオフシーズンにまた申し込めます。</p>`
@@ -30169,7 +30342,7 @@ function detPageMount(){
     return '';
   }
   const attr = DET_ATTRS.find(a => btn.hasAttribute(a)), code = btn.getAttribute(attr), key = attr + '=' + code;
-  const isDrv = attr !== 'data-dsdet' && attr !== 'data-dsrvdet';
+  const isDrv = attr === 'data-ludet';                          // 2027-01-01：ドライバーの能力・戦績は戦績の画面（openProf）で見る。ここは設計責任者と、他チームの選手との交渉だけ
   const fresh = detWas !== key; if(fresh){ if(!detWas) detY = detY0; detTab = 'ab'; }
   detWas = key;
   const back = attr === 'data-ludet' ? '候補の一覧に戻る' : attr === 'data-dsdet' ? '設計責任者の一覧に戻る' : attr === 'data-rvdet' || attr === 'data-dsrvdet' ? '他チームの一覧に戻る' : '移籍市場に戻る';
@@ -30202,6 +30375,52 @@ function detPageMount(){
 function popFit(m){
   const s = m && m.querySelector(':scope > .ciSheet, :scope > .box'); if(!s) return;
   m.classList.toggle('popTall', s.scrollHeight > innerHeight * 0.72);
+  if(!m.classList.contains('show') && s.style.animation) s.style.animation = s.style.transition = s.style.transform = '';   // 使い回す画面：引っ張ったときの位置を、閉じたら元に戻す
+  if(s.offsetWidth) m.classList.toggle('noGrab', !popX(s));      // ×のない（選ばないと進めない）画面では、引っ張る印を出さない
+}
+// ポップアップの×（見えていて押せるもの）
+const popX = s => [...s.querySelectorAll('.ciX:not(.lpBack), .prClose')].find(x => !x.disabled && x.offsetWidth > 0) || null;
+/* 引っ張って閉じる（2027-01-01）：上の横棒（.ciGrab）が出ているポップアップは、横棒・見出しを下へ引っ張るか払うと閉じる。中身からは、いちばん上まで戻っているときだけ。
+   閉じるのは×を押したのと同じ処理。前はコース情報だけに入っていて、ほかは印だけだった */
+{
+  let D = null;
+  const clear = s => { s.style.transition = s.style.transform = s.style.animation = ''; };
+  const back = s => { s.style.transition = 'transform .2s ease'; s.style.transform = 'none'; };
+  document.addEventListener('touchstart', e => {
+    if(D && D.on && D.s.isConnected) back(D.s);
+    D = null; if(e.touches.length !== 1 || !e.target.closest) return;
+    const s = e.target.closest('.modal > .ciSheet, .modal > .box'); if(!s) return;
+    const g = s.querySelector(':scope > .ciGrab'); if(!g || !g.offsetHeight || !popX(s)) return;
+    const top = !!e.target.closest('.ciGrab, .ciHead, .prHead');
+    if(!top) for(let el = e.target; el; el = el.parentElement){
+      if(/^(INPUT|SELECT|TEXTAREA|CANVAS)$/.test(el.tagName)) return;
+      const st = getComputedStyle(el); if(st.touchAction === 'none') return;      // 自分で指の動きを使う部品（つまみなど）
+      if(el.scrollTop > 0) return;                                                // まだ上へ戻せる
+      if(el === s) break;
+    }
+    const t = e.touches[0]; D = { s, x: t.clientX, y: t.clientY, dy: 0, on: false, pt: [[e.timeStamp, t.clientY]] };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if(!D) return; const s = D.s, t = e.touches[0];
+    if(e.touches.length !== 1 || !s.isConnected){ if(D.on) back(s); D = null; return; }
+    const dx = t.clientX - D.x, dy = t.clientY - D.y;
+    if(!D.on){ if(Math.hypot(dx, dy) < 6) return; if(dy <= Math.abs(dx)){ D = null; return; } D.on = true; D.y += Math.min(6, dy); s.style.animation = 'none'; s.style.transition = 'none'; }   // 下向きに動き始めたときだけ
+    D.dy = Math.max(0, t.clientY - D.y); s.style.transform = `translateY(${D.dy}px)`;
+    D.pt.push([e.timeStamp, t.clientY]); while(D.pt.length > 2 && e.timeStamp - D.pt[0][0] > 90) D.pt.shift();
+    if(e.cancelable) e.preventDefault();
+  }, { passive: false });
+  const end = (e, cancel) => {
+    const d = D; D = null; if(!d || !d.on || !d.s.isConnected) return;
+    const s = d.s, a = d.pt[0], b = d.pt[d.pt.length - 1], v = b[0] > a[0] && e.timeStamp - b[0] < 80 ? (b[1] - a[1])/(b[0] - a[0]) : 0, x = popX(s);   // v：離す直前の速さ（px/ミリ秒）
+    if(cancel || !x || !(d.dy > 90 || (d.dy > 24 && v > 0.5))){ back(s); return; }
+    s.style.transition = 'transform .18s ease-in'; s.style.transform = 'translateY(110vh)';
+    setTimeout(() => {
+      const m = s.parentElement; if(!s.isConnected || !m){ clear(s); return; }
+      const y = popX(s); if(y) y.click();
+      setTimeout(() => { if(!s.isConnected) return; if(m.classList.contains('closing')) setTimeout(() => clear(s), 400); else if(m.classList.contains('show')) back(s); else clear(s); }, 60);   // ×で閉じない画面（確認が出たなど）は元の位置へ
+    }, 170);
+  };
+  document.addEventListener('touchend', e => end(e, false)); document.addEventListener('touchcancel', e => end(e, true));
 }
 { const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const m = e.target.parentElement; if(m) popFit(m); })) : null;
   const seen = new WeakSet();
@@ -31691,12 +31910,6 @@ function openCourseInfo(i){
   m.querySelectorAll('[data-cir]').forEach(b => b.onclick = () => { closeCourseInfo(); openProf(b.dataset.cir); });
   ciKey = e => { if(e.key === 'Escape') closeCourseInfo(); }; document.addEventListener('keydown', ciKey);
   const cv = m.querySelector('#ciMini'); if(cv) requestAnimationFrame(() => { try{ drawMini(cv, career.calendar[i]); }catch(e){ quiet(e); } });
-  // つまみ・見出しを下へスワイプして閉じる（シートの中身を一番上までスクロールしているときは、中身からも）
-  let y0 = null, dy = 0;
-  const start = e => { const t = e.touches[0]; if(e.target.closest('.ciBody') && sheet.scrollTop > 0) return; y0 = t.clientY; dy = 0; sheet.style.transition = 'none'; };
-  const move = e => { if(y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if(dy > 0){ sheet.style.transform = `translateY(${dy}px)`; if(e.cancelable) e.preventDefault(); } };
-  const end = () => { if(y0 == null) return; y0 = null; sheet.style.transition = ''; if(dy > 90) closeCourseInfo(); else sheet.style.transform = ''; };
-  sheet.addEventListener('touchstart', start, { passive: true }); sheet.addEventListener('touchmove', move, { passive: false }); sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
   sheet.focus && m.querySelector('.ciX').focus({ preventScroll: true });
 }
 
@@ -33043,26 +33256,14 @@ function hqMarketHtml(inProgress, mktSeg){
         <span class="muted mktCnt">${freePick() ? `${mktList().length}人` : mktList().length === career.fa.length ? `${career.fa.length}人` : `表示中 ${mktList().length}人／全${career.fa.length}人`}</span></div>
       ${!mktList().length && career.fa.length ? '<p class="muted" style="margin:6px 0 10px">今の資金で契約できる選手はいません。</p>' : ''}
       <div class="mkList">${mktList().map(code => { const pk0 = !!freePick(), pk = pk0 && !bidLive(code), d = career.drivers[code], fee = pk ? 0 : signFee(d), csal = pk ? d.sal : signSal(d), can = career.money >= fee, sc = myFac('scout') >= 4 || (pk && isRes(myTeam(), code));
-        // 2026-12：1行で並べる。行を押すと能力などを開き、「契約」で移動先を選ぶシート（ドライバータブと同じ操作）
-        const chip = (lab, val, cls = '', tip = '') => `<span class="dcChip ${cls}"${tip ? ` title="${esc(tip)}"` : ''}><small>${lab}</small><b>${val}</b></span>`;
-        const abs = d.ab.map(id => { const k = 'fa:' + code + ':' + id, on = drvAbOpen.has(k); return `<button type="button" class="abBtn${on ? ' on' : ''}" data-abo="${k}" aria-expanded="${on}">${abChip(id)}</button>`; }).join('');
-        const rk = 'fa:' + code + ':r:' + (d.rab || ''), rOn = d.rab && drvAbOpen.has(rk);
-        const rab = d.rab ? `<button type="button" class="abBtn${rOn ? ' on' : ''}" data-abo="${rk}" aria-expanded="${rOn}">${rabChip(d.rab)}</button>` : '';
-        const desc = d.ab.filter(id => drvAbOpen.has('fa:' + code + ':' + id)).map(id => `<p class="abDesc">${abChip(id, false)}<span>${esc(ABIL[id].d)}（レギュラー時に効く）</span></p>`).join('') + (rOn ? `<p class="abDesc">${rabChip(d.rab)}<span>${esc(RABIL[d.rab].d)}（リザーブ時に効く）</span></p>` : '');
-        const open = mktOpen === code, nAb = d.ab.length + (d.rab ? 1 : 0);
-        return `<div class="mkR${open ? ' on' : ''}">
-          <div class="mkRH"><button type="button" class="mkRB" data-mkdet="${code}" aria-expanded="${open}">${driverFace(code, FACE_FA_SUIT, 34)}
+        // 1行で並べる。行を押すと戦績の画面（下に契約の帯。2027-01-01）、「契約」で移動先を選ぶシート（ドライバータブと同じ操作）
+        return `<div class="mkR">
+          <div class="mkRH"><button type="button" class="mkRB" data-mkdet="${code}" aria-haspopup="dialog">${driverFace(code, FACE_FA_SUIT, 34)}
             <span class="mkRN"><b>${carNoTag(code)}${natFlag(code, 11)}${code}${formTag(d)}<span class="mkRTg">${poachRowTag(code)}${bidTag(code)}${mkTags(code, d)}</span><span class="mkRNm">${esc(d.name)}</span></b>
               <small>${ageNow(d)}歳 ・ <span class="stars">${starTxt(scoutStars(d))}</span></small>
               <small class="mkRM">${money(pr(csal))}/戦 ・ ${pk ? '契約金なし' : `契約金 <span class="${can ? '' : 'lossT'}">${money(fee)}</span>`}</small></span>
             <span class="mkRO"><small>OVR</small><span class="mkRG">${gradeQ(ovr(d), sc)}</span></span><i class="mkRC" aria-hidden="true"></i></button>
             <button type="button" class="b sm go mkSign" data-mksheet="${code}" ${inProgress ? 'disabled' : ''}>${pk || (pk0 && bidDeal(code)) ? '迎える' : bidDeal(code) ? '場所を選ぶ' : bidOpen(code) ? '条件' : '契約'}</button></div>
-          ${open ? `<div class="mkRD">
-            <div class="dcChips">${chip('伸びしろ', `<span class="stars">${starTxt(scoutStars(d))}</span>`, '', 'スカウト評価：これから伸びる余地の目安')}${chip('年俸', money(pr(csal)) + '<i>/戦</i>', '', `${signYrs}年契約のときの年俸`)}${chip('契約金', pk ? 'なし' : money(fee), can ? '' : 'bad', can ? '' : '資金が足りません')}${chip('成長', gtChip(d), 'gt', gtTip(d))}</div>
-            <div class="dst3${sc ? '' : ' est'}" role="table" aria-label="${code}の能力">${statCells(d, { known: sc })}</div>
-            <div class="dcAbs">${abs}${rab}${abs || rab ? '' : '<span class="muted" style="font-size:11.5px">特殊能力なし</span>'}</div>${desc}
-            ${mkTagList(code, d).length > 2 ? `<p class="mkAllT">${mkTagList(code, d).join('')}</p>` : ''}
-            <div class="mkRA"><button type="button" class="b sm ghost" data-prof="d:${code}">戦績</button><button type="button" class="b sm go" data-mksheet="${code}" ${inProgress ? 'disabled' : ''}>${pk || (pk0 && bidDeal(code)) ? 'この選手を迎える' : bidDeal(code) ? '入れる場所を選ぶ' : bidOpen(code) ? '争奪戦：条件を出す' : 'この選手と契約する'}</button></div></div>` : ''}
         </div>`; }).join('')}</div>
       
       <div class="gLegend" aria-label="ランクの区切り">${GRADES.map(([, g]) => `<span><span class="gd g${g}">${g}</span>${GRADE_RANGE[g]}</span>`).join('')}</div>
@@ -33287,8 +33488,8 @@ function hqBindPeople(el){
   el.querySelectorAll('[data-gomkt]').forEach(b => b.onclick = () => { hqHit = null; hqTab = 'mkt'; mktView = 'drv'; renderHQ(); window.scrollTo({ top: 0, behavior: 'instant' }); hqTabFx(); });   // ドライバータブ（リザーブ）から、移籍市場のドライバーへ
   el.querySelectorAll('[data-gods]').forEach(b => b.onclick = () => { hqTab = 'mkt'; mktView = 'ds'; renderHQ(); });   // 開発タブから、移籍市場の設計責任者へ
   el.querySelectorAll('[data-mview]').forEach(b => b.onclick = () => { mktView = b.dataset.mview; renderHQ(); });
-  el.querySelectorAll('[data-pchopen]').forEach(b => b.onclick = () => { const y = window.scrollY; pchOpen = pchOpen === b.dataset.pchopen ? null : b.dataset.pchopen; pchSel = null; if(pchOpen){ signYrs = 2; rvDet = pchOpen; } renderHQ(); window.scrollTo(0, y); });
-  el.querySelectorAll('[data-rvdet]').forEach(b => b.onclick = () => { const y = window.scrollY, c = b.dataset.rvdet, on = rvDet === c || pchOpen === c; rvDet = on ? null : c; if(on && pchOpen === c) pchOpen = null; renderHQ(); window.scrollTo(0, y); });
+  el.querySelectorAll('[data-pchopen]').forEach(b => b.onclick = () => { const y = window.scrollY; pchOpen = pchOpen === b.dataset.pchopen ? null : b.dataset.pchopen; pchSel = null; if(pchOpen) signYrs = 2; renderHQ(); window.scrollTo(0, y); });
+  el.querySelectorAll('[data-rvdet]').forEach(b => b.onclick = () => { const c = b.dataset.rvdet; if(pchOpen !== c){ openProf('d:' + c, rvSignBar(c)); return; } const y = window.scrollY; pchOpen = null; pchSel = null; renderHQ(); window.scrollTo(0, y); });   // 交渉の画面を開いているときは、一覧に戻る
   el.querySelectorAll('[data-rvsort]').forEach(b => b.onclick = () => { const k = b.dataset.rvsort; rvSort.dir = rvSort.k === k ? -rvSort.dir : RV_SORTS.find(x => x[0] === k)[2]; rvSort.k = k; renderHQ(); });
   el.querySelectorAll('[data-pchlv]').forEach(b => b.onclick = () => { const y = window.scrollY; pchLv = +b.dataset.pchlv; renderHQ(); window.scrollTo(0, y); });
   el.querySelectorAll('[data-pchsel]').forEach(b => b.onclick = () => { const y = window.scrollY, x = { code: b.dataset.pchsel, slot: +b.dataset.pslot, mode: b.dataset.pmode };
@@ -33386,8 +33587,8 @@ function hqBindHome(el){
 // 移籍市場・契約・ラインアップ
 function hqBindMarket(el){
   el.querySelectorAll('[data-mkopen]').forEach(b => b.onclick = () => { mktOpen = mktOpen === b.dataset.mkopen ? null : b.dataset.mkopen; if(mktOpen) signYrs = 2; renderHQ(); });   // 開くたびに2年から
-  el.querySelectorAll('[data-mkdet]').forEach(b => b.onclick = () => { const y = window.scrollY; mktOpen = mktOpen === b.dataset.mkdet ? null : b.dataset.mkdet; renderHQ(); window.scrollTo(0, y); });
-  el.querySelectorAll('[data-mksheet]').forEach(b => b.onclick = () => mkPick ? mkPickConfirm(b.dataset.mksheet) : mkSheetOpen(b.dataset.mksheet));   // 後任を選んでいる途中は、入れる場所が決まっているので確認のシートだけ
+  el.querySelectorAll('[data-mkdet]').forEach(b => b.onclick = () => openProf('d:' + b.dataset.mkdet, mkSignBar(b.dataset.mkdet, inProgressHQ())));
+  el.querySelectorAll('[data-mksheet]').forEach(b => b.onclick = () => mkSignGo(b.dataset.mksheet));   // 後任を選んでいる途中は、入れる場所が決まっているので確認のシートだけ
   el.querySelectorAll('[data-mkpickx]').forEach(b => b.onclick = () => mkPickEnd());
   el.querySelectorAll('[data-pchwhy]').forEach(b => b.onclick = () => { const k = b.dataset.pchwhy; pchWhyOpen.has(k) ? pchWhyOpen.delete(k) : pchWhyOpen.add(k); renderHQ(); });
   el.querySelectorAll('[data-sign]').forEach(b => b.onclick = () => sign(b.dataset.sign, +b.dataset.slot));
@@ -37735,7 +37936,22 @@ function boxSheet(m, onX){
 }
 // シートの中の能力カードの「戦績」：本部の画面の外なので、ここでまとめて受ける（2026-12-29：代役・後任を選ぶ画面で押しても開かなかった）
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.ciModal [data-prof]'); if(b) openProf(b.dataset.prof); });
-function openProf(key){
+/* 戦績の画面の下に浮かせる契約の帯（2027-01-01）：移籍市場・他チームの一覧から開いたときだけ付く。bar = { html, go }。go はボタンを押したとき（戦績の画面は先に閉じる） */
+function mkSignGo(code){ if(mkPick) mkPickConfirm(code); else mkSheetOpen(code); }   // 後任を選んでいる途中は、入れる場所が決まっているので確認のシートだけ
+function signBarHtml(rows, btn, dis){ return `<div class="prSign"><span class="prSm">${rows.map(([l, v, bad]) => `<span>${l} <b class="${bad ? 'lossT' : ''}">${v}</b></span>`).join('')}</span><button type="button" class="b go" data-prsign="1" ${dis ? 'disabled' : ''}>${btn}</button></div>`; }
+function mkSignBar(code, busy){
+  const d = career.drivers[code]; if(!d || !career.fa.includes(code)) return null;
+  const pk0 = !!freePick(), pk = pk0 && !bidLive(code), fee = pk ? 0 : signFee(d), sal = pk ? d.sal : signSal(d);
+  const btn = busy ? 'レース後に契約できます' : pk || (pk0 && bidDeal(code)) ? 'この選手を迎える' : bidDeal(code) ? '入れる場所を選ぶ' : bidOpen(code) ? '条件を出す' : '契約する';
+  return { html: signBarHtml([['年俸', `${money(pr(sal))}<small>/戦</small>`], ['契約金', pk ? 'なし' : money(fee), career.money < fee]], btn, busy), go: () => mkSignGo(code) };
+}
+function rvSignBar(code){
+  const d = career.drivers[code], t = career.teams.find(x => x.drivers.includes(code) || x.aiRes === code), S = pchState(); if(!d || !t) return null;
+  const tried = S.tried.includes(code), fee = pchFee(d), [lab, cls] = pchLab(Math.max(...myTeam().drivers.map((c, s) => pchChance(code, t, s, pchLv).p)));
+  return { html: signBarHtml([['違約金', money(fee), career.money < fee], ['移籍の意欲', `<span class="pchT pch-${tried ? 'done' : cls}">${tried ? '交渉済み' : lab}</span>`]], tried ? '交渉済み' : S.done ? '今季は引き抜き済み' : '交渉の内容を見る', tried || S.done),
+    go: () => { pchOpen = code; pchSel = null; signYrs = 2; renderHQ(); } };
+}
+function openProf(key, bar){
   let m = document.getElementById('profModal');
   if(!m){
     m = document.createElement('div'); m.id = 'profModal'; m.className = 'modal';
@@ -37747,7 +37963,8 @@ function openProf(key){
   }
   const html = profPanel(key); if(!html){ closeProf(); return; }
   if(!m.classList.contains('show')) document.body.appendChild(m);   // 代役・後任を選ぶシートより手前に出す
-  const box = m.querySelector('.box'); box.innerHTML = '<div class="ciGrab" aria-hidden="true"><span></span></div>' + html; box.scrollTop = 0;
+  const box = m.querySelector('.box'); box.innerHTML = '<div class="ciGrab" aria-hidden="true"><span></span></div>' + html + (bar ? bar.html : ''); box.scrollTop = 0; box.classList.toggle('hasSign', !!bar);
+  const sg = box.querySelector('[data-prsign]'); if(sg) sg.onclick = () => { closeProf(); bar.go(); };
   // パネルの中のリンク：チーム名・ドライバー名で切り替え、「閉じる」で閉じる
   box.querySelectorAll('[data-spk]').forEach(b => b.onclick = () => b.dataset.spk ? openProf(b.dataset.spk) : closeProf());
   box.querySelectorAll('.ohHit').forEach(el => el.addEventListener('click', () => { const cap = box.querySelector('.ohCap'); if(cap) cap.textContent = el.dataset.tip; box.querySelectorAll('.ohHit.on').forEach(x => x.classList.remove('on')); el.classList.add('on'); }));
@@ -38262,7 +38479,7 @@ function kidMake(h, kind){                                // kind：'acad' | 'gp
   if(rn() < KID_BUST) d.pot = r1(Math.min(d.pot, ovr(d) + (kind === 'acad' ? 1.2 : 0.5)));   // 伸び悩む：評価は高いまま
   delete d.cap;
   const F = makeFace(rn, nat), Q = P.face || (P.face = makeFace(rn, nat));
-  d.face = { ...F, skin: Q.skin, hc: Q.hc, eyes: Q.eyes, nose: Q.nose, shape: Q.shape, brows: Q.brows, ew: Q.ew || 0, eh: Q.eh || 0, facial: 'none', hair: F.hair === 'bald' ? 'short' : F.hair, glasses: false };
+  d.face = { ...F, skin: Q.skin, hc: Q.hc, eyes: Q.eyes, ic: Q.ic || 0, nose: Q.nose, shape: Q.shape, brows: Q.brows, ew: Q.ew || 0, eh: Q.eh || 0, facial: 'none', hair: F.hair === 'bald' ? 'short' : F.hair, glasses: false };
   d.rookie = true; d.nat = nat; d.sal = r1(salaryFor(d)*(kind === 'gp2' ? 1.3 : 1));
   if(kind === 'gp2') d.gp2 = { s: career.season, rank: 1, bust: false };
   if(kind === 'acad') d.acadC = true;
@@ -38438,11 +38655,12 @@ const bidTag = c => bidDeal(c) ? `<span class="bidT ok">合意${mkPick ? '' : '�
 const bidPromTxt = d => d && d.prom && d.prom.s === career.season && d.prom.role !== 'res' ? `<p class="ddP">約束：今季は「${BID_ROLE[d.prom.role][0]}」で起用（破るとチーム愛 −${BID_BREAK}）</p>` : '';
 const bidFit = (deal, seat) => deal.role === 'res' || (deal.role === 'ace' ? seat === 'ファースト' : seat === 'ファースト' || seat === 'セカンド');
 // 争奪戦のカード（オフシーズンの「体制」と移籍市場の上）
+const bidTags = (c, d) => { const L = mkTagList(c, d); return L.length ? `<div class="bidTg">${L.join('')}</div>` : ''; };   // 移籍市場と同じタグ（GP-2王者・元◯◯など）
 function bidCardHtml(){
   const L = offFlowOn() && career.bids && career.bids.s === career.season ? career.bids.list.filter(x => career.drivers[x.c]) : []; if(!L.length) return '';
   const sc = myFac('scout') >= 4;
   return `<div class="sec bidSec"><h2>争奪戦<span class="kick">${L.filter(x => bidLive(x.c)).length ? '条件を出せるのは1人1回' : '決着'}</span></h2>${L.map(x => { const d = career.drivers[x.c], live = bidLive(x.c), dl = bidDeal(x.c), t = !live && x.res && x.res !== 'mine' ? teamOf(x.res) : x.res === 'mine' ? myTeam() : null;
-    return `<div class="bidR${live ? '' : ' end'}">${driverFace(x.c, t ? teamSuit(t) : FACE_FA_SUIT, 44)}<div class="bidN"><b>${natFlag(x.c, 12)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)}${d.gp2 && d.gp2.s === career.season - 1 ? ' ・ ' + gp2Label(d) : d.gpe && d.gpe.s === career.season - 1 ? ' ・ GP-E王者' : d.kid ? ' ・ ' + kidWord(d) : ''}</small>${live && !dl ? `<span class="bidLg">${x.riv.map(q => teamOf(q.t)).filter(Boolean).map(q => teamLogo(q, 18)).join('')}<small>が獲得に名乗り</small></span>` : dl ? '<small class="bidOk">合意しました。入れる場所を選んでください</small>' : ''}</div><div class="bidA">${live ? `<button type="button" class="b sm go" data-bid="${x.c}">${dl ? '場所を選ぶ' : '条件を出す'}</button>` : `<span class="bidE">${t ? teamLogo(t, 20) + `<small>${x.res === 'mine' ? '獲得' : esc(tShort(t)) + 'へ'}</small>` : ''}</span>`}<button type="button" class="b sm ghost" data-prof="d:${x.c}" aria-label="${esc(d.name)}の戦績を見る">戦績</button></div></div>`; }).join('')}
+    return `<div class="bidR${live ? '' : ' end'}">${driverFace(x.c, t ? teamSuit(t) : FACE_FA_SUIT, 44)}<div class="bidN"><b>${natFlag(x.c, 12)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)}</small>${bidTags(x.c, d)}${live && !dl ? `<span class="bidLg">${x.riv.map(q => teamOf(q.t)).filter(Boolean).map(q => teamLogo(q, 18)).join('')}<small>が獲得に名乗り</small></span>` : dl ? '<small class="bidOk">合意しました。入れる場所を選んでください</small>' : ''}</div><div class="bidA">${live ? `<button type="button" class="b sm go" data-bid="${x.c}">${dl ? '場所を選ぶ' : '条件を出す'}</button>` : `<span class="bidE">${t ? teamLogo(t, 20) + `<small>${x.res === 'mine' ? '獲得' : esc(tShort(t)) + 'へ'}</small>` : ''}</span>`}<button type="button" class="b sm ghost" data-prof="d:${x.c}" aria-label="${esc(d.name)}の戦績を見る">戦績</button></div></div>`; }).join('')}
     ${L.some(x => bidLive(x.c)) ? '<p class="note" style="margin:8px 0 0">オフシーズンの手続きを終えるまでに決めないと、ほかのチームと契約します。</p>' : ''}</div>`;
 }
 // 条件を出すシート
@@ -38455,7 +38673,7 @@ function bidSheet(c){
   const p0 = bidProb(x, { ...o }).me, close = () => { clearTimeout(tm); tm = 0; m.remove(); }; let sure = false, res = null, tm = 0;   // tm：返事を待つ間（結果はもう決まっていて、保存もすんでいる）
   const seg = (k, L) => `<div class="seg2">${L.map(([v, l]) => `<button type="button" data-bk="${k}" data-bv="${v}" class="${o[k] === v ? 'on' : ''}" aria-pressed="${o[k] === v}">${l}</button>`).join('')}</div>`;
   const row = (t, p, sub, me) => `<div class="ngR${me ? ' me' : ''}"><span class="ngT">${teamLogo(t, 20)}<span>${me ? '自チーム' : esc(tShort(t))}${sub ? `<small>${sub}</small>` : ''}</span></span><span class="ngB" aria-hidden="true"><i style="width:${p}%"></i></span><b>${p}<small>%</small></b></div>`;
-  const head = `<div class="ngH">${driverFace(c, FACE_FA_SUIT, 56)}<div><b>${natFlag(c, 13)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)} ・ <span class="stars">${starTxt(scoutStars(d))}</span></small><small>${[d.gp2 && d.gp2.s === career.season - 1 ? gp2Label(d) : '', d.gpe && d.gpe.s === career.season - 1 ? 'GP-E王者' : '', d.kid ? kidFatherTxt(d) : ''].filter(Boolean).join(' ・ ')}</small></div></div>`;
+  const head = `<div class="ngH">${driverFace(c, FACE_FA_SUIT, 56)}<div><b>${natFlag(c, 13)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)} ・ <span class="stars">${starTxt(scoutStars(d))}</span></small>${bidTags(c, d)}${d.kid ? `<small>${kidFatherTxt(d)}</small>` : ''}</div></div>`;
   const show = () => { clearTimeout(tm); tm = 0; if(m.isConnected) paint(); };   // 待ち時間を終えて結果を出す（タップでも）
   const paint = () => {
     const pr = bidProb(x, o), sal = bidSal(d, o), fee = r1(sal*SIGN_K), poor = career.money < fee, df = pr.me - p0;
@@ -38613,7 +38831,7 @@ function renderRecords(){
         ${seasons.length ? teamYears(id, seasons) : '<p class="note">シーズンを終えると、ここにシーズンごとの順位が記録されます。</p>'}</div>`;
     }
   }
-  const hint = { alltime: '水色＝自チーム' }[recView];
+  const hint = { alltime: '水色＝自チーム', drivers: '水色＝自チーム　黄色＝王者経験者', teams: '水色＝自チーム　黄色＝王者経験チーム' }[recView];
   return `<div class="sec" id="records">
     <h2>記録<span class="kick">${recNavOf(recView)[1]}</span><button type="button" class="qm" data-guide="records" aria-label="記録タブの見方を見る">?</button></h2>
     ${(() => { const G = recNavOf(recView); recLastIn[G[0]] = recView;   // 2026-12：シーズン・歴代・履歴は下の「記録」を押して選ぶ
@@ -39496,7 +39714,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.20.1';
+const APP_VER = '1.21.0';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -39536,6 +39754,27 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){ quiet(e); } updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.21.0', items: [
+    ['タイトル獲得', [
+      '自チームがドライバーズやコンストラクターズのタイトルを取ると、全画面でお祝いする演出を追加',
+      'コンストラクターズの画面には、横から見た自チームのマシンが登場。カラー、ライン、スポンサー、ロゴ、番号も入る',
+      '最終戦でタイトルが決まったときも、お知らせが出るように',
+      'ほかのチームのタイトルのお知らせに、王者の顔とチームのロゴを表示'
+    ]],
+    ['マシン・ドライバー', [
+      'マシンのラインに「スピードライン」と「フレイム」を追加。「たすき」はなくなり、使っていたチームは「フレイム」に',
+      'ドライバーの目の形と、瞳の色の種類を増やした'
+    ]],
+    ['移籍・契約', [
+      '争奪戦の一覧と条件を出す画面に、GP-2王者や元◯◯ドライバーなどのタグを表示',
+      '移籍市場の選手の画面を、ほかの戦績の画面と同じ形に。契約のボタンは下に固定'
+    ]],
+    ['見やすさ・使いやすさ', [
+      'レースで首位が替わったときの表示に、新しい首位のドライバーの顔を追加',
+      '歴代記録の自チームの行を、目立つ水色に',
+      '下から出る画面は、上のつまみを下へ引っ張ると閉じられるように'
+    ]]
+  ] },
   { v: '1.20.1', items: [
     ['使いやすさ', [
       'ラインアップの「移籍市場」を押すと、1回で移籍市場が開くように',
@@ -41065,7 +41304,7 @@ function nfIgfSvg(n){
   P.push(`<rect width="${W}" height="${H}" fill="url(#${id}w)"/><rect width="${W}" height="${H}" fill="url(#${id}p)" opacity="${NF_IGF_TAGS.includes(n.tag) ? .5 : .9}"/><rect width="${W}" height="${H}" fill="url(#${id}l)"/>`);
   // IGFの担当者（2026-12-30 描き直し）：スーツとネクタイ。体は演台の後ろまで続ける（前はレーシングスーツの肩だけで、演台との間にすき間があり、浮いて見えた）
   if(NF_IGF_TAGS.includes(n.tag)){
-    const h = nfHash((n.h || '') + 'spk'), f = makeFace(landRng(h % 99991 + 1), ''), [c, tie] = [['#6b7482', '#b3202c'], ['#59616e', '#c79a2b'], ['#7d7468', '#1f4fa3'], ['#4b525d', '#2d8a6a']][h % 4], lt = faceMix(c, '#ffffff', 0.22), dk = faceShade(c, -0.3); f.greyAt = 31;
+    const h = nfHash((n.h || '') + 'spk'), f = makeFace(landRng(h % 99991 + 1), '', true), [c, tie] = [['#6b7482', '#b3202c'], ['#59616e', '#c79a2b'], ['#7d7468', '#1f4fa3'], ['#4b525d', '#2d8a6a']][h % 4], lt = faceMix(c, '#ffffff', 0.22), dk = faceShade(c, -0.3); f.greyAt = 31;
     const face = faceSvg(f, { size: 124, age: 50 + nfHash(n.h || '') % 9, suit: [c, c], mouth: false, bare: true, nest: [178, 4] }).replace(/<path d="M4 64 C6 55[^>]*>/, '').replace(/<path d="M9 64 C11 58[^>]*>/, '').replace(/<path d="M55 64 C53 58[^>]*>/, '');   // 顔の絵の肩は使わない
     P.push(`<path d="M163 240 Q156 146 176 124 Q190 114 222 108 H258 Q290 114 304 124 Q324 146 317 240Z" fill="#000" opacity=".28" transform="translate(5 5)"/>`
       + `<path d="M163 240 Q156 146 176 124 Q190 114 222 108 H258 Q290 114 304 124 Q324 146 317 240Z" fill="${c}"/><path d="M163 240 Q156 146 176 124 Q190 114 222 108" fill="none" stroke="${lt}" stroke-width="1.6" opacity=".8"/><path d="M304 124 Q324 146 317 240 H298 Q305 156 290 118Z" fill="#000" opacity=".16"/><path d="M185 240 Q188 170 183 144 M295 240 Q292 170 297 144" fill="none" stroke="${dk}" stroke-width="1.6"/>`
