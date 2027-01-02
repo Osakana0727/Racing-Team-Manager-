@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.23.0 -->
+<!-- レーシングチームマネージャー ver 1.24.0 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.23.0">
+<meta name="version" content="1.24.0">
 <meta name="build" content="20261221-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -4258,6 +4258,20 @@ body.phoneRace .wxPg{grid-template-columns:repeat(8,1fr)}
 .rcYc.pop{display:block;margin-top:10px}.rcYc.pop .rcY{padding:7px 0}.rcYc.pop .rcY:last-child{border-bottom:0}.rcYy{font-size:15px}
 
 /* 結果のお知らせ（画面の下） */
+/* 実績（2027-01-02） */
+.achCup{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent)}.achCup svg{width:26px;height:26px}.achCup .c{fill:var(--ac)}.achCup .h{fill:none;stroke:var(--ac);stroke-width:1.8}
+.achCup.br{--ac:#b8703a}.achCup.si{--ac:#8795a5}.achCup.go{--ac:#d9a200}.achCup.pl{--ac:#3f9fc4}.achCup.off{--ac:var(--muted);opacity:.45}
+.achTop{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.achPc{flex:none;display:flex;flex-direction:column;padding-right:14px;border-right:1px solid var(--line)}.achPc b{font:700 30px/1.1 "Chakra Petch",sans-serif}.achPc b small{font-size:15px}.achPc span{font-size:12px;color:var(--muted);white-space:nowrap}
+.achCn{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;min-width:0}.achCn>span{display:flex;flex-direction:column;align-items:center;min-width:0}.achCn .achCup{width:30px;height:30px;background:none}.achCn b{font:700 15px "Chakra Petch",sans-serif}.achCn b small{font-size:12px;color:var(--muted)}.achCn em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:-.04em}
+.achH{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;font-size:14px}.achH small{font:700 13px "Chakra Petch",sans-serif;color:var(--muted)}
+.achL{list-style:none;margin:0;padding:0}@media(min-width:800px){.achL{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.achR{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.achR>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.achR b{font-size:14.5px}.achR:not(.got) b{color:var(--muted)}.achR>div>span:not(.achPg){font-size:13px;color:var(--muted)}.achR>div>small{font-size:12px;color:var(--hqGood);font-weight:700}
+.achNew{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;background:var(--signal);color:var(--signalText);font:700 11px/1.5 "Chakra Petch",sans-serif;vertical-align:1px}
+.achPg{display:flex;align-items:center;gap:8px;margin-top:3px}.achBar{flex:1;max-width:220px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.achBar i{display:block;height:100%;background:var(--signal)}.achPg small{font-size:12px;color:var(--muted);white-space:nowrap}
+.achPop{position:fixed;left:50%;z-index:149;width:min(440px,calc(100% - 24px));transform:translate(-50%,-16px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}.achPop.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.achPopB{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:12px;background:#1b1f25;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:inherit;text-align:left;cursor:pointer}.achPopB>span:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}.achPopB small{font-size:12px;color:#aab0b8}.achPopB b{font-size:15px}.achPopB em{font-style:normal;font-size:12.5px;color:#cdd2d8}.achPopB>i{font-style:normal;font-size:20px;color:#aab0b8}
+@media(prefers-reduced-motion:reduce){.achPop{transition:none}}
 .hqToast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:150;display:flex;align-items:flex-start;gap:10px;width:min(460px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:#1b1f25;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;cursor:pointer}
 .hqToast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .hqToast.ok{box-shadow:inset 4px 0 0 #2fd06f,0 10px 30px rgba(0,0,0,.35)}.hqToast.ng{box-shadow:inset 4px 0 0 #ff4d64,0 10px 30px rgba(0,0,0,.35)}
@@ -5808,6 +5822,9 @@ body.career.pcRace .qtc .qtFb{grid-column:2;order:4}
 .dcTrain .tl .trIco{width:24px;height:24px;border-radius:6px;margin-right:6px}.dcTrain .tl .trIco svg{width:17px;height:17px}
 .duoTr .dtH{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px}.duoTr .dtH b{display:flex;align-items:center;gap:8px}.duoTr .dtH em{font-style:normal;font-size:13px;font-weight:700;color:#8a4a00}
 .duoTr .dtG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.duoTr>small{display:block;margin-top:8px;font-size:12px;color:var(--text)}
+.trFlash{border-radius:8px;animation:trFl 1.1s ease-out 2}@keyframes trFl{0%{box-shadow:0 0 0 4px #0a8f6a}100%{box-shadow:0 0 0 4px transparent}}@media(prefers-reduced-motion:reduce){.trFlash{animation:none;box-shadow:0 0 0 3px #0a8f6a}}
+.trnRow .b.sm{margin-top:6px}
+.evModal .trnBtns{display:flex;gap:10px}.evModal .trnBtns .b{flex:1 1 0;min-width:0;margin:0;white-space:nowrap}.evModal .trnBtns [data-trngo]{flex:2.2 1 0}
 .duoT{min-width:0}.duoT select{width:100%;height:44px;padding:0 8px;font-size:14px;margin-bottom:5px}
 .duoT .seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}#hq .duoT .seg2 button{min-height:44px;padding:2px;font-size:13px}
 .duoAb{margin-top:6px}
@@ -5907,15 +5924,13 @@ body.career.phoneRace:not(.pcRace) .qrBar.qrBar :is(.qSpd button,.qrIco){min-hei
 .duoFold .dfB>button.sm+button.sm{margin-top:8px}
 @media (max-width:350px){.duoA{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)}.duoA>span{gap:0 3px}.duoSec h2 .kick,.duoTm small{display:none}.duoF .dfP{display:none}.dbT{gap:4px}.duoR .dbL{padding:0 2px;font-size:15px}}
 @media (max-width:374px){.dbL .dbW{display:none}}   /* せまい画面では「ブレーキング」を「ブレーキ」に縮める */
-.mcHero{position:relative;display:block;width:100%;height:126px;padding:0!important;border:0!important;border-radius:10px;overflow:hidden;background:#14171d;color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);min-height:0}   /* ホームのマイマシンの帯（2026-12-27） */
-.mcHero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mhSide{position:absolute;right:0;top:0;bottom:3px;width:120px;padding:8px 11px 7px 27px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:rgba(10,12,16,.8);clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
-.mhSide>span{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.mhSide small{font-size:11px;font-weight:800;font-style:italic;color:#e8ebef;letter-spacing:.02em}.mhSide b{font-size:19px;line-height:1;font-style:italic;font-weight:900;color:#e8ebef}
-.mhSide .top b{color:#4ade80}.mhSide .low b{color:#ff7a7a}.mhSide .mhAll small{font-style:normal}.mhSide .mhAll b{font-size:16px;font-style:normal}.mhSide .mhAll i{font-style:normal;font-size:11px;font-weight:700;color:#aab1bb}
-.livHB{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none;padding:5px 10px!important;min-height:30px;border:1px solid rgba(255,255,255,.28)!important;border-radius:7px;background:rgba(255,255,255,.08)!important;color:#fff!important;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:0}.livHB svg{width:14px;height:14px}.devSec>h2 .kick+.livHB{margin-left:10px}
-@media (max-width:560px){#hq .devSec>h2{flex-wrap:nowrap;white-space:nowrap}#hq .devSec>h2 .enLab{font-size:11px;letter-spacing:0;padding-left:9px;padding-right:15px}.devSec>h2 .livHB,.devSec>h2 .kick+.livHB{margin:0 6px 0 auto;padding:4px 8px!important}.devSec>h2 .livHB svg{display:none}}
-@media (max-width:350px){.devSec>h2 .livHB .livDot{display:none}#hq .devSec>h2{font-size:13px}#hq .devSec>h2 .enLab{font-size:10px;padding-left:7px}}
-@media (min-width:881px){.mcHero{height:150px}.mhSide{width:150px;padding:12px 16px 11px 34px}.mhSide small{font-size:12px}.mhSide b{font-size:22px}.mhSide .mhAll b{font-size:18px}}
+.mcHero{position:relative;display:block;width:100%;height:164px;padding:0!important;border:0!important;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(255,255,255,.035) 16px 24px),#14171d;color:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);min-height:0}   /* ホームのマイマシンの帯（2026-12-27。2027-01-03：横向きに） */
+.mcHero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc)}
+.mhCar{position:absolute;left:0;top:0;width:100%;height:calc(100% - 38px);display:block;overflow:visible}
+.mhRk{position:absolute;left:0;right:0;bottom:0;height:38px;padding-bottom:3px;display:grid;grid-template-columns:1fr .9fr 1.1fr 1.25fr;background:#0c0e12}
+.mhRk>span{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap}.mhRk>span+span{border-left:1px solid rgba(255,255,255,.13)}
+.mhRk small{font-size:12px;font-weight:700;color:#b9c0ca}.mhRk b{font-size:18px;line-height:1;color:#fff}.mhRk .top b{color:#4ade80}.mhRk .low b{color:#ff7b7b}
+@media (min-width:881px){.mcHero{height:190px}.mhCar{height:calc(100% - 42px)}.mhRk{height:42px}.mhRk small{font-size:13px}.mhRk b{font-size:20px}}
 /* 2026-12-27：チームラジオは、話しているドライバーのカードのすぐ上に、端をそろえて出す（しっぽがカードを指す） */
 body.career.phoneRace.phoneRace #radioBox{left:8px!important;right:8px!important;max-width:none!important;align-items:stretch;bottom:calc(var(--dockH,150px) + var(--telH,0px) + 22px)}
 body.career.phoneRace #radioBox .radio{position:relative;max-width:min(84%,300px);transform:translateY(6px)}
@@ -5939,7 +5954,7 @@ body.career.phoneRace.mateAskOn #radioBox .radio.radio::after{display:none}
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.23.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.24.0</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -10352,7 +10367,7 @@ function f1Mirror(pts){ return pts.concat(pts.slice().reverse().map(([x,y])=>[x,
    ・ロゴはSVGをデータURLの画像にして使い回す（読み込みが終わるまでは描かない） */
 const CAR_SX = 0.47;                                   // コース上のマシンの絵の前後の縮み（2026-12-26：0.5→0.47。絵の全長が車間の下限 FOLLOW_MIN より長く、前後の翼が重なっていた）
 const CAR_IMG = {}, CARB_R = 0.74;                     // CARB_R：マシンの横幅の縮み（scale 0.5 : 0.37）。ロゴが正方形に見えるように戻す
-function carSvgImg(key, svg){ let im = CAR_IMG[key]; if(!im){ im = new Image(); im.onload = () => { try{ drawHeroCar(); drawMyCarCard(); drawBlueprint(); }catch(e){ quiet(e); } }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); CAR_IMG[key] = im; } return im; }
+function carSvgImg(key, svg){ let im = CAR_IMG[key]; if(!im){ im = new Image(); im.onload = () => { try{ drawHeroCar(); drawBlueprint(); }catch(e){ quiet(e); } }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); CAR_IMG[key] = im; } return im; }
 function teamLogoImg(t){
   const p = palOf(t), key = 'tl:' + t.id + ':' + p[0] + ':' + p[2] + ':' + JSON.stringify(t.logo || '');
   return CAR_IMG[key] || carSvgImg(key, logoImgFont(() => teamLogo(t, 96)).replace('<svg class="logo"', '<svg xmlns="http://www.w3.org/2000/svg"'));
@@ -10377,6 +10392,7 @@ const WING_EN = {
   'アズール':'AZURE','スカーレット':'SCARLET','ノルド':'NORD','ソル':'SOL','タイダル':'TIDAL','エンバー':'EMBER','フォレスト':'FOREST','ヴァイオレット':'VIOLET','ブロッサム':'BLOSSOM','アイアン':'IRON',
   'ヴェルテクス':'VERTEX','ハルシオン':'HALCYON','ケストレル':'KESTREL','オベリスク':'OBELISK','セレスティア':'CELESTIA','ラディアント':'RADIANT','グラナイト':'GRANITE','オルカ':'ORCA','ペルセウス':'PERSEUS','ノクターン':'NOCTURNE','アルティア':'ALTIA','カデンツァ':'CADENZA',
   'ヴォルテン':'VOLTEN','アストリア':'ASTORIA','ドラコ':'DRACO','イグニス':'IGNIS','ハヤテ':'HAYATE','セリオン':'SERION',
+  'ミカヅキ':'MIKAZUKI','オルデン':'OLDEN','ヴァンテール':'VANTERRE','フェルザ':'FELZA','グランヴィーク':'GRANVIK','ボレアス':'BOREAS',
   'ノヴァテック':'NOVATECH','クォンタ':'QUANTA','ピクセラ':'PIXELA','アクアリス':'AQUARIS','ブルーフィン':'BLUEFIN','ゼフィラ':'ZEPHYRA','オムニカ':'OMNICA','リンクスネット':'LYNXNET','サンブリッジ':'SUNBRIDGE','フロストバイト':'FROSTBITE'
 };
 let wingEnSp = false;
@@ -16105,6 +16121,7 @@ function slipVis(c, dt, under, load){
       b = (dir*SLIP_VIS.run*a + w*0.006)*q; st = -w*0.018*q - (c.ax > 0 ? dir*0.02*(loose - 1) : 0); }
   }
   V.b = ez(V.b, b, rb); V.s = ez(V.s, clamp(st, -SLIP_VIS.lock, SLIP_VIS.lock), rs);
+  if(c.spin && c.spin.phase !== 'slide' && c.spin.st != null) V.s = c.spin.st - (STEER.get(c) || { s: 0 }).s;   // 向き直っている間は、決めた切れ角をそのまま見せる（動きから求めるぶんを引く）
 }
 const CELEB_D = 420, CELEB_GAP = 1.0, CELEB_WAVE = 260;   // ウイニングウィーブ：チェッカーまでの距離／2位との差（秒）／蛇行1往復の長さ
 /* ---------- 守りと攻めの判断（2026-12-22） ----------
@@ -18439,8 +18456,11 @@ function startSpin(c, dir){
    ① 滑る：曲がりきれなかった勢いのまま、ほぼまっすぐ（コーナーの外側へ）流れていく。車体は、リアがゆっくり出始め → 一気に回り →
       止まる直前にゆるむ（速度が落ちたぶんだけ回るので、止まったときには横向き（約90°）か逆向き（約180°）になっていることが多い）
    ② 止まる：後ろから来る車が通り過ぎるのを待ってから動き出す（走ってくる車の前には出ない）
-   ③ 向き直る：止まった向きで変える。ほぼ前向きならそのまま、横向きで内側を向いていれば少し前に進みながらハンドルを切って、
-      逆向き・外を向いているならアクセルを踏んで、前輪を軸にリアを振り回して向きを変える（スピンターン。後輪から白煙が出る） */
+   ③ 向き直る（2027-01-03 作り直し）：止まった向きで変える。ほぼ前向きならそのまま、横向きで内側を向いていれば少し前に進みながらハンドルを切る（roll）。
+      逆向き・外を向いているときは、舗装ではスピンターン：空転（spool）→ リアを流して回る（turn。少し行き過ぎて逆ハンドルで収まる。
+      向きがそろう前から前へ出始める）。雨は空転が長く、行き過ぎが大きい。芝・グラベルでは空転で回れないので、大きく弧を描く（arc。壁が近いときは、その場でゆっくり回る）
+   ④ 合流の前（wait）：コースの端・外にいて後ろから車が来ていれば、端をゆっくり進みながら待つ（長くて SPT.WAIT 秒）
+   s.st：前輪の切れ角（見た目だけ。slipVis で使う） */
 /* スピンで滑っているときの減速（2026-10-27 作り直し：路面と状態で変える。舗装は元の 140 に戻した）
    ・路面：舗装 140／縁石 120／舗装のランオフ（市街地のエスケープゾーンも）150／グラベル 500（車を止めるための砂地）
    ・雨：濡れているほど減速が弱まる（舗装・ランオフ 30%、縁石 40%、グラベル 5%：大雨のとき）
@@ -18579,12 +18599,22 @@ function spinSlideSet(c){                   // 滑り始め（接触で押され
   const tot = u < 0.45 ? Math.PI*(0.42 + Math.random()*0.16) : u < 0.9 ? Math.PI*(0.88 + Math.random()*0.22) : Math.PI*(1.35 + Math.random()*0.5);
   Object.assign(s, { phase: 'slide', v0: Math.max(c.v, 50), b0: c.bodyOff || 0, rot: (s.dir || 1)*tot, tk: spinTyreK(c) });
 }
-function spinTraffic(c, T){                 // 後ろから近づいてくる車がいるか（いれば動き出さない）
+/* スピンターンの動き（2027-01-03）。[乾いた舗装, 大雨] の間を、雨の強さで混ぜる。芝・グラベルは下の LOOSE・ARC
+   SPOOL：空転だけの時間　K・D：向きを戻す強さと抑え（D が小さいほど行き過ぎる）　W：回る速さの上限　A：回り始めの勢い　ACC：前へ出る加速 */
+const SPT = { SPOOL: [0.3, 0.5], K: [14, 11], D: [4.3, 2.9], W: [2.75, 2.5], A: [9, 7], ACC: [46, 30], WAIT: 2.5, WAIT_V: 30, LOCK: 0.44,
+  LOOSE: { SPOOL: 0.35, K: 9, D: 5, W: 1.7, A: 5, ACC: 22 }, ARC: { grass: [15, 14, 8.6], gravel: [12, 9, 8.6] } };   // ARC：[速さの上限, 加速, 半径]
+const SPT_LOOSE = sf => sf === 'grass' || sf === 'gravel';
+// 向きがそろったとき：端・外にいて後ろから来ていれば待つ。コースの中ほどなら、止まっているほうが危ないのですぐ走り出す
+function spinRejoin(c, T, half){
+  const s = c.spin; s.px = s.py = null;
+  s.phase = Math.abs(c.lat) > half*0.6 && spinTraffic(c, T, 1.1) ? 'wait' : 'go'; s.wt = race.t; s.wl = c.lat;
+}
+function spinTraffic(c, T, sec = 0.5){      // 後ろから近づいてくる車がいるか（いれば動き出さない）
   const N = T.N;
   return race.cars.some(o => {
     if(o === c || o.out || o.inPit || o.spin || o.finish !== null || o.v < 40) return false;
     const d = ((c.idx - o.idx + N) % N) * T.sp;
-    return d > 0 && d < Math.max(35, o.v*0.5);                         // すぐ後ろ（約0.5秒以内）に迫っている車だけを待つ
+    return d > 0 && d < Math.max(35, o.v*sec);                         // すぐ後ろ（約 sec 秒以内）に迫っている車だけを待つ
   });
 }
 function stepSpin(c, dt, T, best){
@@ -18614,28 +18644,69 @@ function stepSpin(c, dt, T, best){
       const rel = wrapAng(body - p.a), hn = Math.cos(body)*p.nx + Math.sin(body)*p.ny;
       const outward = hn*Math.sign(c.lat || 1) > 0.35 && Math.abs(c.lat) > half*0.4;   // コースの外側を向いている
       s.turnDir = rel > 0 ? -1 : 1;
-      s.phase = Math.abs(rel) < 0.3 ? 'go' : (Math.abs(rel) > 1.9 || outward) ? 'pivot' : 'roll';
+      s.phase = Math.abs(rel) < 0.3 ? 'go' : (Math.abs(rel) > 1.9 || outward) ? 'spool' : 'roll';
+      s.r = rel; s.w = 0; s.st = 0; s.pt = 0; s.al = 0;                     // r：コースの向きまでの角度（±180°をまたいでもつながるように、自分で足していく）
+      if(s.phase === 'spool'){
+        const sf = spinSurface(c, T, best); s.loose = SPT_LOOSE(sf) ? sf : null;
+        const sg = Math.sign(-Math.sin(p.a)*p.nx + Math.cos(p.a)*p.ny) || 1, room = fenceLat(T, best) - Math.abs(c.lat);
+        if(s.loose && room > (Math.abs(rel) > 2.4 ? 2 : 19)){                                            // 弧を描く：ほぼ逆向きなら、コースの側へ回り込む向きを選ぶ
+          if(Math.abs(rel) > 2.4){ s.turnDir = (Math.sign(c.lat) || 1)*sg; if(Math.sign(s.r) === s.turnDir) s.r -= s.turnDir*TAU; }
+          s.phase = 'arc';
+        }
+        const w = clamp(race.wet*(isSlick(c.comp) ? 1.3 : 0.8), 0, 1), mx = k => s.loose ? SPT.LOOSE[k] : SPT[k][0] + (SPT[k][1] - SPT[k][0])*w;
+        s.P = { T: mx('SPOOL'), K: mx('K'), D: mx('D'), W: mx('W'), A: mx('A'), ACC: mx('ACC') };
+      }
     }
-  } else if(s.phase === 'pivot'){                                         // スピンターン：前輪を軸にして、リアを振り回して向きを変える
-    if(s.px == null){ s.px = c.x + Math.cos(c.h)*SPIN_PIVOT_F; s.py = c.y + Math.sin(c.h)*SPIN_PIVOT_F; s.pt = 0; s.pa = Math.abs(wrapAng(c.h - p.a)); }   // 軸＝前の車軸の位置（回っている間は動かさない）
-    s.pt += dt;
-    const left = Math.abs(wrapAng(c.h - p.a));                             // 向き直るまでに残っている角度
-    const w = 5.2 * Math.min(1, 0.35 + s.pt*2.6) * (0.35 + 0.65*Math.min(1, left/0.9));   // 回り始めは踏み込みながら加速し、向きがそろう手前でゆるめる
-    c.h += s.turnDir * w * dt;
-    c.x = s.px - Math.cos(c.h)*SPIN_PIVOT_F; c.y = s.py - Math.sin(c.h)*SPIN_PIVOT_F;   // 車の中心は、軸から前の車軸までの距離を保って回る（＝リアが弧を描く）
-    c.v = 4;
-    scrubSmoke(c, -1, dt, 2.0); scrubSmoke(c, 1, dt, 0.25);              // 白煙は主に後輪から（前輪はほとんど動かない）
+  } else if(s.phase === 'spool'){                                         // その場で空転：煙だけ出て、まだ動かない
+    c.v = 0; s.pt += dt; s.st += (s.turnDir*SPT.LOCK - s.st)*Math.min(1, dt*12);
+    c.bodyOff = Math.sin(race.t*70)*0.012;
+    if(s.loose) emitDust(c, 1); else scrubSmoke(c, -1, dt, 2.4);
     if(sndCan('spinturn', 600)) noise(0.5, { filter: 'bandpass', freq: 1800, q: 1.2, vol: 0.05 });
-    if(left < 0.25){ s.phase = 'go'; s.px = s.py = null; }
-  } else if(s.phase === 'roll'){                                          // 少し前に進みながらハンドルを切って向き直る
-    c.v = Math.min(45, c.v + 70*dt);
-    const rel = wrapAng(c.h - p.a);
-    c.h -= Math.sign(rel) * Math.min(Math.abs(rel), 2.4*dt);
+    if(s.pt > s.P.T){ c.bodyOff = 0; s.phase = 'turn'; s.pt = 0; }
+  } else if(s.phase === 'turn'){                                          // スピンターン：前輪のあたりを軸に、リアを流して向きを変える
+    if(s.px == null){ s.px = c.x + Math.cos(c.h)*SPIN_PIVOT_F; s.py = c.y + Math.sin(c.h)*SPIN_PIVOT_F; }
+    const P = s.P, h0 = Math.round((c.h - p.a - s.r)/TAU)*TAU; s.pt += dt;
+    s.r = c.h - p.a - h0;                                                  // コースが曲がっていても、いまの場所の向きに合わせる
+    const kr = wrapAng(T.pts[(best + 3) % N].a - p.a)/(3*T.sp)*c.v*(s.al ? 1 : 0);   // コーナーの途中：道が曲がっていくぶんを足して、向きを合わせ続ける
+    s.w = clamp(s.w + clamp(-P.K*s.r - P.D*(s.w - kr), -P.A, P.A)*dt, -P.W, P.W);
+    c.h += s.w*dt; s.r += s.w*dt;
+    const left = Math.abs(s.r);
+    s.st += (clamp(-s.r*0.7 - s.w*0.24, -SPT.LOCK, SPT.LOCK) - s.st)*Math.min(1, dt*11);   // はじめは回る向き、最後は逆ハンドル
+    if(left < 0.6 || s.al){ s.al += dt; c.v = Math.min(48, c.v + P.ACC*Math.min(1, 0.25 + s.al*1.6)*dt); } else c.v += (6 - c.v)*Math.min(1, dt*4);
+    const go = s.al ? p.a + s.r*0.3 : c.h + s.st*0.6;                      // 前輪の進む向き
+    s.px += Math.cos(go)*c.v*dt; s.py += Math.sin(go)*c.v*dt;
+    c.x = s.px - Math.cos(c.h)*SPIN_PIVOT_F; c.y = s.py - Math.sin(c.h)*SPIN_PIVOT_F;
+    const k = clamp(Math.abs(s.w)/P.W, 0.15, 1);
+    if(s.loose){ if(Math.random() < k) emitDust(c, 1); } else scrubSmoke(c, -1, dt, 2*k);
+    if(k > 0.5 && sndCan('spinturn', 600)) noise(0.5, { filter: 'bandpass', freq: 1800, q: 1.2, vol: 0.05 });
+    if((s.al && left < 0.08 && Math.abs(s.w - kr) < 0.3 && c.v > 20) || (s.al > 1.3 && left < 0.25) || s.pt > 6) spinRejoin(c, T, half);
+  } else if(s.phase === 'arc'){                                           // 芝・グラベル：ハンドルを切ったまま、弧を描いて向き直る
+    const A = SPT.ARC[s.loose] || SPT.ARC.grass; s.pt += dt;
+    s.r = c.h - p.a - Math.round((c.h - p.a - s.r)/TAU)*TAU;
+    const left = Math.abs(s.r), dir = -Math.sign(s.r) || 1;
+    c.v = Math.min(A[0], c.v + A[1]*dt);
+    c.h += dir*Math.min(left, Math.min(c.v/A[2], left*2.6 + 0.05)*dt);
+    c.bodyOff += (dir*0.14*Math.min(1, left) - c.bodyOff)*Math.min(1, dt*4);
+    s.st += (dir*SPT.LOCK*Math.min(1, left*1.4) - s.st)*Math.min(1, dt*6);
     c.x += Math.cos(c.h)*c.v*dt; c.y += Math.sin(c.h)*c.v*dt;
-    if(Math.abs(rel) < 0.25) s.phase = 'go';
+    if(Math.random() < 0.5) emitDust(c, 1);
+    if(left < 0.07 || s.pt > 7) spinRejoin(c, T, half);
+  } else if(s.phase === 'roll'){                                          // 少し前に進みながらハンドルを切って向き直る
+    c.v = Math.min(45, c.v + 60*dt);
+    const rel = wrapAng(c.h - p.a);
+    c.h -= Math.sign(rel) * Math.min(Math.abs(rel), Math.min(2.4, 0.3 + c.v/11)*dt);   // 止まったまま向きだけ変わらないよう、速さに合わせて回る
+    s.st += (-Math.sign(rel)*SPT.LOCK*Math.min(1, Math.abs(rel)*1.4) - s.st)*Math.min(1, dt*8);
+    c.x += Math.cos(c.h)*c.v*dt; c.y += Math.sin(c.h)*c.v*dt;
+    if(Math.abs(rel) < 0.12) spinRejoin(c, T, half);
+  } else if(s.phase === 'wait'){                                          // 合流の前：端をゆっくり進みながら、後ろの車を先に行かせる
+    const sg = Math.sign(-Math.sin(p.a)*p.nx + Math.cos(p.a)*p.ny) || 1, want = p.a + clamp((s.wl - c.lat)*0.03, -0.17, 0.17)*sg, d = clamp(wrapAng(want - c.h)*5 + wrapAng(T.pts[(best + 3) % N].a - p.a)/(3*T.sp)*c.v, -2.4, 2.4);
+    c.v += clamp(SPT.WAIT_V - c.v, -60*dt, 30*dt); c.h += d*dt; c.bodyOff = 0;
+    s.st += (clamp(d*0.25, -0.3, 0.3) - s.st)*Math.min(1, dt*9);
+    c.x += Math.cos(c.h)*c.v*dt; c.y += Math.sin(c.h)*c.v*dt;
+    if(race.t - s.wt > SPT.WAIT || !spinTraffic(c, T, 1.1)) s.phase = 'go';
   }
   if(s.phase === 'go'){                                                   // 復帰：ここから普通に走ってラインへ戻る
-    c.bodyOff = 0; c.spin = null; c.v = Math.max(c.v, 45);
+    c.bodyOff = 0; c.spin = null; c.v = Math.max(c.v, 20);                // 走り出しの速さを飛ばさない（以前は45まで一気に上げていた）
     c.lane = clamp(c.lat, -(half - 5), half - 5); c.laneT = 0;
     return;
   }
@@ -18646,7 +18717,7 @@ function stepSpin(c, dt, T, best){
   const lat2 = (c.x - p.x)*p.nx + (c.y - p.y)*p.ny, lim = fenceLat(T, best);
   if(Math.abs(lat2) > lim){
     if(s.phase === 'slide' && c.v > CRASH_V && uiEl('#crashOn').checked && !race.red && !race.form){ c.spin = null; crashIncident(c); return; }
-    const o = (Math.abs(lat2) - lim)*Math.sign(lat2); c.x -= p.nx*o; c.y -= p.ny*o; c.v *= 0.5;
+    const o = (Math.abs(lat2) - lim)*Math.sign(lat2); c.x -= p.nx*o; c.y -= p.ny*o; if(s.phase === 'slide') c.v *= 0.5;   // 向き直っている間は速さを落とさない（落とすと、壁ぎわで走り出せなくなる）
     if(s.px != null){ s.px -= p.nx*o; s.py -= p.ny*o; }                  // スピンターン中にフェンスへ押し戻されたら、軸も一緒にずらす
   }
 }
@@ -21200,6 +21271,7 @@ function guideHtml(){
     <p><b>色と数字</b>：自チームのチームカラーが付いた行は自チーム、薄いオレンジの行は姉妹チームです（表の上に凡例があります）。戦ごとの結果の色の意味は、表の下の凡例のとおりです。</p>
     <p><b>押せるところ</b>：選手やチームの名前を押すと通算の戦績が、シーズンを押すとその年の順位表が開きます。</p>
     <p><b>殿堂</b>：ドライバーズタイトルを獲得した選手が引退すると殿堂入りし、展示室に飾られます。ランクはタイトルの回数で決まります（3回以上＝レジェンド・金、2回＝ダブルチャンピオン・銀、1回＝チャンピオン・銅）。殿堂入りは、オフシーズンの最後に「開幕へ」を押したあとの式典で発表されます。ゲームへの効果はありません。現役の王者は「殿堂入りを待つ現役王者」に並びます。</p>`)}
+    <p><b>実績</b>：目標を達成すると、ブロンズ・シルバー・ゴールドの実績が解除されます。隠し実績を除くすべてを解除すると、プラチナが手に入ります。実績はキャリアとは別に保存され、新しいキャリアを始めても残ります。ゲームの有利・不利には影響しません。</p>
     <p><b>二世ドライバー</b>：殿堂入りした選手の子が、引退の5年後以降に新人として出てくることがあります。名字・国籍・顔と、父の得意な2項目を受け継ぎますが、必ず強くなるとは限りません。父が自チームで走ったことがあり、アカデミーがあれば、アカデミーの候補に来ます。</p>
   ${sec('money', 'お金の仕組み', `
     <p>毎戦の収支は「前戦の結果」の「この戦いの収支」で確認できます。</p>
@@ -25470,7 +25542,7 @@ function recLastTeams(){
   const keep = (d, t) => { const q = d.exR ? { t: d.exR.t, s: d.exR.s, res: 1 } : d.lastT ? { t: d.lastT, s: d.lastTS } : null; if(q && q.t !== t.id) d.exP = q; };
   career.teams.forEach(t => {
     t.drivers.forEach(c => { const d = career.drivers[c]; if(!d) return; keep(d, t); delete d.exR; d.lastT = t.id; d.lastTS = career.season; });
-    resList(t).forEach(c => { const d = career.drivers[c]; if(!d) return; keep(d, t); d.exR = { t: t.id, s: career.season }; d.lastT = t.id; d.lastTS = career.season; });
+    resList(t).forEach(c => { const d = career.drivers[c]; if(!d) return; if(d.rsv == null) d.rsv = d.lastT === t.id && !d.exR ? 0 : 1; keep(d, t); d.exR = { t: t.id, s: career.season }; d.lastT = t.id; d.lastTS = career.season; });
     { const c = aiResOf(t), d = c && career.drivers[c]; if(d && !t.drivers.includes(c)){ keep(d, t); d.exR = { t: t.id, s: career.season }; } }
   });
 }
@@ -25950,6 +26022,7 @@ function newCareer(teamId, laps){
   Object.values(career.drivers).forEach(d => { const W = (d.ab || []).includes('steady') ? FORM_WAVE_STEADY : (d.ab || []).includes('moody') ? FORM_WAVE_MOODY : FORM_WAVE;   // 調子の波：開幕から選手ごとにばらばら
     d.fw = [Math.random()*2*Math.PI, W.per[0] + Math.random()*(W.per[1] - W.per[0])]; d.form = clamp(Math.round(W.amp*Math.sin(d.fw[0])), -2, 2); });
   ensureOwnerGoals();
+  career.fac0 = { ...(myTeam().fac || {}) };   // 実績：最初からLv5だった施設は数えない
   saveCareer();
 }
 /* ---------- GPごとの雨（2026-11） ----------
@@ -27111,6 +27184,7 @@ function recordRace(){
       const drv = !pre.wins && (career.season >= 2 || !!d.rookie), team1 = !tw && career.season >= 2;
       if(drv || team1) firstWin = { code, team: w.m.team, drv, team1, starts: (pre.starts || 0) + 1, best: pre.best, grid: w.grid }; } }catch(e){ quiet(e, true); }
   recordStats(order, rows, rd);
+  try{ achRace(rows, rd); }catch(e){ quiet(e, true); }   // 実績：その場でしか分からない条件（雨・ホームGP・リザーブから昇格）
   // 新記録の知らせ：記録がまだ育っていない最初のシーズンは出さない。よく起きる「連続完走」も知らせない（歴代記録の画面には出る）
   let newRecs = []; try{ if(recBefore && career.season >= 2) newRecs = recDiff(recBefore, recSnap()).filter(x => x.id !== 's_fin'); }catch(e){ quiet(e, true); }
   let dotd = null; try{ dotd = dotdPick(order, preSt, newRecs); if(dotd && dotd.team === career.team && dotd.popUp) popD[career.team] = Math.round(((popD[career.team] || 0) + dotd.popUp)*1000)/1000; }catch(e){ quiet(e, true); }   // ドライバー・オブ・ザ・デイ（2026-12）
@@ -27294,6 +27368,8 @@ const loveTier = d => LOVE_TIERS.find(([t]) => loveOf(d) >= t);
 const LOVE_PITMISS = 1.5, LOVE_PITMISS_MAX = 3;            // ピット作業のミス：1回 −1.5（1戦で最大 −3）
 const LOVE_WRONGT = 0.6, LOVE_WRONGT_FREE = 2, LOVE_WRONGT_MAX = 4;   // 合わないタイヤ：天気が変わった直後の2周までは仕方ない。3周目から1周 −0.6（最大 −4）
 function loveAdd(d, v){ if(!d || !v) return; const o = loveOf(d); d.love = Math.round(clamp(o + v, 0, 100)*10)/10; d.loveD = Math.round(((d.loveD || 0) + d.love - o)*10)/10; }
+// リザーブ契約を拒否しているか（契約満了で、更新を断った・強くてリザーブ契約に応じない）。文言は「リザーブ契約を拒否」にそろえる（2027-01-03）
+const resRefused = code => { const d = career.drivers[code]; return !!(d && d.con && d.con.yrs <= 0 && isRes(myTeam(), code) && (d.leave || resAskFor(code, 1) === null)); };
 function loveJoin(d, base = 35){ if(!d) return; d.love = base; d.loveD = 0; d.leave = false; }   // 新しく加入：まだ様子見
 const loveDevLv = t => (t && career && t.id === career.team) ? t.drivers.filter(c => loveOf(career.drivers[c]) >= 75).length*0.5 : 0;   // 開発の助言
 const loveAskK = d => 1 - (loveOf(d) - 50)/250;           // 契約更改の要求額（100で−20%、0で+20%）
@@ -27320,7 +27396,7 @@ function pendingContracts(){
   if(!career) return [];
   const me = myTeam(), out = [];
   me.drivers.forEach(c => { const d = career.drivers[c]; if(d && d.con && d.con.yrs <= 0) out.push(d.leave ? `${c}の後任を移籍市場で選ぶ（更新を拒否）` : `${c}の契約更改`); });
-  resList(me).forEach(c => { const d = career.drivers[c]; if(d && d.con && d.con.yrs <= 0) out.push(d.leave ? `リザーブ${c}の放出（更新を拒否）` : `リザーブ${c}の契約更改`); });
+  resList(me).forEach(c => { const d = career.drivers[c]; if(d && d.con && d.con.yrs <= 0) out.push(resRefused(c) ? `リザーブ${c}の放出（リザーブ契約を拒否）` : `リザーブ${c}の契約更改`); });
   career.offers = (career.offers || []).filter(offerValid);
   career.offers.forEach(o => out.push(`${o.code}${o.res ? '（リザーブ）' : ''}への獲得の申し出`));
   if(career.pu && career.pu.choose && !puWorks(me)) out.push('来季のPUの供給元');
@@ -27561,7 +27637,7 @@ function doPoachRival(code, slot, mode){
     me.reserves.push({ code: out, role, since: career.season*100 + career.round }); if(!o.con) o.con = { yrs: 1, sal: o.sal }; o.rival = false; o._dl = demoteLove(o); loveAdd(o, -o._dl); }
   else { delete o.con; o.rival = false; o.love = null; career.fa.push(out); }
   if(career.train) delete career.train[out];
-  career.money = r1(career.money - fee); S.done = code;
+  career.money = r1(career.money - fee); S.done = code; achFlag('poach', code);
   saveCareer(); hqToast('ok', '引き抜き成功', `${code}（${d.name}）が${t.name}から加入しました。違約金 ${money(fee)}・${signYrs}年・年俸 ${money(pr(sal))}/戦。${out}は${mode === 'res' ? 'リザーブに回りました' : '移籍市場に移りました'}。`);
   renderHQ(`${code}（${d.name}）を${t.name}から引き抜きました（違約金 ${money(fee)}・${signYrs}年・年俸 ${money(pr(sal))}/戦）。${out}は${mode === 'res' ? `リザーブに回りました（チーム愛 −${demoteLove(o)}）` : '移籍市場に移りました'}。${isRes ? '' : `${t.name}は${fill}（${career.drivers[fill].name}）と契約しました。`}`);
 }
@@ -28346,7 +28422,7 @@ function luWhere(code){
 const luBusy = () => { try{ return sisBusy() || !!(careerRace && careerRace.round === career.round && !careerRace.done && race.state !== 'idle'); }catch(e){ return false; } };
 // 選手ごとの小さな印（チップの下に出す）
 let luCalm = false;   // オフシーズンの体制の画面：用件は上の「決めること」に出すので、表の赤い札は出さない（2027-01-02）
-const LU_CALM = /引退の申し出|獲得の申し出|引き抜きの申し出|更新を拒否|契約満了/;
+const LU_CALM = /引退の申し出|獲得の申し出|引き抜きの申し出|更新を拒否|リザーブ契約を拒否|契約満了/;
 function luTags(code){ const T = luTags0(code); return luCalm ? T.filter(t => !LU_CALM.test(t[1])) : T; }
 function luTags0(code){
   const me = myTeam(), d = career.drivers[code], T = [];
@@ -28356,11 +28432,10 @@ function luTags0(code){
   if(w === 'res'){
     const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.res === code ? career.sub : null; if(sb) T.push(['go', `次戦 ${sb.for}の代わり`]); }
   if(w === 'm0' || w === 'm1'){ const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.for === code ? career.sub : null; if(sb) T.push(['', `次戦は${sb.res}が代走`]); }
-  if(isLoan(code)) T.push(['', '送り込み中']);
   if(retireAsked(code) || (career.sisAsk || []).some(a => a.code === code)) T.push(['bad', '引退の申し出']);
   if((career.offers || []).some(o => o.code === code) || (career.sisOffers || []).some(o => o.code === code)) T.push(['bad', '獲得の申し出']);
-  if(d.leave && d.con && d.con.yrs <= 0) T.push(['bad', '更新を拒否']);
-  if(d.con && d.con.yrs <= 1 && w !== 'acad' && !isLoan(code)) T.push([d.con.yrs <= 0 ? 'bad' : '', d.con.yrs <= 0 ? '契約満了' : '契約 残り1年']);
+  if(resRefused(code)) T.push(['bad', 'リザーブ契約を拒否']); else if(d.leave && d.con && d.con.yrs <= 0) T.push(['bad', '更新を拒否']);
+  if(d.con && d.con.yrs <= 0 && w !== 'acad' && !isLoan(code)) T.push(['bad', '契約満了']);   // 2027-01-02：「契約 残り1年」「送り込み中」は出さない
   if(w === 'acad' && d.age >= ACAD_AGE_MAX) T.push(['bad', '今季で卒業']);
   return T;
 }
@@ -28380,7 +28455,7 @@ function luDsChip(){
   const T = DS_TYPES[d.type] || DS_TYPES.bal, nm = String(d.name).split('・').pop();
   const tags = [];
   if(dsOfferValid()) tags.push(['bad', '引き抜きの申し出']);
-  if(d.con){ if(d.con.yrs <= 0) tags.push(['bad', '契約満了']); else if(d.con.yrs <= 1) tags.push(['', '契約 残り1年']); }
+  if(d.con && d.con.yrs <= 0) tags.push(['bad', '契約満了']);
   if(luCalm) for(let i = tags.length - 1; i >= 0; i--) if(LU_CALM.test(tags[i][1])) tags.splice(i, 1);
   return `<button type="button" class="luChip luDs${tags.some(t => t[0] === 'bad') ? ' need' : ''}" data-luds="1" aria-label="設計責任者 ${esc(d.name)}"><span class="luSeat">設計責任者</span>
     <span class="luFace">${dsFace(d, 34, teamSuit(me))}</span><span class="luTx"><b class="luDsN">${esc(nm)}</b><span class="luOv">${gradeTag(d.lv, true)}</span></span>
@@ -28507,7 +28582,7 @@ function luSheetHtml(code){
   const grid = ppl.length || pick ? `${lab(w === 'acad' ? '誰の場所に入れるか選ぶ' : renew.length ? '更改せずに替えるなら、相手を選ぶ' : '相手を選ぶ')}<div class="lsG">${ppl.map(tile).join('')}${mk}</div>${pan}` : '';
   const etcOk = etc.filter(x => !x.a.danger), etcNg = etc.filter(x => x.a.danger);
   return `<div class="ciHead"><span class="luHf">${driverFace(code, suitOf(code), 40)}</span><div style="min-width:0;flex:1"><div class="ciT"><b>${luCon ? `${esc(code)}の契約をどうする？` : `${esc(code)}を${ppl.length && w !== 'acad' ? '誰と替える？' : 'どうする？'}`}</b></div><small>${esc(d.name)}<br>いま${esc(LU_SEAT[w] || '')}<i class="lsNb lsRk">OVR ${gradeTag(ovr(d), true)}</i></small></div><button type="button" class="b sm ghost luProfB" data-luprof="d:${esc(code)}" aria-label="${esc(code)}の戦績を見る">戦績</button><button type="button" class="ciX" aria-label="閉じる">×</button></div>
-    <div class="ciBody luBody lsBody">${A.length ? `${busy ? '<p class="note" style="margin:0">レースの途中は動かせません（見るだけ）。</p>' : ''}${w !== 'acad' && d.leave && d.con && d.con.yrs <= 0 ? `<p class="lsNo">${esc(code)}に契約の更新を断られました</p>` : ''}${go.map(row).join('')}${rw}${w === 'acad' ? etcOk.map(row).join('') : ''}${grid}${w === 'acad' ? '' : etcOk.map(row).join('')}${etcNg.length ? `<div class="lsEtc">${etcNg.map(row).join('')}</div>` : ''}` : '<p class="muted">動かせる先がありません。</p>'}</div>`;
+    <div class="ciBody luBody lsBody">${A.length ? `${busy ? '<p class="note" style="margin:0">レースの途中は動かせません（見るだけ）。</p>' : ''}${resRefused(code) ? `<p class="lsNo">${esc(code)}がリザーブ契約を拒否しました</p>` : w !== 'acad' && d.leave && d.con && d.con.yrs <= 0 ? `<p class="lsNo">${esc(code)}に契約の更新を断られました</p>` : ''}${go.map(row).join('')}${rw}${w === 'acad' ? etcOk.map(row).join('') : ''}${grid}${w === 'acad' ? '' : etcOk.map(row).join('')}${etcNg.length ? `<div class="lsEtc">${etcNg.map(row).join('')}</div>` : ''}` : '<p class="muted">動かせる先がありません。</p>'}</div>`;
 }
 let luCon = false;                                                  // 「決めること」から契約を決めるために開いたとき（見出しを「契約をどうする？」に）
 function luOpen(code, con){
@@ -28766,7 +28841,10 @@ const TAKE_TITLE = [
 const TAKE_MAKER = [
   { co: 'ヴォルテン自動車', team: 'ヴォルテン・ワークス', s: 'VLT' }, { co: 'アストリア・モーターズ', team: 'アストリア・ファクトリー', s: 'ATR' },
   { co: 'ドラコ・オートモビル', team: 'ドラコ・モータースポーツ', s: 'DRK' }, { co: 'イグニス自動車', team: 'イグニス・レーシング', s: 'IGN' },
-  { co: 'ハヤテ自動車', team: 'ハヤテ・ワークス', s: 'HYT' }, { co: 'セリオン・モータース', team: 'セリオン・レーシング', s: 'SRN' }
+  { co: 'ハヤテ自動車', team: 'ハヤテ・ワークス', s: 'HYT' }, { co: 'セリオン・モータース', team: 'セリオン・レーシング', s: 'SRN' },
+  { co: 'ミカヅキ自動車', team: 'ミカヅキ・ワークス', s: 'MKZ' }, { co: 'オルデン・モトーレン', team: 'オルデン・モータースポーツ', s: 'ODN' },
+  { co: 'ヴァンテール・オートモビル', team: 'ヴァンテール・レーシング', s: 'VNT' }, { co: 'フェルザ・モーターズ', team: 'フェルザ・スクアドラ', s: 'FLZ' },
+  { co: 'グランヴィーク自動車', team: 'グランヴィーク・ファクトリー', s: 'GVK' }, { co: 'ボレアス・モータース', team: 'ボレアス・ワークス', s: 'BRS' }
 ];
 function takeUsedNames(){
   const S = new Set(career.teams.map(t => t.name));
@@ -29059,13 +29137,14 @@ const NEWCAR_W = 0.7;                       // 新車の当たり外れの幅（
 function nextSeason(){
   const namePrev = Object.fromEntries(career.teams.map(t => [t.id, t.name]));   // 他チームの変更点：チーム名の前後
   const linePrev = Object.fromEntries(career.teams.map(t => [t.id, t.drivers.slice()]));   // 他チームの変更点：ドライバーの前後
+  const resPrev = Object.fromEntries(career.teams.map(t => [t.id, t.id === career.team ? resList(t) : aiResOf(t) ? [t.aiRes] : []]));   // 2027-01-02：他チームの変更点：リザーブの前後
   Object.values(career.drivers).forEach(d => { if(!d.retired) ensureBirth(d); });   // 生年月日：年を取る前に決める（今の年齢と今季の年がそろっているうちに）
   const champ = driverTable()[0], cons = teamTable();
   const subRes = (career.owner.subs || []).map(ownerSubStat);   // 副目標の評価（シーズンが終わった時点の成績・資金で）
   recordSeasonStats();
   try{ career.noHist = career.noHist || {}; career.noHist[career.season] = Object.fromEntries(driverTable().map(x => [x.code, carNo(x.code)]).filter(x => x[1])); }catch(e){ quiet(e); }   // 2026-12：そのシーズンのカーナンバー（記録の順位表用）
   try{ carNoChamp(champ && champ.code); }catch(e){ quiet(e); }   // 2026-12：王者は来季「1」を付けられる
-  career.history.push({ season: career.season, champ: champ && champ.code, champTeam: cons[0] && cons[0].id, myPos: cons.findIndex(x => x.id === career.team) + 1 });
+  career.history.push({ season: career.season, champ: champ && champ.code, champTeam: cons[0] && cons[0].id, myPos: cons.findIndex(x => x.id === career.team) + 1, works: puWorks(myTeam()) ? 1 : 0 });   // works：自社PUだったか（実績）
   // 規則変更でマシンの差が少し縮まる。大規則変更の年は、変わる部分が平均近くまで作り直しになる（先行研究の分だけ高く始められる）
   ensureReg();
   const wasAnn = regAnnounced(), myResPts = myRes();
@@ -29174,7 +29253,7 @@ function nextSeason(){
   Object.values(career.drivers).forEach(d => { d.inj = 0; }); career.sub = null; career.subPick = {};   // オフシーズンの間に負傷は治る
   resFix(myTeam());                                              // 引退したリザーブを外す
   rep.carPrev = carPrev; rep.myDrv = myTeam().drivers.slice();
-  career.offseason = rep; rep.namePrev = namePrev; rep.linePrev = linePrev; rep.ptsPrev = { d: { ...career.dpts }, c: { ...career.cpts } }; career.offFlow = { s: career.season + 1, step: 0, v: 4, m0: career.money, f0: { ...(myTeam().fac || {}) } };   // ptsPrev：AIの契約判断（あとで行う）に前シーズンのポイントを使う。   // オフシーズンの流れ（季節は下で+1される）
+  career.offseason = rep; rep.namePrev = namePrev; rep.linePrev = linePrev; rep.resPrev = resPrev; rep.ptsPrev = { d: { ...career.dpts }, c: { ...career.cpts } }; career.offFlow = { s: career.season + 1, step: 0, v: 4, m0: career.money, f0: { ...(myTeam().fac || {}) } };   // ptsPrev：AIの契約判断（あとで行う）に前シーズンのポイントを使う。   // オフシーズンの流れ（季節は下で+1される）
   try{ const sm = sisApplyNext(); if(sm) rep.sisNew = sm; }catch(e){ quiet(e, true); }   // 予約していた姉妹チームの買収（来季から運営）
   puOffseason();                                                    // PU：自社PUの開始・カスタマーの乗り換え・供給元の選び直し
   syncPU();                                                         // 規則変更などで変わったメーカーのPUを、カスタマーにも
@@ -30299,6 +30378,7 @@ function hqTabGo(b){
     const hq = $('#hq'); if(hq) hq.style.paddingBottom = '';
     window.scrollTo({ top: 0, behavior: 'instant' });                   // どのタブも、開いたら毎回いちばん上から
     if(prevTab !== hqTab) hqTabFx();                                    // 別のタブに移ったときだけ、中身をふわっと出す
+    if(b.dataset.trgo) trShow(b.dataset.trgo);                          // トレーニング欄まで送る
   }
 /* 「人事」のメニュー：ボタンの上（画面の下半分にあるとき）か下に、ドライバー／移籍市場の2つを出す */
 function hrMenuClose(){ const m = document.getElementById('hrMenu'); if(m) m.remove(); document.querySelectorAll('[data-hrmenu],[data-moremenu],[data-recmenu]').forEach(x => x.setAttribute('aria-expanded', 'false')); }
@@ -30322,7 +30402,7 @@ function hrMenuToggle(btn, todoTabs){
   m.querySelectorAll('[data-hrgo]').forEach(x => x.onclick = () => hqTabGo({ dataset: { hqt: x.dataset.hrgo } }));
 }
 /* 「記録」のメニュー：シーズン・歴代・履歴（2026-12。記録の画面の中の切り替えのかわり） */
-const REC_MENU_ICO = { sn: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', all: HQ_TAB_ICO.rec, log: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2' };
+const REC_MENU_ICO = { ach: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z', sn: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', all: HQ_TAB_ICO.rec, log: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2' };
 function recMenuToggle(btn){
   if(document.getElementById('hrMenu')){ hrMenuClose(); return; }
   const cur = hqTab === 'rec' ? recNavOf(recView)[0] : '';
@@ -31879,6 +31959,7 @@ function renderHQ(msg){
      出すのは、操作できなかった理由、やってみないと分からない結果、選んだこと以外に起きた変化だけ */
   try{ pcInline(); }catch(e){ quiet(e); }
   try{ ivToastShow(); }catch(e){ quiet(e); }
+  try{ achCheck(); }catch(e){ quiet(e, true); }
   return r;
 }
 // インタビューの宣言の結果：レース後に本部へ戻ったら、1回だけバナーで知らせる
@@ -32088,29 +32169,42 @@ function showEvPopup(){
    ここで採用・見送りを決めても、マシン開発タブであとから決めてもよい */
 /* トレーニングのお知らせ（2026-12）：重点トレーニング中の能力がMAXに届いた・赤特の克服トレーニングが完了した */
 const trNotePending = () => { const L = career && career.trNote; return L && L.length && !inProgressHQ() ? L : null; };
+/* お知らせ・「やること」からトレーニング欄へ（2027-01-03）：ドライバータブの、その選手の欄まで送って光らせる。
+   お知らせから飛ぶときは trGoto に覚えておき、残りのポップアップが出終わってから移る（maybeEvPopup）。オフシーズンの手続き中は飛べない */
+let trGoto = null;
+const trSubOf = code => { const S = sisTeam(); return myTeam().drivers.includes(code) ? 'main' : S && S.drivers.includes(code) ? 'sis' : null; };
+const trCanGo = code => !offFlowOn() && !career.fired && !!trSubOf(code);
+function trJump(code){ if(trCanGo(code)) hqTabGo({ dataset: { hqt: 'drv', dsub: trSubOf(code), trgo: code } }); }
+function trShow(code){ requestAnimationFrame(() => { const e = document.querySelector(`#hq select[data-tk="${code}"]`), b = e && e.closest('.duoT, .dcTrain'); if(!b) return;
+  b.scrollIntoView({ block: 'center', behavior: 'instant' }); b.classList.remove('trFlash'); void b.offsetWidth; b.classList.add('trFlash'); }); }
+// MAXのまま続けているトレーニング（ほかに伸ばせる項目がある選手だけ）
+const trMaxed = code => { const d = career.drivers[code], t = trainOf(code); return !!(d && t && !trRedId(t) && capped(d, t.k) && DSTATS.some(([k]) => !capped(d, k))); };
 function showTrNotePopup(){
   const L = (career.trNote || []).filter(x => career.drivers[x.code]); if(!L.length){ career.trNote = []; return; }
   const old = $('#evModal'); if(old) old.remove();
   const statLab = k => (DSTATS.find(([kk]) => kk === k) || [k, k])[1];
   const m = document.createElement('div');
   m.className = 'modal show ciModal evModal trNoteModal'; m.id = 'evModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'evpTitle');
+  const go = [...new Set(L.map(x => x.code))].filter(trCanGo), goN = go.length, one = goN === 1 && new Set(L.map(x => x.code)).size === 1 ? go[0] : null;   // 1人なら下の大きいボタン、2人以上なら選手ごとのボタン
+  const goRow = x => !one && go.includes(x.code) && L.find(y => y.code === x.code) === x ? ` <button type="button" class="b sm go" data-trngo="${esc(x.code)}">${esc(x.code)}の次を選ぶ</button>` : '';
   const paint = () => {
     m.innerHTML = `<div class="ciSheet"><div class="ciGrab" aria-hidden="true"><span></span></div>
     <div class="ciHead"><span class="trBadge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/></svg><i></i></span><div class="ciTt"><small>トレーニングのお知らせ</small><b id="evpTitle">${L.length === 1 ? (L[0].t === 'red' ? 'トレーニングで克服' : '能力がMAXに到達') : `${L.length}件のお知らせ`}</b></div><button type="button" class="ciX" aria-label="閉じる">×</button></div>
     <div class="ciBody">${L.map((x, i) => { const d = career.drivers[x.code], tr = trainOf(x.code);
       const face = `<span class="trnFace">${driverFace(x.code, teamSuit(x.sis && sisTeam() ? sisTeam() : myTeam()), 48)}</span>`;
-      if(x.t === 'red') return `<div class="trnRow">${face}<div><b>${esc(d.name)}</b><p>トレーニングで赤特「${esc(ABIL[x.id] ? ABIL[x.id].n : x.id)}」を克服しました。トレーニングは「なし」に戻りました。</p><span class="trnTag good">克服</span></div></div>`;
+      if(x.t === 'red') return `<div class="trnRow">${face}<div><b>${esc(d.name)}</b><p>トレーニングで赤特「${esc(ABIL[x.id] ? ABIL[x.id].n : x.id)}」を克服しました。トレーニングは「なし」に戻りました。</p><span class="trnTag good">克服</span>${goRow(x)}</div></div>`;
       const still = tr && tr.k === x.k;
-      return `<div class="trnRow">${face}<div><b>${esc(d.name)}</b><p>重点トレーニング中の「${esc(statLab(x.k))}」がMAX（限界）に届きました。これ以上はほとんど伸びません。${still ? '続けても費用だけかかるので、別の項目に変えるのがおすすめです。' : ''}</p><span class="trnTag max">MAX</span>${still ? ` <button type="button" class="b sm" data-trnoff="${i}">トレーニングを外す</button>` : ''}</div></div>`; }).join('')}
-      <div class="gpBtns"><button type="button" class="b go" data-trnok="1">OK</button></div>
+      return `<div class="trnRow">${face}<div><b>${esc(d.name)}</b><p>重点トレーニング中の「${esc(statLab(x.k))}」がMAX（限界）に届きました。これ以上はほとんど伸びません。${still ? '続けても費用だけかかるので、別の項目に変えるのがおすすめです。' : ''}</p><span class="trnTag max">MAX</span>${still ? ` <button type="button" class="b sm" data-trnoff="${i}">トレーニングを外す</button>` : ''}${goRow(x)}</div></div>`; }).join('')}
+      <div class="gpBtns trnBtns">${one ? `<button type="button" class="b go" data-trngo="${esc(one)}">次のトレーニングを選ぶ</button>` : ''}<button type="button" class="b ${goN ? 'ghost' : 'go'}" data-trnok="1">${goN ? 'あとで' : 'OK'}</button></div>
     </div></div>`;
     const done = () => { career.trNote = []; saveCareer(); closeEvPopup(); renderHQ(); };
     m.querySelector('.ciX').onclick = done; m.querySelector('[data-trnok]').onclick = done;
+    m.querySelectorAll('[data-trngo]').forEach(b => b.onclick = () => { trGoto = b.dataset.trngo; done(); });
     m.querySelectorAll('[data-trnoff]').forEach(b => b.onclick = () => { const x = L[+b.dataset.trnoff]; if(career.train) delete career.train[x.code]; saveCareer(); paint(); });
   };
   setTeamColor(m);
   document.body.appendChild(m); paint();
-  m.querySelector('[data-trnok]').focus({ preventScroll: true });
+  (m.querySelector('.trnBtns [data-trngo]') || m.querySelector('[data-trnok]')).focus({ preventScroll: true });
 }
 /* 抜け穴への指摘の結果のポップアップ（2026-12） */
 const grayVerdPending = () => { const V = career && career.grayVerd; return V && !V.done && V.ev && V.ev.length && !inProgressHQ() ? V : null; };
@@ -32301,12 +32395,16 @@ function offStepTodo(k){                                           // その画�
 function offMoves(off){
   const me = myTeam(), T = id => teamOf(id);
   // ドライバーの入れ替え：シーズン終了時の顔ぶれと今の顔ぶれを比べて、すべて出す（引き抜き・押し出された選手の行き先・引退・新人も）
-  const mv = [], LP = off.linePrev;
+  const mv = [], LP = off.linePrev, AI = (off.con && off.con.ai) || [], AR = (off.con && off.con.aiRes) || [];
+  // リザーブの前の顔ぶれ。記録（resPrev）がないセーブでは、契約終了と昇格の記録から分かる分だけ（分からないチームは undefined）
+  const RP = off.resPrev || (() => { const o = {}; AI.filter(x => x.kind === 'promo').forEach(x => { o[x.team] = [x.in]; }); AR.filter(x => x.kind === 'out').forEach(x => { o[x.team] = [x.code]; }); return o; })();
+  const resWas = c => Object.keys(RP).find(id => (RP[id] || []).includes(c));
   const where = c => { const d = career.drivers[c]; if(!d) return ''; if(d.retired) return '引退';
     const t = career.teams.find(t => t.drivers.includes(c)); if(t) return t.id === career.team ? '自チームへ' : `${esc(t.name)}へ`;
     const rt = career.teams.find(t => (t.reserves || []).some(r => r.code === c) || t.aiRes === c); if(rt) return `${esc(rt.name)}のリザーブへ`;
     return '移籍市場へ'; };
   const from = c => { if(LP){ const pt = Object.keys(LP).find(id => LP[id].includes(c)); if(pt) return pt === career.team ? '自チームから' : `${esc((T(pt) || {}).name || '')}から`; }
+    { const rp = resWas(c), now = teamOfDriver(c); if(rp && rp !== now) return `${esc((T(rp) || {}).name || '')}のリザーブから`; if(rp && (T(rp) || { drivers: [] }).drivers.includes(c)) return 'リザーブから昇格'; }
     if(career.teams.some(t => (t.reserves || []).some(r => r.code === c)) || ((off.con && off.con.ai) || []).some(x => x.kind === 'promo' && x.in === c)) return 'リザーブから昇格';
     if((off.rookies || []).includes(c)) return career.drivers[c] && career.drivers[c].gp2 ? gp2Label(career.drivers[c]) : '新人'; return '移籍市場から'; };
   if(LP){
@@ -32318,15 +32416,21 @@ function offMoves(off){
     (off.signed || []).filter(s => s.team !== career.team).forEach(s => mv.push([s.team, s.out, s.in, `${s.out}の引退`]));
     ((off.con && off.con.ai) || []).forEach(x => mv.push([x.team, x.out, x.in, x.kind === 'move' ? `${esc((T(x.from) || {}).name || '')}から獲得` : x.kind === 'promo' ? `${x.in}はリザーブから昇格` : `${x.out}と更改せず`]));
   }
+  // 2027-01-02：リザーブの入れ替えも同じ表に（前の顔ぶれが分からないチームは「—」）
+  const rv = career.teams.filter(t => t.id !== career.team).map(t => { const was = RP[t.id], out = was ? was[0] || '' : null, inn = aiResOf(t) || '';
+    return out === inn || (out === null && !AR.some(x => x.kind === 'in' && x.team === t.id && x.code === inn)) ? null : [t.id, out, inn]; }).filter(Boolean);
   { // 2026-12-30：1件1行の表（チーム｜離脱と行き先｜加入と元の所属）。行き先・元の所属は、チームならロゴ、ほかは短い言葉。自チームに関わる移籍は上へ
     const pl = c => { const d = career.drivers[c]; return d ? { d, t: career.teams.find(t => t.drivers.includes(c)), pt: LP ? T(Object.keys(LP).find(id => LP[id].includes(c))) : null } : null; };
-    const man = (c, isIn) => { const P = pl(c); if(!P) return '<span class="mvP"><small>空席</small></span>';
-      const w = (isIn ? from(c) : where(c)).replace(/<[^>]+>/g, ''), t = isIn ? P.pt : P.d.retired ? null : P.t;
-      const S = /リザーブへ$/.test(w) ? ['控え', ''] : /昇格/.test(w) ? ['昇格', 'up'] : /引退/.test(w) ? ['引退', 'ret'] : /^GP-/.test(w) ? [w.slice(0, 4), 'new'] : /新人/.test(w) ? ['新人', 'new'] : ['市場', ''];
+    const man = (c, isIn, rt) => { const P = pl(c); if(!P) return `<span class="mvP"><small>${c === null ? '—' : '空席'}</small></span>`;   // rt：リザーブの表のときのチーム
+      let w = (isIn ? from(c) : where(c)).replace(/<[^>]+>/g, ''), t = isIn ? P.pt || (/のリザーブから$/.test(w) ? T(resWas(c)) : null) : P.d.retired ? null : P.t;
+      if(rt){ if(!isIn && !P.d.retired && !t) t = career.teams.find(x => x.aiRes === c || resList(x).includes(c));   // ほかのチームのリザーブになった
+        if(t && t.id === rt){ t = null; w = isIn ? '正ドライバーから降格' : '正ドライバーに昇格'; } }
+      const S = /降格/.test(w) ? ['降格', ''] : /リザーブへ$/.test(w) ? ['控え', ''] : /昇格/.test(w) ? ['昇格', 'up'] : /引退/.test(w) ? ['引退', 'ret'] : /^GP-/.test(w) ? [w.slice(0, 4), 'new'] : /新人/.test(w) ? ['新人', 'new'] : ['市場', ''];
       return `<button type="button" class="mvP ${isIn ? 'in' : 'out'}" data-prof="d:${c}" aria-label="${isIn ? '加入' : '離脱'}：${esc(P.d.name)}（${esc(w)}）。戦績を見る"><b>${c}</b>${t ? `<small>${teamLogo(t, 20)}</small>` : `<small class="${S[1]}">${S[0]}</small>`}</button>`; };
     const mine = c => { const P = pl(c); return !!(P && ((P.t && P.t.id === career.team) || (P.pt && P.pt.id === career.team))) || resList(me).includes(c); };
-    const L = mv.map(([tid, out, inn]) => ({ t: T(tid), out, inn, me: mine(out) || mine(inn) })).sort((a, b) => b.me - a.me);
-    return { n: L.length, html: L.length ? `<div class="mvR mvHd" aria-hidden="true"><span>チーム</span><span>離脱（行き先）</span><span></span><span>加入（元）</span></div>${L.map(x => `<div class="mvR${x.me ? ' me' : ''}"><span class="mvT" title="${esc(x.t.name)}">${teamLogo(x.t, 20)}<b>${esc(tShort(x.t))}</b></span>${man(x.out, false)}<span class="osArr" aria-hidden="true">→</span>${man(x.inn, true)}</div>`).join('')}` : '' };
+    const tbl = (mv, res) => { const L = mv.map(([tid, out, inn]) => ({ t: T(tid), out, inn, me: mine(out) || mine(inn) || (res && [out, inn].some(c => c && resWas(c) === career.team)) })).sort((a, b) => b.me - a.me);
+    return { n: L.length, html: L.length ? `<div class="mvR mvHd" aria-hidden="true"><span>チーム</span><span>離脱（行き先）</span><span></span><span>加入（元）</span></div>${L.map(x => `<div class="mvR${x.me ? ' me' : ''}"><span class="mvT" title="${esc(x.t.name)}">${teamLogo(x.t, 20)}<b>${esc(tShort(x.t))}</b></span>${man(x.out, false, res && x.t.id)}<span class="osArr" aria-hidden="true">→</span>${man(x.inn, true, res && x.t.id)}</div>`).join('')}` : '' }; };
+    return { ...tbl(mv), res: tbl(rv, true) };
   }
 }
 // 他チームの変更点：チーム名・身売り・PUの参入／撤退・ドライバーの移籍・チーム力の順位
@@ -32343,9 +32447,8 @@ function offRivalsHtml(off){
     blocks.push(`<div class="osBlk"><span class="osLab">パワーユニット</span><div class="orList">${off.puMove.enter.map(n => `<div class="orRow"><span class="orTag in">参入</span><b>${esc(n)}</b><small class="muted">来季から自社PUで参戦</small></div>`).join('')}${off.puMove.exit.map(n => `<div class="orRow"><span class="orTag out">撤退</span><b>${esc(n)}</b><small class="muted">PU開発から撤退</small></div>`).join('')}</div></div>`);
   }
   if(off.sisNew) blocks.push(`<div class="osBlk"><span class="osLab">姉妹チーム</span><p style="margin:0">${esc(off.sisNew)}</p></div>`);
-  { const M = offMoves(off); blocks.push(`<div class="osBlk mvBlk"><span class="osLab">ドライバーの移籍${M.n ? `<b>${M.n}件</b>` : ''}</span>${M.html || '<p class="note" style="margin:0">ほかのチームのドライバーの入れ替えはありませんでした。</p>'}</div>`); }
-  { const AR = (off.con && off.con.aiRes) || [];   // 2026-12：上位チームのリザーブ
-    if(AR.length) blocks.push(`<div class="osBlk"><span class="osLab">リザーブ</span>${AR.map(x => `<p style="margin:0 0 3px">${TN(x.team)}：${x.kind === 'in' ? `<b>${x.code}</b>${career.drivers[x.code] ? ` ${esc(career.drivers[x.code].name)}` : ''}と契約` : `${x.code}との契約を終了`}</p>`).join('')}</div>`); }
+  { const M = offMoves(off); blocks.push(`<div class="osBlk mvBlk"><span class="osLab">ドライバーの移籍${M.n ? `<b>${M.n}件</b>` : ''}</span>${M.html || '<p class="note" style="margin:0">ほかのチームのドライバーの入れ替えはありませんでした。</p>'}</div>`);
+    if(M.res.n) blocks.push(`<div class="osBlk mvBlk"><span class="osLab">リザーブの移籍<b>${M.res.n}件</b></span>${M.res.html}</div>`); }
   { const rk = (off.rookies || []).filter(c => career.fa.includes(c)), ret = off.retired || [];
     if(ret.length || rk.length) blocks.push(`<div class="osBlk"><span class="osLab">引退・新人</span>${ret.length ? `<div class="rtL">${ret.filter(c => career.drivers[c]).map(c => `<button type="button" class="rtP" data-prof="d:${c}" aria-label="${esc(career.drivers[c].name)}の戦績を見る"><small>引退</small><b>${c}</b><span>${esc(career.drivers[c].name)}</span></button>`).join('')}</div>` : ''}${rk.length ? `<p class="rtN">新人${rk.length}人が移籍市場へ</p>` : ''}</div>`); }
   // チーム力の順位：前のシーズンの終わり → 今
@@ -32433,7 +32536,7 @@ function ofListHtml(){
     if(q.key === 'pu'){ const t = teamOf(q.done ? career.pu.sup[career.team] : q.pu); f = t ? teamLogo(t, 32) : ''; nm = 'パワーユニット'; sub = t && !q.done ? `いまは${esc(t.name)}製` : '来季の供給元'; tx = '来季の供給元を選びます'; }
     else if(q.key === 'ds'){ const d = (career.ds || {})[q.ds]; if(!d) return ''; f = dsFace(d, 42, teamSuit(me)); nm = `${esc(String(d.name).split('・').pop())}<i>${gradeTag(d.lv, true)}</i>`; sub = '設計責任者'; }
     else { const d = career.drivers[q.code]; if(!d) return ''; f = driverFace(q.code, teamSuit(q.sis && S ? S : me), 42); nm = `${q.code}<i>${gradeTag(ovr(d), true)}</i>`; sub = `${LU_SEAT[q.seat] || ''}・${ageNow(d)}歳`; }
-    const con = career.drivers[q.code] && career.drivers[q.code].leave ? '契約の更新を断られました' : '契約が切れました';
+    const con = resRefused(q.code) ? 'リザーブ契約を拒否しました' : career.drivers[q.code] && career.drivers[q.code].leave ? '契約の更新を断られました' : '契約が切れました';
     if(q.done) tx = '✓ ' + ofDoneTxt(q);
     else if(q.ret) tx = q.failed ? '引退が決まりました' : '引退を申し出ています';
     else if(q.off){ const t = teamOf(q.off); tx = `${t ? esc(t.name) : 'ライバル'}が引き抜きを希望`; }
@@ -32556,7 +32659,8 @@ function maybeEvPopup(tries = 0){                                // 本部が見
   const e = career && career.ev, q = sreqPending(), v = ivPending(), OL = offMust(), gp = grayPending(), tn = trNotePending(), gv = grayVerdPending();
   const wantE = !!e && !(e.done && !EV_INFO[e.kind]), wantQ = !!q, wantV = !!v, wantO = false, wantG = !!gp, wantT = !!tn, wantGV = !!gv;   // 2026-12：出来事・インタビュー・依頼は、返事するまで何度でも出す（ポップアップでしか返事できないため）   // 依頼は返事するまで何度でも出す（ポップアップでしか返事できないため）   // オフシーズンは専用の流れ（offFlow）で決めるので、ポップアップは出さない
   if((!wantE && !wantQ && !wantV && !wantO && !wantG && !wantT && !wantGV) || hqView !== 'hq'){   // 2026-12：ポップアップが出終わったら、欠場者（体調不良で休ませた等）の代役を選ぶシートを出す
-    if(hqView === 'hq'){ try{ if(!offFlowOn()) subAutoAsk(); }catch(err){ quiet(err, true); } }
+    if(hqView === 'hq'){ if(trGoto){ const c = trGoto; trGoto = null; try{ trJump(c); }catch(err){ quiet(err, true); } }   // トレーニングのお知らせから
+      try{ if(!offFlowOn()) subAutoAsk(); }catch(err){ quiet(err, true); } }
     return; }
   const hq = $('#hq'), busy = document.querySelector('.modal.show, .hcer:not(.out), .awkFx, .updOv:not([hidden])');   // 2026-12-24：アップデート情報は閉じても画面に残る（hidden）ので、開いているときだけ数える。以前は一度開くと、起動し直すまでポップアップが出なかった
   if(!hq || !hq.offsetParent || busy || document.body.classList.contains('raceView')){ if(tries < 20) evPopTimer = setTimeout(() => maybeEvPopup(tries + 1), 700); return; }
@@ -32649,19 +32753,6 @@ function drawHeroCar(){
   g.scale(k, k*0.74); drawF1Car(g, L.color, L.color2, null, null, L.liv); try{ drawCarBrand(g, carBrandOf(me.id)); }catch(e){ quiet(e); }
   g.restore();
 }
-function drawMyCarCard(){
-  const cv = $('#mcCv'), me = myTeam(); if(!cv || !me) return;
-  const { g, w, h } = carCanvas(cv); if(w < 200 || h < 60) return;   // 隠れていて大きさが無いときは描かない
-  const L = myLivery(me), side = cv.parentElement.querySelector('.mhSide'), vw = w - (side ? side.offsetWidth : 0) + 16, k = Math.min((vw - 22)/38.5, (h - 12)/16.4), cx = vw/2 + k*0.2, cy = h/2 - 1;
-  g.fillStyle = '#14171d'; g.fillRect(0, 0, w, h);
-  g.fillStyle = 'rgba(255,255,255,.04)'; for(let x = -h; x < w; x += 22){ g.beginPath(); g.moveTo(x, h); g.lineTo(x + h*0.47, 0); g.lineTo(x + h*0.47 + 9, 0); g.lineTo(x + 9, h); g.fill(); }   // 斜めの線
-  let rgb = [255, 196, 0]; try{ const c = hexToRgb(L.color); rgb = Array.isArray(c) ? c : [c.r, c.g, c.b]; }catch(e){}
-  g.save(); g.translate(cx, cy); g.scale(1, 0.55);                       // チームカラーの光＋黒っぽい車でも形が見える白い光
-  for(const [c, al, r] of [[rgb, 0.55, 26*k], [[255, 255, 255], 0.16, 20*k]]){ const q = g.createRadialGradient(0, 0, 4, 0, 0, r); q.addColorStop(0, `rgba(${c.join(',')},${al})`); q.addColorStop(1, `rgba(${c.join(',')},0)`); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); }
-  g.restore();
-  g.save(); g.translate(cx, cy); g.scale(k, k*0.74); g.translate(-1, 0); drawF1Car(g, L.color, L.color2, null, null, L.liv); try{ drawCarBrand(g, carBrandOf(me.id)); }catch(e){ quiet(e); } try{ drawCarNo(g, me.drivers[0], L.color); }catch(e){ quiet(e); } g.restore();
-  g.fillStyle = L.color; g.fillRect(0, h - 3, w, 3);
-}
 /* PC版のホーム：カードを左右の列にならす（2026-12-24。右の列がオーナーだけで、下が大きく空いていた）
    左＝次のレース・やること など／右＝オーナー・ニュース。前戦の結果と選手権は、短いほうの列へ順に置く。
    それでも列の長さが大きく違うとき（開幕前など）は、下に横いっぱいで出しているカレンダーも短いほうの列へ入れる。
@@ -32673,16 +32764,16 @@ function homePcCols(el){
   const [L, R] = C, news = L.querySelector(':scope > .newsSec, :scope > .preSec'); if(news) R.append(news);
   const flex = [L.querySelector(':scope > .lastSec:not(.newsSec):not(.preSec)'), L.querySelector(':scope > .msSec')].filter(Boolean), tail = [el.querySelector('.calSec')].filter(Boolean);
   const key = [career.season, career.round, innerWidth, flex.length, tail.length, !!news, L.children.length].join('|'), H = c => { const x = c.lastElementChild; return x ? x.getBoundingClientRect().bottom - c.getBoundingClientRect().top : 0; };
-  const put = (x, c) => c.append(x), redraw = () => { if(el.querySelector('#mcCv')) try{ drawMyCarCard(); }catch(e){ quiet(e); } };   // 幅が変わるので絵を描き直す
-  if(homeColMemo && homeColMemo.key === key){ flex.concat(tail).forEach((x, i) => { const c = homeColMemo.at[i]; if(c >= 0) put(x, C[c]); }); redraw(); return; }
+  const put = (x, c) => c.append(x);
+  if(homeColMemo && homeColMemo.key === key){ flex.concat(tail).forEach((x, i) => { const c = homeColMemo.at[i]; if(c >= 0) put(x, C[c]); }); return; }
   flex.forEach(x => x.remove());
   const at = [], low = () => H(R) < H(L) ? 1 : 0;
   flex.forEach(x => { const c = low(); put(x, C[c]); at.push(c); });
   tail.forEach(x => { if(Math.abs(H(L) - H(R)) <= 120){ at.push(-1); return; } const c = low(); put(x, C[c]); at.push(c); });
-  homeColMemo = { key, at }; redraw();
+  homeColMemo = { key, at };
 }
 { let was = homePcWide(); addEventListener('resize', () => { if(homePcWide() === was) return; was = homePcWide(); try{ if(career && hqTab === 'ov' && !$('#hq').hidden) renderHQ(); }catch(e){ quiet(e); } }); }
-let carRsT = 0; window.addEventListener('resize', () => { clearTimeout(carRsT); carRsT = setTimeout(() => { try{ drawHeroCar(); drawMyCarCard(); drawBlueprint(); }catch(e){ quiet(e); } }, 150); });   // 画面の大きさが変わったら描き直す
+let carRsT = 0; window.addEventListener('resize', () => { clearTimeout(carRsT); carRsT = setTimeout(() => { try{ drawHeroCar(); drawBlueprint(); }catch(e){ quiet(e); } }, 150); });   // 画面の大きさが変わったら描き直す
 /* 開発タブの設計図（スマホ・2026-12-23）：方眼の上に自チームのマシン。部品ごとの順位を札で出し、押すとその部品のカードへ移動する。
    色：3位以内＝緑、下から3番目まで＝赤、そのほか＝白。車体の同じ場所も同じ色で囲む。黄色い点＝次戦のコースで効きやすい項目がある部品 */
 const BP_COL = { top: '#4ade80', low: '#ff6b6b', mid: '#d6e4f5' };
@@ -32718,8 +32809,12 @@ let calAll = false;
 function myCarCardHtml(me){
   const T = career.teams, n = T.length, rkOf = keys => { const sc = t => keys.reduce((a, [k]) => a + t.car[k], 0), m = sc(me); return 1 + T.filter(t => t !== me && sc(t) > m + 1e-9).length; };
   const EN = { pu: 'PU', aero: 'AERO', brk: 'BRAKE' }, all = rkOf(PARTS.flatMap(p => p[2])), rows = PARTS.map(([id, name, keys]) => [EN[id] || id, name, rkOf(keys)]);
-  return `<button type="button" class="mcHero" data-hqt="dev" aria-label="マイマシン：${n}チーム中 総合${all}位、${rows.map(r => r[1] + r[2] + '位').join('、')}。マシン開発へ"><canvas id="mcCv" aria-hidden="true"></canvas>
-    <span class="mhSide" aria-hidden="true"><span class="mhAll"><small>総合</small><b class="num">P${all}<i>/${n}</i></b></span>${rows.map(([en, , r]) => `<span class="${bpCls(r, n)}"><small>${en}</small><b class="num">P${r}</b></span>`).join('')}</span></button>`;
+  // 2027-01-03：上から見た絵（canvas）をやめて、横向きのマシン（carSide）に。順位は下の段へ。床にうっすら映す
+  const L = myLivery(me), K = nfSideCar(me, carNo(me.drivers[0]), 17, 110, .687, false), c = L.color;
+  return `<button type="button" class="mcHero" data-hqt="dev" aria-label="マイマシン：${n}チーム中 総合${all}位、${rows.map(r => r[1] + r[2] + '位').join('、')}。マシン開発へ"><svg class="mhCar" viewBox="0 0 361 126" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><radialGradient id="mhG"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><radialGradient id="mhW"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="mhF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3039"/><stop offset="1" stop-color="#101318"/></linearGradient><clipPath id="mhC"><rect x="-900" y="111" width="2200" height="15"/></clipPath></defs>
+    <ellipse cx="180" cy="74" rx="235" ry="84" fill="url(#mhG)"/><ellipse cx="180" cy="74" rx="190" ry="62" fill="url(#mhW)"/><rect x="-900" y="103" width="2200" height="24" fill="url(#mhF)"/><path d="M-900 103H1300" stroke="#fff" opacity=".16"/>
+    <g clip-path="url(#mhC)" opacity=".2"><use href="#mhK" transform="translate(0 221) scale(1 -1)"/></g><g id="mhK">${K}</g></svg>
+    <span class="mhRk" aria-hidden="true"><span><small>総合</small><b class="num">P${all}</b></span>${rows.map(([en, , r]) => `<span class="${bpCls(r, n)}"><small>${en}</small><b class="num">P${r}</b></span>`).join('')}</span></button>`;
 }
 /* 本部のチームカラーと、固定タブの位置（上のヘッダーの高さ）・ヘッダーが見えなくなったら細い帯を出す */
 let hqObs = null;
@@ -32835,7 +32930,7 @@ function renderHQView(msg){
   hqNotice(msg);   // 2026-12：操作の結果は黄色い枠ではなく、下に出る通知で知らせる
   hqTheme(el, me);
   try{ offFlowWire(el); }catch(err){ quiet(err, true); }
-  try{ drawHeroCar(); drawMyCarCard(); drawBlueprint(); }catch(err){ quiet(err); }                // 本部のマシンの絵
+  try{ drawHeroCar(); drawBlueprint(); }catch(err){ quiet(err); }                // 本部のマシンの絵
   if((!seasonOver && ((career.ev && !career.ev.pop) || (sreqPending() && !sreqPending().pop) || (ivPending() && !ivPending().pop) || grayPending() || trNotePending() || grayVerdPending()))) evPopTimer = setTimeout(() => maybeEvPopup(), 450);   // 出来事・スポンサーの依頼のポップアップ
   hqCompactHome(el, flow);
   const mt = $('#miniTrack'); if(mt && rd) requestAnimationFrame(() => drawMini(mt, rd));
@@ -33094,7 +33189,7 @@ function hqDuoHtml(me, inProgress, kind = 'main'){
   const face = (c, i) => { if(!c) return empty(i); const d = D[i], bad = main && exp(d) ? '契約満了' : off(c) ? '引き抜き' : !main && tagBad(c, d) ? tagBad(c, d) : d.inj ? `${d.injWhy === 'sick' ? '欠場' : '負傷'} ${d.inj}戦` : ''; bads[i] = !!bad;
     return `<button type="button" class="duoF${bad ? ' bad' : ''}" data-duo="${c}" aria-haspopup="dialog" aria-label="${c}（${esc(d.name)}）OVR${pt100(ovr(d))}${bad ? '、' + bad : ''}。戦績を開く"><span class="dfP">${driverFace(c, suit, 38)}</span><span class="dfN"><b>${c}</b><small>${bad || (res && subOf(c) ? '次戦に出場' : seat(i))}</small></span><span class="dfO"><i>OVR</i>${gradeTag(ovr(d))}<b class="num">${pt100(ovr(d))}</b></span></button>`; };
   // 契約満了・引き抜き：いつも見える所に出す（リザーブは要求、姉妹チームは負傷の代役）
-  const DEM = { move: ['移籍を要求しています', '出場できるチームへ移りたいと言っています。', '移籍を認める'], release: ['契約解除を要求しています', 'リザーブのままなら契約を解除してほしいと言っています。', '契約を解除する'], renew: ['契約を更新しないと言っています', '今季限りでチームを離れたいと言っています。', '更新しないことを認める'] };
+  const DEM = { move: ['移籍を要求しています', '出場できるチームへ移りたいと言っています。', '移籍を認める'], release: ['契約解除を要求しています', 'リザーブのままなら契約を解除してほしいと言っています。', '契約を解除する'], renew: ['リザーブ契約を更新しないと言っています', '今季限りでチームを離れたいと言っています。', '更新しないことを認める'] };
   const T = dem && DEM[dem.kind];
   const alerts = res ? (T ? `<div class="resDemand" role="alert"><b>${dem.code}が${T[0]}</b><span>${T[1]}断ると3戦のあいだやる気が下がり、リザーブの効果が半分になります。</span><div class="row"><button type="button" class="b sm" data-rdem="1">${T[2]}</button><button type="button" class="b sm" data-rdem="0">断る</button></div></div>` : '')
     : S ? C.map(c => c ? sisExpAlert(c, inProgress) + sisInjHtml(c) : '').join('') : C.map((c, i) => { const d = D[i], o = off(c); if(!exp(d)) return o ? `<div class="dcAlert">${c}に引き抜きの申し出（違約金 ${money(o.fee)}）<span>上の「引き抜きの申し出」で決めてください</span></div>` : '';
@@ -33132,7 +33227,7 @@ function hqDuoMoreHtml(me, inProgress, salSum, kind){
   const resRows = !rs.length ? '' : fold('resRel', '契約を終える', '放出', rs.map(r => { const on = armed.key === 'relres' + r; return `<button type="button" class="b sm ghost ${on ? 'go' : ''}" data-relres="${r}" ${inProgress ? 'disabled' : ''}>${on ? 'もう一度押して放出' : `${r}を放出する（移籍市場へ）`}</button>`; }).join(''));
   return `<div class="sec duoMore">${resRows}
     ${main ? fold('duoRole', 'チーム方針', first ? 'ファースト優先' : '対等', `<div class="seg2 duoPol" role="radiogroup" aria-label="チームの方針"><button type="button" data-tpol="equal" class="${first ? '' : 'on'}">対等</button><button type="button" data-tpol="first" class="${first ? 'on' : ''}">ファースト優先</button></div><p>${first ? 'セカンドが前にいてファーストが迫ると自動で入れ替えます。ダブルスタックではファーストが先。セカンドのチーム愛は毎戦少し下がります。' : '2人を対等に扱います。チームメイトどうしで争って、タイムを失うこともあります。'}</p>`) : ''}
-    ${main ? `<button type="button" class="duoGo" data-luds="1"><b>設計責任者</b><span class="${dsBad ? 'lossT' : ''}">${ds ? `${esc(String(ds.name).split('・').pop())} ${gradeTag(ds.lv)}${dsBad ? ` ${dsBad}` : ds.con && ds.con.yrs === 1 ? '・契約 残り1年' : ''}` : '空き'}</span></button>` : ''}
+    ${main ? `<button type="button" class="duoGo" data-luds="1"><b>設計責任者</b><span class="${dsBad ? 'lossT' : ''}">${ds ? `${esc(String(ds.name).split('・').pop())} ${gradeTag(ds.lv)}${dsBad ? ` ${dsBad}` : ''}` : '空き'}</span></button>` : ''}
     ${fold('duoBoard', 'ラインアップの表', `年俸 合計 ${money(pr(salSum))}/戦`, luBoardHtml(inProgress))}</div>`;
 }
 // ドライバー：正ドライバー
@@ -33211,7 +33306,7 @@ function hqReserveHtml(me, inProgress){
     const card = R => {
       const r = R.code, d = career.drivers[r], grew = k => career.last && career.last.grow && career.last.grow[r] && career.last.grow[r][k];
       const rk = r + ':' + (d.rab || ''), rOpen = d.rab && drvAbOpen.has(rk), subFor = subS && subS.res === r ? subS.for : (subS && !subS.res && rs.length === 1 ? subS.for : null);
-      const demand = (() => { const q = career.resDemand; if(!q || q.code !== r) return ''; const T = { move:['移籍を要求しています','出場できるチームへ移りたいと言っています。','移籍を認める'], release:['契約解除を要求しています','リザーブのままなら契約を解除してほしいと言っています。','契約を解除する'], renew:['契約を更新しないと言っています','今季限りでチームを離れたいと言っています。','更新しないことを認める'] }[q.kind];
+      const demand = (() => { const q = career.resDemand; if(!q || q.code !== r) return ''; const T = { move:['移籍を要求しています','出場できるチームへ移りたいと言っています。','移籍を認める'], release:['契約解除を要求しています','リザーブのままなら契約を解除してほしいと言っています。','契約を解除する'], renew:['リザーブ契約を更新しないと言っています','今季限りでチームを離れたいと言っています。','更新しないことを認める'] }[q.kind];
         return `<div class="resDemand" role="alert"><b>${r}が${T[0]}</b><span>${T[1]}断ると3戦のあいだやる気が下がり、リザーブの効果が半分になります。</span><div class="row"><button type="button" class="b sm" data-rdem="1">${T[2]}</button><button type="button" class="b sm" data-rdem="0">断る</button></div></div>`; })();
       return `<div class="dCard resCard${demand ? ' warn' : ''}">
         ${demand}
@@ -33413,9 +33508,9 @@ function hqContractHtml(me, inProgress){
           return `<button type="button" class="b sm ${on ? 'go' : ''}" data-renew="${c}" data-yrs="${y}" ${career.money >= fee ? '' : 'disabled'}><b>${y}年</b><span>${money(pr(a))}/戦</span><small>${on ? 'もう一度押して確定' : '更改金 ' + money(fee)}</small></button>`; }).join('')}</div>`}
         ${poor && !d.leave ? `<div class="cActs"><button type="button" class="b sm ${armed.key === 'renew' + c + '1f' ? 'go' : ''}" data-renew="${c}" data-yrs="1" data-free="1">${armed.key === 'renew' + c + '1f' ? 'もう一度押して確定' : '更改金なしで1年だけ更改（年俸 ' + money(pr(r1(askFor(c, 1)*1.25))) + '/戦）'}</button></div>` : ''}</div>`; }).join('');
     const rexpHtml = rexp.map(c => { const d = career.drivers[c], refuse = d.leave || resAskFor(c, 1) === null, onRel = armed.key === 'rrel' + c;
-      return `<div class="cBlk"><div class="cHead">${cFace(c)}<b>${c}</b><span class="cNm">${esc(d.name)}</span><span class="cTag">リザーブ</span><span class="cTag">契約満了</span>${refuse ? '<span class="cTag hot">更新を拒否</span>' : ''}</div>
+      return `<div class="cBlk"><div class="cHead">${cFace(c)}<b>${c}</b><span class="cNm">${esc(d.name)}</span><span class="cTag">リザーブ</span><span class="cTag">契約満了</span>${refuse ? '<span class="cTag hot">リザーブ契約を拒否</span>' : ''}</div>
         ${cMeta(c)}
-        ${refuse ? `<p class="cTxt"><b class="lossT">${resAskFor(c, 1) === null ? 'リザーブでの契約には応じません。' : 'チーム愛が低く、更新を断りました。'}</b>放出してください。</p>`
+        ${refuse ? `<p class="cTxt"><b class="lossT">${resAskFor(c, 1) === null ? 'リザーブ契約を拒否しました。' : 'チーム愛が低く、リザーブ契約を拒否しました。'}</b>放出してください。</p>`
           : `
         <div class="cOpts">${[1, 2, 3].map(y => { const a = resAskFor(c, y), fee = r1(a*RENEW_K), on = armed.key === 'rrenew' + c + y;
           return `<button type="button" class="b sm ${on ? 'go' : ''}" data-rrenew="${c}" data-yrs="${y}" ${career.money >= fee ? '' : 'disabled'}><b>${y}年</b><span>${money(pr(a))}/戦</span><small>${on ? 'もう一度押して確定' : '更改金 ' + money(fee)}</small></button>`; }).join('')}</div>`}
@@ -33556,14 +33651,17 @@ function hqTodoHtml(me, seasonOver, rd, inProgress, drvSubN, todoTabs){
     try{ if(career.pu && puWorks(me) && puSlotsLeft() > 0) add('pre', 'PU開発', `今戦のうちに使う${aduoOf(me.id) ? ' ・ ADUO認定中' : ''}`, 'dev', 'pu', { pip: [puSlotsLeft(), puSlots()] }); }catch(e){ quiet(e); }
     try{ const L = career.last && career.last.aduo; if(L && L.round === career.round && L.granted.length){ const mine = L.granted.find(x => x.id === me.id), sup = !puWorks(me) && L.granted.find(x => x.id === puMakerOf(me));
       if(mine) add('note', 'ADUOに認定されました', `今季の残り：PU開発枠 +${ADUO_LV[mine.lv].slots}・開発費 −${Math.round(ADUO_LV[mine.lv].disc*100)}%`, 'dev', 'pu'); else if(sup) add('note', `供給元の${(teamOf(sup.id) || {}).name || ''}がADUOに認定`, 'PUが伸びやすくなります', 'dev', 'pu'); } }catch(e){ quiet(e); }
-    const noTr = me.drivers.filter(c => !trainOf(c)); if(noTr.length) add('pre', 'トレーニング未設定', noTr.join('・'), 'drv', 'tr', { d: 'main' });
+    const noTr = me.drivers.filter(c => !trainOf(c)); if(noTr.length) add('pre', 'トレーニング未設定', noTr.join('・'), 'drv', 'tr', { d: 'main', c: noTr[0] });
+    const mxT = c => `${c}：${(DSTATS.find(([k]) => k === trainOf(c).k) || ['', ''])[1]}`, mx = me.drivers.filter(trMaxed), S = sisTeam(), mxS = S ? S.drivers.filter(trMaxed) : [];
+    if(mx.length) add('pre', 'トレーニングがMAX', mx.map(mxT).join('・') + '。別の項目に変えられます', 'drv', 'tr', { d: 'main', c: mx[0] });
+    if(mxS.length) add('note', '姉妹チームのトレーニングがMAX', mxS.map(mxT).join('・'), 'drv', 'tr', { d: 'sis', c: mxS[0] });
   }
   if(career.autoDevOn) it = it.filter(x => x.to !== 'dev');   // AIおまかせ開発がオンのときは、開発の項目を出さない（開発タブの数字も出ない）
   it.forEach(x => { const t = x.to === 'loan' || x.to === 'sub' ? x.tab : x.to; if(t) todoTabs[t] = (todoTabs[t] || 0) + 1; if(x.d) drvSubN[x.d] = (drvSubN[x.d] || 0) + 1; });
   const RANK = { now: 0, pre: 1, note: 2 }, LV = { now: '今すぐ', pre: '予選の前に', note: 'お知らせ' };
   it.sort((a, b) => RANK[a.lv] - RANK[b.lv]);                 // 急ぎの順（同じ急ぎ具合なら元の順のまま）
   const todoN = it.filter(x => x.lv !== 'note').length, hot = it.some(x => x.lv === 'now');
-  const row = x => { const go = x.to === 'loan' ? 'data-mnopen="1"' : x.to === 'sub' ? 'data-subopen="1"' : `data-hqt="${x.to}"${x.d ? ` data-dsub="${x.d}"` : ''}`;
+  const row = x => { const go = x.to === 'loan' ? 'data-mnopen="1"' : x.to === 'sub' ? 'data-subopen="1"' : `data-hqt="${x.to}"${x.d ? ` data-dsub="${x.d}"` : ''}${x.c ? ` data-trgo="${esc(x.c)}"` : ''}`;
     const to = x.to === 'loan' ? '融資' : x.to === 'sub' ? '代役選び' : HQ_TABS.find(q => q[0] === x.to)[1];
     const say = `${LV[x.lv]}：${x.h}${x.pip ? `、残り${x.pip[0]}回` : ''}${x.s ? `、${x.s}` : ''}。${to}へ`;
     return `<button type="button" class="todo ${x.lv}" ${go} aria-label="${esc(say)}"><span class="tdTag">${TODO_ICO[x.ic]}</span><span class="tdTx"><b>${esc(x.h)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ''}</span>${x.pip ? `<span class="tdPip"><span>${Array.from({ length: x.pip[1] }, (_, i) => `<i${i < x.pip[0] ? ' class="on"' : ''}></i>`).join('')}</span><small>残り<b class="num">${x.pip[0]}</b></small></span>` : x.lv === 'now' ? '<em class="tdNow">急ぎ</em>' : ''}<span class="tdGo">›</span></button>`; };
@@ -33721,6 +33819,7 @@ function hqBindFac(el){
 }
 // 記録の表示の切り替え
 function hqBindRecords(el){
+  el.querySelectorAll('[data-achf]').forEach(b => b.onclick = () => { achFil = b.dataset.achf; renderHQ(); });
   el.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { recView = b.dataset.rv; recPick = null; renderHQ(); });
   try{ hallBind(el); }catch(e){ quiet(e, true); }   // 殿堂の展示（記録タブ・オフシーズンの式典）
   el.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { const g = REC_NAV.find(x => x[0] === b.dataset.rg); if(!g) return; recView = recLastIn[g[0]] || g[2][0][0]; recPick = null; renderHQ(); });
@@ -38225,7 +38324,7 @@ function profPanel(key){
    過去のシーズン：career.stats の seasons[シーズン]（最終順位・ポイント・優勝・表彰台）から作る。
    戦ごとの結果とポイント推移：career.raceLog の res（全員の順位とポイント。この機能を入れた後のレースから記録）を使う */
 /* 記録の切り替えを3つのまとまりに（2026-11）：シーズン／歴代／履歴。まとまりの中は横に流れる1行のチップ */
-const REC_NAV = [['sn', 'シーズン', [['season', '順位と結果']]], ['all', '歴代', [['alltime', '歴代記録'], ['champs', 'チャンピオン'], ['hall', '殿堂'], ['drivers', 'ドライバー通算'], ['teams', 'チーム通算']]], ['log', '履歴', [['races', 'レース履歴'], ['mine', '自チームの歩み']]]];
+const REC_NAV = [['sn', 'シーズン', [['season', '順位と結果']]], ['all', '歴代', [['alltime', '歴代記録'], ['champs', 'チャンピオン'], ['hall', '殿堂'], ['drivers', 'ドライバー通算'], ['teams', 'チーム通算']]], ['log', '履歴', [['races', 'レース履歴'], ['mine', '自チームの歩み']]], ['ach', '実績', [['ach', '解除した実績と次の目標']]]];
 const recNavOf = v => (REC_NAV.find(g => g[2].some(x => x[0] === v)) || REC_NAV[0]);
 const recLastIn = {};
 let recSeason = null, recSide = 'd', recSub = 'table';
@@ -38919,11 +39018,126 @@ function teamYears(id, seasons, pop){
   const cards = `<div class="rcYc${pop ? ' pop' : ''}">${Y.map(({ sn, x, nm, ren, dr }) => `<div class="rcY">${pop ? `<b class="rcYy">${SY(sn)}</b>` : `<button type="button" class="recLink" data-rsn="${sn}" aria-label="${SY(sn)}年シーズンの順位表">${SY(sn)}</button>`}<span class="rcYn">${nm()}</span><div class="rcY2"><span class="rcP ${rcMedal(x.pos)}">${x.pos}位</span><span class="rcYp">${x.pts}<small class="muted">pts</small></span><span class="muted">${dr}</span>${ren}</div></div>`).join('')}</div>`;
   return pop ? cards : `<div class="wrapx rcYrs"><table class="stand"><tr><th>シーズン</th><th>チーム名</th><th class="n">ポイント</th><th class="n">順位</th><th>ドライバー</th></tr>${Y.map(({ sn, x, nm, ren, dr }) => `<tr><td><button type="button" class="recLink" data-rsn="${sn}">${SY(sn)}年シーズン</button></td><td><span class="rcYn">${nm()}${ren}</span></td><td class="n">${x.pts}</td><td class="n"><span class="rcP ${rcMedal(x.pos)}">${x.pos}</span></td><td class="muted">${dr}</td></tr>`).join('')}</table></div>` + cards;
 }
+/* =====================================================================
+   実績（2027-01-02）：記録タブ →「実績」
+   ・保存は rtm.ach.v1（キャリアとは別。新しいキャリアを始めても残る。セーブの書き出しにも入る）
+       { got: { id: { y: 年, r: 戦, c: 選手の名前, t: チーム名, nw: 見るまで1 } } }
+   ・ok() は達成していれば { s: シーズン, r: 戦, c: 略号 }（分からない項目は省く）、まだなら null。過去の記録もさかのぼって見る
+   ・過去の記録に残らない条件は、起きたときに career.achF に印を残す（achFlag）
+   ・判定は本部を描いたあと（achCheck）。レース中は知らせない。ゲームへの効果はなし
+   ===================================================================== */
+const LS_ACH = 'rtm.ach.v1';
+const ACH_RANK = { p: ['プラチナ', 'pl'], g: ['ゴールド', 'go'], s: ['シルバー', 'si'], b: ['ブロンズ', 'br'] };
+let achSt = null, achFresh = false, achQ = [], achT = 0, achFil = 'all';
+function achLoad(){ if(!achSt){ const v = lsGet(LS_ACH, null); achFresh = !(v && v.got); achSt = achFresh ? { got: {} } : v; } return achSt; }
+const achLog = () => career.raceLog || [], achAt = (L, c) => L ? { s: L.season, r: L.round, c } : null;
+const achMy = f => { for(const L of achLog()) for(const m of L.my || []) if(f(m, L)) return achAt(L, m.code); return null; };   // 自チームの最初の該当レース
+const achWinL = () => achLog().filter(L => (L.my || []).some(m => m.pos === 1));
+const achHist = f => { const h = (career.history || []).find(f); return h ? { s: h.season } : null; };
+const achDrvChamp = h => { const x = h.champ && ((career.stats.drivers[h.champ] || {}).seasons || {})[h.season]; return !!x && x.team === career.team; };
+const achWorks = h => h.works != null ? !!h.works : puWorks(myTeam()) && (!career.pu.selfSince || h.season >= career.pu.selfSince);   // 記録する前のシーズンは、今の自社PUを始めた年から
+const achNow = () => ({ s: career.season, r: Math.min(career.round, career.calendar.length) || null });
+function achRun(){ let n = 0, best = 0, at = null, pv = null;                 // コンストラクターズの連覇
+  for(const h of career.history || []){ n = h.myPos === 1 ? (pv != null && h.season === pv + 1 ? n + 1 : 1) : 0; pv = h.season; if(n > best){ best = n; if(n === 3) at = { s: h.season }; } } return { best, at }; }
+function achWinRun(){ let n = 0, best = 0, at = null;
+  for(const L of achLog()){ const w = (L.my || []).find(m => m.pos === 1); n = w ? n + 1 : 0; if(n > best){ best = n; if(n === 3) at = achAt(L, w.code); } } return { best, at }; }
+const achFac = () => { const f0 = career.fac0 || {}; return FACS.filter(f => facLv(myTeam(), f.k) >= FAC_MAX && !(f0[f.k] >= FAC_MAX)).length; };
+const achFlagged = k => (career.achF || {})[k] || null;
+const achStat = (k, at) => at || (statT(career.team)[k] > 0 ? {} : null);     // 戦ごとの記録がない古いセーブは、通算の数字から
+function achFlag(k, c){ if(!career) return; const F = career.achF = career.achF || {}; if(!F[k]) F[k] = { s: career.season, r: Math.min(career.round + 1, career.calendar.length), c }; }
+function achRace(rows, rd){
+  const w = rows[0]; if(!w || w.pos !== 1 || w.team !== career.team) return;
+  const d = career.drivers[w.code] || {};
+  if((race.maxWet || 0) > 0.3) achFlag('rain', w.code);
+  if(rd.home) achFlag('home', w.code);
+  if(d.rsv === 1 && myTeam().drivers.includes(w.code)) achFlag('up', w.code);
+}
+const ACH = [
+  { id: 'pts', k: 'b', n: '最初の一歩', d: '初めてポイントを獲得する', ok: () => achStat('points', achMy(m => m.pts > 0)) },
+  { id: 'pod', k: 'b', n: '表彰台の景色', d: '初めて表彰台に上がる', ok: () => achStat('podiums', achMy(m => m.pos != null && m.pos <= 3)) },
+  { id: 'win', k: 'b', n: '歓喜の瞬間', d: '初めて優勝する', ok: () => achStat('wins', achMy(m => m.pos === 1)) },
+  { id: 'pole', k: 'b', n: '最前列から', d: '初めてポールポジションを獲得する', ok: () => achStat('poles', achMy((m, L) => m.grid === 1 || L.pole === m.code)) },
+  { id: 'fl', k: 'b', n: '最速の1周', d: '初めてファステストラップを記録する', ok: () => achStat('fl', achMy((m, L) => L.fl === m.code)) },
+  { id: 'top3', k: 'b', n: 'トップチームの仲間入り', d: 'コンストラクターズ選手権で3位以内に入る', ok: () => achHist(h => h.myPos >= 1 && h.myPos <= 3) },
+  { id: 'acad', k: 'b', n: '原石を見つけて', d: 'アカデミー生をチームに昇格させる', ok: () => { const L = Object.values(career.drivers).map(d => [d, acadOrigin(d)]).filter(([, o]) => o && o.t === career.team && o.how === 'grad').sort((a, b) => a[1].s1 - b[1].s1)[0]; return L ? { s: L[1].s1, c: L[0].code } : null; } },
+  { id: 'fac1', k: 'b', n: '最高の設備', d: '施設を1つLv5まで強化する', ok: () => achFac() >= 1 ? achNow() : null },
+  { id: 'pu', k: 'b', n: '心臓も自分たちで', d: '自社PUでシーズンを戦う', ok: () => puWorks(myTeam()) && achLog().length ? { s: career.pu.selfSince || 1 } : null },
+  { id: 'poach', k: 'b', n: '口説き落とし', d: '他チームからドライバーを引き抜く', ok: () => achFlagged('poach') },
+  { id: 'title', k: 'b', n: '大きな後ろ盾', d: 'タイトルスポンサーと契約する', ok: () => career.title ? { s: career.title.from } : null },
+  { id: 'one2', k: 's', n: 'ワン・ツー', d: '1-2フィニッシュを決める', ok: () => achAt(achLog().find(L => [1, 2].every(p => (L.my || []).some(m => m.pos === p)))) },
+  { id: 'win3', k: 's', n: '止まらない勢い', d: 'チームで3連勝する', ok: () => achWinRun().at, pg: () => [achWinRun().best, 3, '最多連勝'] },
+  { id: 'from10', k: 's', n: '大逆転', d: '10番手以下からスタートして優勝する', ok: () => achMy(m => m.pos === 1 && m.grid >= 10) },
+  { id: 'cons', k: 's', n: 'チームの頂点', d: 'コンストラクターズ王者になる', ok: () => achHist(h => h.myPos === 1) },
+  { id: 'drv', k: 's', n: '王者を生んだチーム', d: '自チームの選手がドライバーズ王者になる', ok: () => { const h = (career.history || []).find(achDrvChamp); return h ? { s: h.season, c: h.champ } : null; } },
+  { id: 'hall', k: 's', n: '伝説の一員', d: '自チームで走った選手が殿堂入りする', ok: () => { const h = (career.hall || []).find(h => career.drivers[h.code] && !hallWait(h) && Object.values((career.stats.drivers[h.code] || {}).seasons || {}).some(x => x.team === career.team)); return h ? { s: h.at, c: h.code } : null; } },
+  { id: 'fac3', k: 's', n: '理想のファクトリー', d: '施設を3つLv5まで強化する', ok: () => achFac() >= 3 ? achNow() : null, pg: () => [achFac(), 3, 'Lv5の施設'] },
+  { id: 'rain', k: 's', n: '雨の支配者', d: '雨のレースで優勝する', ok: () => achFlagged('rain') },
+  { id: 'home', k: 's', n: '地元の英雄', d: 'ホームGPで優勝する', ok: () => achFlagged('home') || (career.home && career.home.wins > 0 ? {} : null) },
+  { id: 'up', k: 's', n: '控えからの逆襲', d: 'リザーブから昇格した選手が優勝する', ok: () => achFlagged('up') },
+  { id: 'win50', k: 'g', n: '勝利の積み重ね', d: '1つのキャリアで通算50勝する', ok: () => { const L = achWinL(), w = (L[49] || {}).my; return statT(career.team).wins >= 50 ? (w ? achAt(L[49], w.find(m => m.pos === 1).code) : {}) : null; }, pg: () => [statT(career.team).wins, 50, '通算優勝'] },
+  { id: 'dbl', k: 'g', n: '完全制覇', d: '同じ年にドライバーズとコンストラクターズの両方を制する', ok: () => achHist(h => h.myPos === 1 && achDrvChamp(h)) },
+  { id: 'run3', k: 'g', n: '黄金時代', d: 'コンストラクターズ選手権を3連覇する', ok: () => achRun().at, pg: () => [achRun().best, 3, '最多連覇'] },
+  { id: 'acadc', k: 'g', n: '育てた王者', d: '自チームのアカデミー出身の選手が、自チームで王者になる', ok: () => { const h = (career.history || []).find(h => { const o = achDrvChamp(h) && acadOrigin(career.drivers[h.champ]); return o && o.t === career.team; }); return h ? { s: h.season, c: h.champ } : null; } },
+  { id: 'puc', k: 'g', n: 'すべて自分たちの手で', d: '自社PUでコンストラクターズ王者になる', ok: () => achHist(h => h.myPos === 1 && achWorks(h)) },
+  { id: 'last', k: 'g', hid: 1, n: '奇跡の一日', d: '最後尾からスタートして優勝する', ok: () => achMy((m, L) => m.pos === 1 && m.grid > 1 && L.res && L.res.filter(x => x[4] != null).length >= L.res.length - 2 && m.grid >= Math.max(...L.res.map(x => x[4] || 0))) },
+  { id: 'sweep', k: 'g', hid: 1, n: '無敵のシーズン', d: '1シーズンの全戦で優勝する', ok: () => { const B = {}; achLog().forEach(L => (B[L.season] = B[L.season] || []).push(L));
+    const e = Object.entries(B).find(([s, G]) => (+s < career.season || career.round >= career.calendar.length) && G.length >= 6 && G.every(L => (L.my || []).some(m => m.pos === 1))); return e ? { s: +e[0] } : null; } },
+  { id: 'kid', k: 'g', hid: 1, n: '受け継がれた才能', d: '二世ドライバーで優勝する', ok: () => achMy(m => m.pos === 1 && !!(career.drivers[m.code] || {}).kid) }
+];
+const ACH_P = { id: 'plat', k: 'p', n: 'レーシングチームマネージャー', d: '隠し実績を除く、すべての実績を解除する' };
+const achNeed = () => ACH.filter(a => !a.hid);
+function achCheck(){
+  if(!career || !career.calendar || inProgressHQ()) return;
+  ensureStats();
+  const S = achLoad(), add = [], t = myTeam();
+  const put = (a, e) => { const d = e.c && career.drivers[e.c]; S.got[a.id] = { y: e.s != null ? SY(e.s) : null, r: e.r || null, c: d ? d.name : null, t: (teamAt(career.team, e.s != null ? e.s : career.season, e.r || undefined) || t).name, nw: 1 }; add.push(a); };
+  ACH.forEach(a => { if(S.got[a.id]) return; let e = null; try{ e = a.ok(); }catch(err){ quiet(err); } if(e) put(a, e); });
+  if(!S.got.plat && achNeed().every(a => S.got[a.id])) put(ACH_P, { s: career.season });
+  if(add.length || achFresh) lsSet(LS_ACH, S);
+  if(add.length){ achQ.push({ L: add, past: achFresh && achLog().length > 1 }); achPopSoon(); }
+  achFresh = false;
+}
+/* 知らせ：本部で、ほかの画面（式典・インタビュー・シートなど）が開いていないときに、上から1枚だけ出す。
+   タブのない画面（オフシーズンの手続き・スポンサー選び）では待つ */
+function achPopSoon(){ clearTimeout(achT); achT = setTimeout(achPop, 700); }
+function achPop(){
+  if(!achQ.length) return;
+  const hq = $('#hq'), busy = !hq || hq.hidden || !hq.querySelector('[data-recmenu]') || document.body.classList.contains('hcOn') || document.body.classList.contains('guideOpen') || [...document.querySelectorAll('.modal.show,.ciSheet,.hcer')].some(x => x.offsetParent !== null || x.getClientRects().length);
+  if(busy){ clearTimeout(achT); achT = setTimeout(achPop, 1200); return; }
+  const q = achQ; achQ = []; const L = q.flatMap(x => x.L), past = q.some(x => x.past), top = ['p', 'g', 's', 'b'].map(k => L.find(a => a.k === k)).find(Boolean);
+  let o = $('#achPop'); if(!o){ o = document.createElement('div'); o.id = 'achPop'; o.setAttribute('role', 'status'); document.body.appendChild(o); }
+  const one = L.length === 1;
+  o.className = 'achPop ' + ACH_RANK[top.k][1];
+  o.innerHTML = `<button type="button" class="achPopB">${achCup(top.k)}<span><small>${past ? 'これまでの記録から' : one ? `${ACH_RANK[top.k][0]}の実績を解除` : '実績を解除'}</small><b>${one ? esc(top.n) : `${L.length}個の実績を${past ? '解除' : '達成'}`}</b><em>${one ? esc(top.d) : esc(L.slice().sort((a, b) => 'pgsb'.indexOf(a.k) - 'pgsb'.indexOf(b.k)).slice(0, 2).map(a => a.n).join('、')) + (L.length > 2 ? ' ほか' : '')}</em></span><i aria-hidden="true">›</i></button>`;
+  const hide = () => o.classList.remove('show');
+  o.querySelector('button').onclick = () => { hide(); hqTab = 'rec'; recView = 'ach'; recPick = null; achFil = 'all'; renderHQ(); window.scrollTo(0, 0); };
+  const hd = document.querySelector('header'); o.style.top = Math.max(8, hd ? hd.getBoundingClientRect().bottom + 8 : 8) + 'px';
+  void o.offsetWidth; o.classList.add('show'); clearTimeout(o._t); o._t = setTimeout(hide, one ? 5500 : 8000);
+}
+const achCup = (k, off) => `<span class="achCup ${off ? 'off' : ACH_RANK[k][1]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="h" d="M7 5.5H3.6c0 4 1.6 6 4.4 6.3M17 5.5h3.4c0 4-1.6 6-4.4 6.3"/><path class="c" d="M6.5 3h11v6.2a5.5 5.5 0 0 1-11 0z"/><path class="c" d="M10.8 14h2.4v3.4h-2.4zM7.5 17.4h9V21h-9z"/></svg></span>`;
+function achHtml(){
+  const S = achLoad(), G = S.got, need = achNeed(), nDone = need.filter(a => G[a.id]).length, all = [ACH_P, ...ACH], cnt = k => [all.filter(a => a.k === k && !a.hid && G[a.id]).length, all.filter(a => a.k === k && !a.hid).length];
+  const pct = Math.floor(nDone/need.length*100);
+  const when = g => [g.y ? `${g.y}年${g.r ? ` 第${g.r}戦` : ''}` : '', g.c ? esc(g.c) : '', g.t ? esc(g.t) : ''].filter(Boolean).join('・');
+  const row = a => { const g = G[a.id], sec = a.hid && !g; let pg = '';
+    if(!g && a.pg){ const [v, m, l] = a.pg(), n = Math.min(v, m); pg = `<span class="achPg"><span class="achBar" role="progressbar" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${n}" aria-label="${l}"><i style="width:${n/m*100}%"></i></span><small>${l} ${n}/${m}</small></span>`; }
+    if(a.k === 'p' && !g) pg = `<span class="achPg"><span class="achBar" role="progressbar" aria-valuemin="0" aria-valuemax="${need.length}" aria-valuenow="${nDone}" aria-label="解除した数"><i style="width:${nDone/need.length*100}%"></i></span><small>${nDone}/${need.length}</small></span>`;
+    return `<li class="achR${g ? ' got' : ''}">${achCup(a.k, !g)}<div><b>${sec ? '？？？' : esc(a.n)}${g && g.nw ? '<span class="achNew">NEW</span>' : ''}</b><span>${sec ? '隠し実績。解除すると内容が分かります' : esc(a.d)}</span>${g ? `<small>${when(g) || '達成済み'}</small>` : pg}</div></li>`; };
+  const show = a => achFil === 'all' || (achFil === 'got') === !!G[a.id];
+  const sec = (t, L, tot) => { const V = L.filter(show); return V.length ? `<h3 class="achH">${t}<small>${L.filter(a => G[a.id]).length}/${L.length}</small></h3><ul class="achL">${V.map(row).join('')}</ul>` : ''; };
+  const body = sec('プラチナ', [ACH_P]) + ['g', 's', 'b'].map(k => sec(ACH_RANK[k][0], ACH.filter(a => a.k === k && !a.hid))).join('') + sec('隠し実績', ACH.filter(a => a.hid));
+  const html = `<div class="achTop"><div class="achPc"><b>${pct}<small>%</small></b><span>${nDone}/${need.length} 解除</span></div><div class="achCn">${['p', 'g', 's', 'b'].map(k => { const [x, y] = cnt(k); return `<span>${achCup(k)}<b>${x}<small>/${y}</small></b><em>${ACH_RANK[k][0]}</em></span>`; }).join('')}</div></div>
+    <div class="recChips achF" role="group" aria-label="表示する実績">${[['all', 'すべて'], ['not', '未解除'], ['got', '解除済み']].map(([k, l]) => `<button type="button" data-achf="${k}" class="${achFil === k ? 'on' : ''}" aria-pressed="${achFil === k}">${l}</button>`).join('')}</div>
+    ${body || `<p class="note">${achFil === 'got' ? 'まだ解除した実績はありません。' : 'すべて解除しました。'}</p>`}`;
+  if(Object.values(G).some(g => g.nw)){ Object.values(G).forEach(g => { delete g.nw; }); lsSet(LS_ACH, S); }   // 一度見たら NEW を消す
+  return html;
+}
 function renderRecords(){
   ensureStats();
   const S = career.stats;
   let body = '';
   if(recView === 'alltime'){ body = allTimeHtml(); }
+  else if(recView === 'ach'){ body = achHtml(); }
   else if(recView === 'season'){
     if(recSeason != null && (recSeason < 1 || recSeason > career.season)) recSeason = null;
     const sn = recSeason ?? career.season, D = recSeasonData(sn), seasons = Array.from({ length: career.season }, (_, i) => i + 1);
@@ -39899,7 +40113,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.23.0';
+const APP_VER = '1.24.0';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -39939,6 +40153,30 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){ quiet(e); } updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.24.0', items: [
+    ['実績', [
+      '記録タブに「実績」を追加。目標を達成すると、ブロンズ・シルバー・ゴールドが解除され、隠し実績を除くすべてでプラチナ',
+      'これまでのキャリアの成績からも解除。新しいキャリアを始めても残る'
+    ]],
+    ['レース', [
+      'スピンしたマシンの向き直り方を作り直し。煙を上げてリアを流し、逆ハンドルで収まる。芝やグラベルでは弧を描いて戻る',
+      'コースの端でスピンしたマシンは、後ろの車を先に行かせてから合流するように'
+    ]],
+    ['ホーム・ニュース', [
+      'ホームのマシンを横向きにして、順位を下の段に',
+      '記事の大きい写真のうち、横から見たマシンの写真を、背景が流れる写真風に'
+    ]],
+    ['ドライバー・移籍', [
+      '他チームのリザーブの移籍を、ドライバーと同じ表で表示',
+      'トレーニングのお知らせから、その選手のトレーニング欄へ移動できるように',
+      '能力がMAXのままトレーニングを続けていると、「やること」でお知らせ',
+      'リザーブが契約を断ったときの表示を「リザーブ契約を拒否しました」に',
+      'ラインアップから「契約 残り1年」と「送り込み中」の札をなくした'
+    ]],
+    ['チーム', [
+      '新しく参入するメーカーを6社追加'
+    ]]
+  ] },
   { v: '1.23.0', items: [
     ['ドライバー・移籍', [
       'アカデミー生を、リザーブを経ずに正ドライバーへ昇格できるように。リザーブも、2戦待たずに昇格できる',
@@ -41156,7 +41394,7 @@ const NF_PEND = [];
 const nfPend = (key, url, fn) => { if(key.includes('…')) NF_PEND.push([url, fn]); return url; };
 function spImgsReady(){
   for(const [old, fn] of NF_PEND.splice(0)){ const u = fn(); if(u && u !== old) document.querySelectorAll('img.nfCar').forEach(i => { if(i.src === old) i.src = u; }); }
-  if(career){ drawMyCarCard(); drawBlueprint(); }
+  if(career){ drawBlueprint(); }
 }
 const NF_WRECK = {}, NF_RES = 2;                               // NF_RES：写真のきめ細かさ（480×240 の何倍で描くか）
 function nfWreckUrl(n){
@@ -41401,6 +41639,32 @@ function nfSideBg(id, D, r, pl, wet, still, hz){
   if(still) for(let i = 0; i < 24; i++) s += `<rect x="${i*20}" y="${hz}" width="20" height="6" fill="${cb[i % cb.length]}"/>`; else s += nfStreak(r, 0, 480, hz, hz + 3, 46, cb.slice(0, -1), 2.4, 3.2, 18, 46, 1);
   return s + nfStreak(r, 0, 480, hz + 8, 236, still ? 60 : 110, ['#ffffff', '#000000', '#000000'], .7, 1.8, still ? 8 : 70, still ? 26 : 220, .13);
 }
+/* 写真風の仕上げ（2027-01-02）：記事の大きい写真だけ（一覧の小さい写真とスタジオ風は、そのまま）。
+   ・背景だけをぼかす（走行中は横に流す）。マシンの絵そのものにはぼかしをかけない（文字とロゴをくっきり残すため、光と影は上に重ねる）
+   ・car() は、接地の影 → 路面の映り込み → マシン → 丸みの光と影 の順に重ねる */
+function nfReal(id, D, pl, wet, still, hz){
+  const N = pl.night, f = (k, box, body) => D.push(`<filter id="${id}${k}" ${box} color-interpolation-filters="sRGB">${body}</filter>`), sat = v => `<feColorMatrix type="saturate" values="${v}"/>`;
+  f('fb', 'x="0" y="0" width="100%" height="100%"', `<feGaussianBlur stdDeviation="${still ? '1.7 1.7' : '11 1'}"/>${sat(wet ? .72 : .88)}`);
+  f('fm', 'x="-20%" y="-20%" width="140%" height="140%"', '<feGaussianBlur stdDeviation="1.8 .3"/>');
+  f('fs', 'x="-20%" y="-150%" width="140%" height="400%"', '<feGaussianBlur stdDeviation="5 2"/>');
+  f('fr', 'x="-5%" y="-5%" width="110%" height="110%"', `<feGaussianBlur stdDeviation="${wet ? '1.6 3' : '5 2.6'}"/>`);
+  // 丸み：輪郭をぼかした高さから、下側の影（黒）と上側の光（白）だけを作る
+  f('fl', 'x="-3%" y="-5%" width="106%" height="110%"', `<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="a"/><feDiffuseLighting in="a" surfaceScale="7" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="-98" elevation="60"/></feDiffuseLighting><feColorMatrix in="d" values="0 0 0 0 .02  0 0 0 0 .03  0 0 0 0 .07  -1.15 0 0 0 1.02" result="k"/><feComposite in="k" in2="SourceAlpha" operator="in" result="k2"/><feSpecularLighting in="a" surfaceScale="6" specularConstant=".8" specularExponent="44" lighting-color="${N ? '#dce8ff' : wet ? '#e6edf5' : '#fff1d6'}" result="l"><feDistantLight azimuth="-100" elevation="46"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="l2"/><feMerge><feMergeNode in="k2"/><feMergeNode in="l2"/></feMerge>`);
+  f('fg', 'x="0" y="0" width="100%" height="100%"', '<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -1.05"/>');
+  const g = N ? ['#1a3a8a', .1, '#03060f', .34] : wet ? ['#8fa6bf', .14, '#0a1626', .34] : ['#ffd79a', .13, '#08142c', .28];
+  D.push(`<linearGradient id="${id}fc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}" stop-opacity="${g[1]}"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${g[2]}" stop-opacity="${g[3]}"/></linearGradient>`);
+  let k0 = 0;
+  return {
+    bg: h => `<rect width="480" height="${hz}" fill="${N ? '#141a30' : '#77818d'}"/><rect y="${hz}" width="480" height="${240 - hz}" fill="${N ? '#2a2d35' : '#484b51'}"/><g filter="url(#${id}fb)"><g transform="translate(-36 ${(-hz*.05).toFixed(1)}) scale(1.15 1.05)">${h}</g></g>`,   // 少し大きく描いて、ぼかしたときに端が暗くならないように
+    move: h => still ? h : `<g filter="url(#${id}fm)">${h}</g>`,
+    car: (h, x, y, k) => { const c = `${id}c${++k0}`, cy = (y - 1).toFixed(1), tire = q => `<ellipse cx="${(x + q*k).toFixed(0)}" cy="${cy}" rx="${(30*k).toFixed(0)}" ry="${(4*k).toFixed(1)}" fill="#000"/>`;
+      D.push(`<clipPath id="${c}r"><rect x="-200" y="${y}" width="900" height="${(46*k).toFixed(0)}"/></clipPath>`);
+      return `<g filter="url(#${id}fs)"><ellipse cx="${(x + 238*k).toFixed(0)}" cy="${y}" rx="${(222*k).toFixed(0)}" ry="${(7*k).toFixed(1)}" fill="#000" opacity=".7"/>${tire(82)}${tire(388)}</g>`
+        + `<g clip-path="url(#${c}r)" opacity="${wet ? .42 : still ? 0 : .16}"><g filter="url(#${id}fr)"><use href="#${c}" transform="translate(0 ${(y*1.6).toFixed(1)}) scale(1 -.6)"/></g></g>`
+        + `<g id="${c}">${h}</g><use href="#${c}" filter="url(#${id}fl)" opacity=".62"/>`; },
+    top: `<rect width="480" height="240" fill="url(#${id}fc)"/><rect width="480" height="240" filter="url(#${id}fg)" opacity=".085"/>`
+  };
+}
 function nfSideArt(n, big, kind){
   const t = teamOf(n.team), t2 = n.team2 && teamOf(n.team2); if(!t) return ''; if(kind === 'battle' && !t2) kind = 'photo';
   const pl = nfPlace(n), wet = !!n.wet && kind !== 'studio', h = nfHash((n.h || '') + kind), r = landRng(h % 99991 + 1), txt = (n.h || '') + ' ' + (n.b || '');
@@ -41408,15 +41672,18 @@ function nfSideArt(n, big, kind){
   const cut = kind === 'photo' || kind === 'studio' ? h % 3 : 0;   // 構図：0＝全体、1＝前に寄る、2＝後ろに寄る
   let o = nfArt(n, big, (id, P, D) => {
     const Q = [], spray = (x, y, k) => [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${(x - i*24*k).toFixed(0)}" cy="${(y - (8 + i*7)*k).toFixed(0)}" rx="${((26 + i*9)*k).toFixed(0)}" ry="${((14 + i*8)*k).toFixed(0)}" fill="url(#${id}w)" opacity="${(.95 - i*.13).toFixed(2)}"/>`).join('');
-    const me = (x, y, k, run) => nfSideCar(t, noOf(t, n.code), x, y, k, run);
+    let F = null;                                                  // 写真風の仕上げ（大きい写真だけ）
+    const put = (q, no, x, y, k, run) => { const c = nfSideCar(q, no, x, y, k, run); return F ? F.car(c, x, y, k) : c; };
+    const me = (x, y, k, run) => put(t, noOf(t, n.code), x, y, k, run);
     if(kind === 'studio'){
       const [a, b] = teamSuit(t), c2 = myLivery(t).color2 || b, K = me(42, 202, .82, false);
       D.push(`<linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0d12"/><stop offset=".55" stop-color="${faceShade(a, -.66)}"/><stop offset="1" stop-color="${faceShade(a, -.35)}"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d24"/><stop offset="1" stop-color="#07080b"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}k" maskUnits="userSpaceOnUse" x="-10" y="190" width="510" height="50"><rect x="-10" y="190" width="510" height="40" fill="url(#${id}m)"/></mask>`);
       Q.push(`<rect width="480" height="240" fill="url(#${id}a)"/><path d="M180 -10 H268 L150 200 H62Z" fill="${a}" opacity=".5"/><path d="M282 -10 H294 L176 200 H164Z" fill="${c2}" opacity=".85"/><ellipse cx="250" cy="120" rx="250" ry="105" fill="url(#${id}g)"/><rect y="186" width="480" height="54" fill="url(#${id}f)"/><path d="M0 186 H480" stroke="#fff" opacity=".2"/><g mask="url(#${id}k)"><g transform="translate(0 404) scale(1 -1)">${K}</g></g>`, K);
     } else {
       const still = kind === 'stop', hz = kind === 'battle' ? 136 : 150;
-      Q.push(nfSideBg(id, D, r, pl, wet, still, hz));
-      if(kind === 'battle'){ const b2 = nfSideCar(t2, noOf(t2), -64, 182, .66, true); Q.push((wet ? spray(-30, 180, .8) : '') + b2 + (wet ? spray(150, 218, .9) : '') + me(112, 222, .76, true) + (wet ? spray(388, 222, .28) : '')); }
+      if(big) F = nfReal(id, D, pl, wet, still, hz);
+      { const bg = nfSideBg(id, D, r, pl, wet, still, hz); Q.push(F ? F.bg(bg) : bg); }
+      if(kind === 'battle'){ const b2 = put(t2, noOf(t2), -64, 182, .66, true); Q.push((wet ? spray(-30, 180, .8) : '') + b2 + (wet ? spray(150, 218, .9) : '') + me(112, 222, .76, true) + (wet ? spray(388, 222, .28) : '')); }
       else if(still){
         D.push(`<radialGradient id="${id}d"><stop offset="0" stop-color="#6d737b" stop-opacity=".8"/><stop offset="1" stop-color="#6d737b" stop-opacity="0"/></radialGradient>`);
         const G = pl.street ? null : pl.blue ? ['#3ea6da', ['#2f8dbd', '#63bde8']] : pl.th.desert ? ['#cfa56c', ['#b58a52', '#e0bd88']] : ['#4f9a3f', ['#3e8433', '#6bb558', '#2f6b28']];   // 止まった場所：芝・砂・青い舗装。市街地は路面の端
@@ -41432,13 +41699,15 @@ function nfSideArt(n, big, kind){
         for(let i = 0; i < nx; i++){ const d = Math.cos(i*1.05 + .9), a = pt(i, 0), b = pt(i + 1, 0), H = (ny*v).toFixed(1); f += `<path d="M${a[0]} ${a[1].toFixed(1)} L${b[0]} ${b[1].toFixed(1)} v${H} L${a[0]} ${(a[1] + ny*v).toFixed(1)}Z" fill="${d > 0 ? '#000' : '#fff'}" opacity="${(Math.abs(d)*.2).toFixed(2)}"/>`; }
         const FLG = () => `<g transform="translate(${(331.5 + (102 - top)*.14).toFixed(1)} ${top}) rotate(8)"><path d="M0 -3 V${102 - top}" stroke="#d9dde2" stroke-width="2.4" stroke-linecap="round"/>${f}</g>`;   // 旗の大きさは、係員の体に合わせる
         for(let a = 0; a < 7; a++) for(let b = 0; b < 3; b++) c += `<path d="M${(360 + b*9 - a*6.4).toFixed(1)} ${150 + a*13} h9 l-6.400 13 h-9Z" fill="${(a + b) % 2 ? '#15171b' : '#f4f4f0'}"/>`;
-        Q.push(`<path d="M300 116 Q300 97 313 96 Q327 97 327 116Z" fill="#f07a1a"/><path d="M303 107 H325" stroke="#f4f5f6" stroke-width="3"/><circle cx="313" cy="87" r="7.5" fill="#f4f5f6"/><path d="M308 88 H320" stroke="#1a1d22" stroke-width="3.4"/><path d="M321 102 L333 88 M306 102 L318 109 L331 100" stroke="#f07a1a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${FLG()}${c}${wet ? spray(60, 214, 1) : ''}${me(22, 216, .84, true)}${wet ? spray(325, 216, .3) : ''}`);
+        const mk = h => F ? F.move(h) : h;
+        Q.push(mk(`<path d="M300 116 Q300 97 313 96 Q327 97 327 116Z" fill="#f07a1a"/><path d="M303 107 H325" stroke="#f4f5f6" stroke-width="3"/><circle cx="313" cy="87" r="7.5" fill="#f4f5f6"/><path d="M308 88 H320" stroke="#1a1d22" stroke-width="3.4"/><path d="M321 102 L333 88 M306 102 L318 109 L331 100" stroke="#f07a1a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${FLG()}${c}`) + `${wet ? spray(60, 214, 1) : ''}${me(22, 216, .84, true)}${wet ? spray(325, 216, .3) : ''}`);
       }
-      else Q.push((wet ? spray(80, 212, 1) : '<path d="M10 150 H70 M0 176 H52 M14 200 H48" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>') + me(42, 214, .84, true) + (wet ? spray(96, 214, .55) + spray(345, 214, .3) : ''));
+      else Q.push((wet ? spray(80, 212, 1) : F ? '' : '<path d="M10 150 H70 M0 176 H52 M14 200 H48" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>') + me(42, 214, .84, true) + (wet ? spray(96, 214, .55) + spray(345, 214, .3) : ''));
       if(wet){ let d = ''; for(let i = 0; i < 70; i++) d += `M${(r()*490).toFixed(0)} ${(r()*230).toFixed(0)}l-4 13`; Q.push(`<rect width="480" height="240" fill="#6d86a6" opacity=".16"/><path d="${d}" stroke="#e4ecf5" stroke-width=".9" opacity=".4" fill="none"/>`); }
     }
     const z = big && cut ? 1.42 : 1, cx = cut === 1 ? 306 : 172, cy = 154;
     P.push(z > 1 ? `<g transform="translate(${(240 - cx*z).toFixed(1)} ${(120 - cy*z).toFixed(1)}) scale(${z})">${Q.join('')}</g>` : Q.join(''));
+    if(F) P.push(F.top);
     return { sq: kind === 'stop' ? [60, 46, 180] : kind === 'finish' ? [212, 37, 184] : cut === 2 ? [50, 66, 164] : [196, 62, 168] };
   });
   return big && kind !== 'studio' ? o.replace(/<\/div>$/, '<span class="nfCred" style="right:auto;left:8px">Photo: GP-1 Media</span></div>') : o;   // 右下はノーズに重なるので左下
