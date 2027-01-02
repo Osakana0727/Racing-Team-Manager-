@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- レーシングチームマネージャー ver 1.22.0 -->
+<!-- レーシングチームマネージャー ver 1.23.0 -->
 <!--
   コースの形について
   各国GPのコースの形は、次のデータをもとに、ゲーム用に加工（縮尺・向き・曲がりの調整）して使っています。
@@ -29,7 +29,7 @@ SOFTWARE.
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.22.0">
+<meta name="version" content="1.23.0">
 <meta name="build" content="20261221-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>レーシングチームマネージャー</title>
@@ -2091,7 +2091,7 @@ tr.rcChampRow.mine td{background:rgba(0,200,255,.08)}
 .hallBars .rmV,.hallBars .rmS{color:#aab0b8}
 .hallTeams{display:flex;flex-direction:column;gap:6px}
 .hallTeams span{display:flex;align-items:center;gap:6px;font-size:13px}
-.hallTeams small{margin-left:auto;color:#8d949d;font-size:11px}
+.hallTeams small{margin-left:auto;flex:none;white-space:nowrap;color:#8d949d;font-size:11px}
 .hallRecs{display:flex;flex-wrap:wrap;gap:6px}
 .hallRec{font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:#f0dfa8}
 .hallRec b{color:#fff}
@@ -3760,6 +3760,14 @@ body.career.phoneRace .dock .dkTO{min-width:46px;padding:1px 4px}
 .orRk{width:1.6em;text-align:right;color:var(--muted)}.orNm{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
 .orTag{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px}.orTag.in{background:color-mix(in srgb,#1f9d5a 18%,transparent);color:#1f9d5a}.orTag.out{background:color-mix(in srgb,#d7263d 16%,transparent);color:#d7263d}
 .ofH3{margin:6px 2px 0;font-size:15px}
+.ofBody{display:flex;flex-direction:column;gap:12px}.ofBody>.sec{margin:0}
+.ofL{padding:0!important;overflow:hidden}.ofLH{display:flex;align-items:baseline;gap:8px;padding:13px 14px 2px}.ofLH b{font-size:16.5px}.ofLH span{margin-left:auto;font-size:13px;font-weight:800;color:#d63a3a}.ofLH .ok{color:#1f8a50}.ofLH i{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}.ofLP{margin:0;padding:0 14px 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ofR{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}.ofRf{flex:none;width:42px;height:42px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--muted) 14%,transparent)}.ofRx{flex:1;min-width:0}.ofRx b{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.3}.ofRx b i{font-style:normal;font-weight:400;font-size:13px}.ofRx small{display:block;font-size:12px;color:var(--muted)}.ofRx em{display:block;font-style:normal;font-size:13px;font-weight:700;line-height:1.4;margin-top:1px}.ofR .b{flex:none;min-height:44px;margin:0;padding:8px 14px;font-weight:800}
+.ofR.ok{background:color-mix(in srgb,#1f9d5a 8%,transparent)}.ofR.ok em{color:#1f8a50}.ofLA{display:block;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] .ofLH span,:root[data-theme="dark"] .ofLH .ok{color:#ff8f8f}:root[data-theme="dark"] .ofLH .ok,:root[data-theme="dark"] .ofR.ok em{color:#5ee08f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ofLH span{color:#ff8f8f}:root:not([data-theme="light"]) .ofLH .ok,:root:not([data-theme="light"]) .ofR.ok em{color:#5ee08f}}
+.ofLH{flex-wrap:wrap}.ofLH b{white-space:nowrap}@media (max-width:350px){.luBoard .luRow{display:block!important}.luBoard .luLab{width:auto!important;margin-bottom:5px}.ofLH i{margin-left:0}.ofR{gap:8px;padding:10px 11px}.ofR .b{padding:8px 11px}.ofRx em{font-size:12.5px}}
+.ofL.flash{animation:ofFl 1s ease-out}.ofLuP{margin:0 0 8px;font-size:12.5px;color:var(--muted)}.bidOpt{padding-top:0!important}.bidOpt .ofLH,.bidOpt .ofLP{padding-left:0;padding-right:0}
+.ofSh .poCard{border-top:0;padding:0}.ofSh .poCard+.poCard{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.ofSh .cBlk{border:0;padding:0;margin:0}.ofSh .cBlk>.cHead{display:none}.ofSh .cTxt{margin:0 0 8px;font-size:13px}.ofSh .ppOffer{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;font-size:14px}.ofSh .ppOffer>:first-child{grid-row:1/3}.ofSh .ppName{grid-row:1/3}.ofSh .ppName small{font-size:12px!important;line-height:1.5}.ofSh .ppFee{grid-column:3;text-align:right}.ofSh .ppOffer .b,.ofSh .ppWhy{grid-column:3;min-height:40px;margin:0}.ofSh .ppWhy{white-space:normal;max-width:9em;min-height:0;text-align:right}
 .luSec .luGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
 .luYrs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
 .luYrs .seg2 button{min-width:44px}.luYrs .seg2 button.on{background:var(--tc,#ffc400);color:#fff}
@@ -5681,6 +5689,7 @@ button.cnum:focus-visible{outline:2px solid var(--signal,#f5c518);outline-offset
 .lsBody{gap:8px!important;padding-top:12px!important}#luModal .ciHead small{line-height:1.4;display:block}
 .lsNb{font-style:normal;display:inline-block}
 .ciModal.lsM,.ciModal.lsM.popTall{align-items:flex-start!important;padding:calc(8vh + env(safe-area-inset-top)) 10px 0!important}.ciModal.lsM>.ciSheet,.ciModal.lsM.popTall>.ciSheet{max-height:calc(100vh - 18vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 18vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}   /* 上の位置をそろえて、相手を選んでも一覧が動かないようにする */
+.lsNo{margin:0;padding:9px 12px;border-radius:10px;background:rgba(214,58,58,.1);color:#c92f2f;font-size:13.5px;font-weight:700}:root[data-theme="dark"] .lsNo{color:#ff8f8f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lsNo{color:#ff8f8f}}
 .lsLab{font-size:12.5px;font-weight:800;color:var(--muted);margin:6px 2px 0}
 .lsG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lsT{display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}
@@ -5930,7 +5939,7 @@ body.career.phoneRace.mateAskOn #radioBox .radio.radio::after{display:none}
 </head>
 <body>
 <header>
-  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.22.0</small></h1>
+  <h1 id="appTitle" style="user-select:none">レーシングチームマネージャー<small class="appVer"><span class="vw">ver </span>1.23.0</small></h1>
   <div class="hdrTools">
   <label class="volWrap" id="volWrap" hidden title="音量"><span class="volLab">音量</span><input type="range" id="volume" min="0" max="150" step="5" aria-label="音量"><span class="num volV" id="volV"></span></label>
   <button class="b sm dataBtn" id="tmBtn" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></svg><span>タイミング</span></button>
@@ -10485,6 +10494,7 @@ function livBody(g, D){                                  // 車体の輪郭（�
 }
 function livPoly(g, P){ g.beginPath(); g.moveTo(P[0][0], P[0][1]); for(const q of P.slice(1)) g.lineTo(q[0], q[1]); g.closePath(); g.fill(); }
 function livClip(g, D, c2, fn){ g.save(); livBody(g, D); g.clip(); g.fillStyle = c2; fn(); g.restore(); }
+const livV = (g, x, w, a, h = 8) => livPoly(g, [[x,0],[x-a,-h],[x-a+w,-h],[x+w,0],[x-a+w,h],[x-a,h]]);   // 左右対称の「く」の字の帯。x：まん中の位置（前へとがる）、w：幅、a：外側が下がる量、h：外側の端
 const LIV_DRAW = {   // 2026-12：スタイリッシュ版（細くしていく線・添える細い線・斜めの切り口）
   center: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 後ろは太く、ノーズへ細くなる線＋両側の細い線
     livPoly(g, [[-15,-1.9],[-4,-1.5],[6,-0.9],[19,-0.3],[19,0.3],[6,0.9],[-4,1.5],[-15,1.9]]);
@@ -10493,15 +10503,15 @@ const LIV_DRAW = {   // 2026-12：スタイリッシュ版（細くしていく�
     g.beginPath(); g.moveTo(-14, s*1.6); g.bezierCurveTo(-8, s*6.2, 1, s*5.4, 6, s*2.6); g.bezierCurveTo(9, s*1.6, 13, s*1.1, 18.5, s*0.55);
     g.bezierCurveTo(13, s*0.7, 9, s*0.9, 5, s*1.6); g.bezierCurveTo(1, s*3.6, -7, s*4.2, -14, s*1.6); g.fill();
     g.beginPath(); g.moveTo(-12, s*1.3); g.bezierCurveTo(-6, s*3.4, 0, s*3.1, 4, s*1.35); g.lineTo(4, s*1.0); g.bezierCurveTo(0, s*2.6, -6, s*2.9, -12, s*1.3); g.fill(); } }),
-  split: (g, c1, c2, D) => livClip(g, D, c2, () => { livPoly(g, [[3,-8],[22,-8],[22,8],[-1,8]]); livPoly(g, [[0.6,-8],[1.6,-8],[-2.4,8],[-3.4,8]]); }),   // 斜めの境目＋すき間をあけた細い線
+  split: (g, c1, c2, D) => livClip(g, D, c2, () => { livPoly(g, [[4.4,0],[-2.6,-8],[22,-8],[22,8],[-2.6,8]]); livV(g, 1.9, 1.0, 7); }),   // 矢じり形の境目＋すき間をあけた細い線（2027-01-02：片側だけ斜めだったのを左右対称に）
   chevron: (g, c1, c2, D) => livClip(g, D, c2, () => { const A = (x0, w, a) => livPoly(g, [[x0,-8],[x0+w,-8],[x0+w+a,0],[x0+w,8],[x0,8],[x0+a,0]]);   // 太い矢印1本と、後ろへ細くなる2本
     A(-1.5, 3.0, 5.5); A(-6.2, 1.5, 5.5); A(-10, 0.7, 5.5); }),
-  tips: (g, c1, c2, D) => livClip(g, D, c2, () => {   // ノーズは斜めに切り、後ろへ細い帯を2本。エンジンカバーの先も斜め
-    livPoly(g, [[12.5,-3],[22,-3],[22,3],[10.5,3]]); livPoly(g, [[9.7,-3],[10.7,-3],[9.2,3],[8.2,3]]); livPoly(g, [[7.6,-3],[8.1,-3],[6.6,3],[6.1,3]]);
-    livPoly(g, [[-15,-1.3],[-7.5,-1.3],[-9,1.3],[-15,1.3]]); }),
-  speed: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 2027-01-01：後ろはサブの色、前へ行くほど細くなる斜めの線6本
-    livPoly(g, [[-15,-8],[-6.5,-8],[-9.5,8],[-15,8]]);
-    for(let i = 0, x = -5.4, w = 2.1; i < 6; i++){ livPoly(g, [[x,-8],[x+w,-8],[x+w-3,8],[x-3,8]]); x += w + 0.95 + i*0.08; w *= 0.72; } }),
+  tips: (g, c1, c2, D) => livClip(g, D, c2, () => {   // ノーズは矢じり形に切り、後ろへ細い帯を2本。エンジンカバーの先も同じ形（2027-01-02：左右対称に）
+    livPoly(g, [[12.6,0],[9,-3],[22,-3],[22,3],[9,3]]); livV(g, 10.5, 1.0, 3.6, 3); livV(g, 8.7, 0.5, 3.6, 3);
+    livPoly(g, [[-15,-1.3],[-9.2,-1.3],[-7.4,0],[-9.2,1.3],[-15,1.3]]); }),
+  speed: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 後ろはサブの色、前へ行くほど細くなる線6本（2027-01-02：片側だけ斜めだったのを、前へとがる左右対称の形に）
+    livPoly(g, [[-15,-8],[-11.3,-8],[-7.0,0],[-11.3,8],[-15,8]]);
+    for(let i = 0, x = -5.7, w = 2.0; i < 6; i++){ livV(g, x, w, 4.3); x += w + 0.95 + i*0.08; w *= 0.74; } }),
   flame: (g, c1, c2, D) => livClip(g, D, c2, () => {   // 2027-01-01：ノーズから後ろへ流れる炎（「たすき」と入れ替え）。[炎の先の x, y, 次の谷の x, y]
     let px = 9, py = -4; g.beginPath(); g.moveTo(21, -4); g.lineTo(px, py);
     for(const [x, y, nx, ny] of [[-5,-5.1,5,-3.1],[-10,-2.9,4,-1.15],[-14,0,4,1.15],[-10,2.9,5,3.1],[-5,5.1,9,4]]){
@@ -16318,7 +16328,9 @@ function stepCar(c, dt){
   if(c.overUntil > race.t) oversteerStep(c, dt);
   else if(!c.spin) c.bodyOff = 0;
   const locking = c.lockUntil > race.t, overrun = c.overrunUntil > race.t;
-  const brkMul = overrun ? 0.32 : (locking ? 0.85 : 1);            // ロック中は止まりにくく、オーバーランはブレーキが遅れて効かない
+  const ovT = overrun || race.t - (c.ovr0 == null ? -99 : c.ovr0) < 2.5 ? race.t - c.ovr0 : -1;
+  if(ovT >= 0 && !man && c.v > 60 && (c.off || overrun || Math.abs(c.lat) > half*0.85)) vt = Math.min(vt, c.v);   // 外へ飛び出しているあいだは、アクセルを踏み直さない
+  const brkMul = overrun ? (ovT < OVR_LATE ? 0.03 : OVR_BRK) : (locking ? 0.85 : 1);            // ロック中は止まりにくく、オーバーランはブレーキが遅れて効かない
   if(grv && !grvSlide) vt = Math.min(vt, GRV_CRAWL_V);              // 砂から出るまでは、ゆっくり
   const vBefore = c.v;
   // 摩擦円：曲がりにグリップを使っているあいだは、そのぶん強くアクセルを踏めない（コーナーの出口では向きが変わってから踏む）
@@ -16343,7 +16355,7 @@ function stepCar(c, dt){
   }
   slipVis(c, dt, under, latLoad);
   if(c.trouble) emitTroubleSmoke(c, dt);
-  if(locking && c.v > 40) lockEffects(c, dt);
+  if(locking && c.v > 40 && !(ovT >= 0 && ovT < OVR_LATE)) lockEffects(c, dt);
   if(keepInsideFence(c, dt, T, best, man)) return;
   stepRunEffects(c, dt, T, best, scOn, vscOn, redOn, fuel, vt);
   stepTyres(c, dt, T, best, scOn, vscOn, ty, fuel, vBefore, latLoad);
@@ -18672,7 +18684,11 @@ const PIT_EXIT_SLOW = { 'オーストリア': { v: 160, hold: 3 } };
 const pitExitSlow = () => PIT_EXIT_SLOW[String((typeof course !== 'undefined' && course && course.name) || '').replace(/\s*GP$/, '')] || null;
 const LOCK_OUT_ANG = 0.3, LOCK_OUT_V = 110;   // ロックのあと外へ向いているとき：向きのずれ（ラジアン）と、そこまで落とす速さ
 const LOCK_YAW = 0.35, LOCK_REC = 0.8, LOCK_REC_K = 0.92, LOCK_EDGE = 0.8;   // LOCK_EDGE：コースの端までの何割で、ロックを解くか   // 1回のロックで1周の約0.4〜1%を失う（強制的にロックさせて測った値）
-const OVR_SHARE = 0.15;    // ブレーキミスのうちオーバーランになる割合（残りはタイヤロック）。2026-12：0.3→0.21（単独スピンを増やした分のクラッシュを相殺）→0.15（クラッシュ数の調整。ブレーキミスの回数は変えない）
+/* オーバーランの見え方（2027-01-02）：以前は白煙が出た瞬間からブレーキが3割しか効かず、まわりの車の半分以下しか減速しないので、煙を上げて加速するように見えた。
+   はじめの OVR_LATE 秒はブレーキを踏み遅れ（煙なし）、そのあと白煙を上げながら強く減速する（OVR_BRK）。コースへ戻る向きになるまでは加速しない。
+   クラッシュの割合が34%→28%に下がる分は、OVR_SHARE を 0.15→0.18 にして合わせた（53戦ずつの比較：リタイア 1.45→1.48/戦・オーバーランのクラッシュ 0.45→0.46/戦） */
+const OVR_LATE = 0.42, OVR_BRK = 0.75;
+const OVR_SHARE = 0.18;    // ブレーキミスのうちオーバーランになる割合（残りはタイヤロック）。2026-12：0.3→0.21（単独スピンを増やした分のクラッシュを相殺）→0.15（クラッシュ数の調整。ブレーキミスの回数は変えない）
 function brakeMistake(c){
   const rate = (uiEl('#crashOn').checked ? 0.5 + incRate()/6 : 0.5) * paceP(c).m;   // プッシュ中はミスが増え、セーブ中は減る
   let pr = 0.005 * (1.5 - c.m.brake*0.08) * rate * trMist(c, c.m.mistK);
@@ -18684,8 +18700,8 @@ function brakeMistake(c){
   if(r >= pr) return;
   const side = Math.random() < 0.5 ? -1 : 1;
   if(r < pr*OVR_SHARE){                                                          // オーバーラン（ロックもともなう）
-    c.overrunUntil = race.t + 0.8 + Math.random()*0.4;
-    c.lockUntil = race.t + 0.7 + Math.random()*0.3; c.lockSide = side; c.lockRecUntil = c.lockUntil + LOCK_REC;
+    c.overrunUntil = race.t + 0.8 + Math.random()*0.4; c.ovr0 = race.t;
+    c.lockUntil = race.t + 0.7 + Math.random()*0.3; c.lockUntil = Math.max(c.lockUntil, c.overrunUntil + 0.25); c.lockSide = side; c.lockRecUntil = c.lockUntil + LOCK_REC;
     crowdCheer(c.x, c.y, 0.55);
     dirEvent('over', c, 4.5, 64, 'OVERRUN');
   } else {                                                                 // タイヤロック
@@ -21247,7 +21263,7 @@ function guideHtml(){
     ${tbl(['効果', '内容'], [['開発', 'PU・ブレーキと空力の開発が失敗しにくくなる'], ['予選', 'レギュラーの予選が少し速くなる'], ['代役', `代役で走るとき全能力 +${pt100(RES_RACE_K)}`], ['若手', `${RES_YOUNG}歳以下はシミュレーターでの伸びが${RES_YOUNG_K}倍`]])}
     <ul><li><b>負傷</b>：クラッシュでリタイアしたドライバーは、まれに（約${Math.round(RES_INJ_P*100)}%）負傷して1〜2戦欠場します。欠場が出ると、レース後に代役を選ぶ画面が出ます。リザーブ（費用なし）か、移籍市場の選手（年俸の${SUB_FEE_K}倍/戦。走った戦だけ）から選び、決めるまで予選には進めません。欠場が続く間は同じ代役が走ります（レースの前なら変えられます）。</li>
       <li><b>自分で起用</b>：次戦だけ、レギュラーの代わりにリザーブを走らせられます。</li>
-      <li><b>昇格</b>：加入から2戦たつと、契約金なしでレギュラーに昇格できます。外れたレギュラーは入れ替わりでリザーブに回ります（契約はそのまま）。降格するとチーム愛が下がり、強い選手ほど大きく下がります（OVR 70未満 −10、80で −20、最大 −40）。</li>
+      <li><b>昇格</b>：契約金なしで、いつでもレギュラーに昇格できます。外れたレギュラーは入れ替わりでリザーブに回ります（契約はそのまま）。降格するとチーム愛が下がり、強い選手ほど大きく下がります（OVR 70未満 −10、80で −20、最大 −40）。</li>
       <li><b>シミュレーター作業</b>：効果の上限は、1人で施設1.5レベル分・予選 −0.05%、2人で施設2.25レベル分・予選 −0.075%です。効果の強さはリザーブの腕前とシミュレーター施設のレベルで決まります。負傷中や、リザーブ自身が走る戦は効果がありません。</li>
       <li><b>リザーブ特殊能力</b>：一部の選手（約1割）は、リザーブのときだけ効く能力を1つ持っています（点線の枠の札）。フィードバック○×（シミュレーター作業の効果1.5倍／半分）、広告塔（スポンサー収入 +$0.3M/戦）、緊急登板○×（代役で走るとき全能力 ±3）、リザーブ×（ときどき移籍・契約解除・更新拒否を要求。断ると3戦やる気が下がる）。</li></ul>`)}
   ${sec('machine', 'マシンと施設', `
@@ -21608,11 +21624,12 @@ const GOAL_DEF = {
 };
 function ensureGoals(){
   if(!career || !career.sponsor || career.round >= career.calendar.length) return null;
+  sisRivalFix();
   const G = career.goals;
   if(G && G.season === career.season && G.round === career.round) return G;
   const me = myTeam(), ranked = career.teams.slice().sort((a, b) => teamPower(b) - teamPower(a)), r = ranked.findIndex(t => t.id === me.id);
   const pick = a => a[Math.floor(Math.random()*a.length)];
-  const rv = ranked[Math.max(0, r - 1)] === me ? ranked[r + 1] : ranked[Math.max(0, r - 1)];   // 戦力が1つ上のチーム（1位なら2位）
+  const rv = rivalNext();   // 戦力が1つ上のチーム（1位なら2位）
   const easy = r <= 2 ? [{ id:'pts', pay:1.0 }, { id:'fin2', pay:1.0 }] : r <= 5 ? [{ id:'fin2', pay:1.5 }, { id:'q3', pay:1.5 }] : [{ id:'fin2', pay:1.5 }, { id:'gain', pay:1.5 }];
   const hard = r <= 2 ? [{ id:'podium', pay:3 }, { id:'fl', pay:2 }, { id:'beat', pay:2.5, rv: rv && rv.id }]
     : r <= 5 ? [{ id:'top', n: r + 3, pay:2.5 }, { id:'pts', pay:2 }, { id:'beat', pay:2.5, rv: rv && rv.id }]
@@ -22175,7 +22192,7 @@ EVK.split = {
    sponsor   スポンサーの無理な要求：ドライバーをイベントに出してほしい
    steward   スチュワードの呼び出し：接触の原因になった選手（弁明に失敗するとグリッド降格）
    fans      地元ファンのイベント：次戦がホームGPのときに起きやすい */
-const evRivalAbove = () => { const me = myTeam(), R = career.teams.slice().sort((a, b) => teamPower(b) - teamPower(a)), i = R.findIndex(t => t.id === me.id); return R[i > 0 ? Math.floor(Math.random()*i) : 1] || R[0]; };
+const evRivalAbove = () => { const me = myTeam(), R = career.teams.filter(t => !isSis(t.id)).sort((a, b) => teamPower(b) - teamPower(a)), i = R.findIndex(t => t.id === me.id); return R[i > 0 ? Math.floor(Math.random()*i) : 1] || R[0]; };
 EVK.staff = {
   w: X => 1 + (X.my.some(r => r.pos && r.pos <= 5) ? 1.2 : 0),
   make: () => { const t = evRivalAbove(); return { team: t.id, tname: t.name }; },
@@ -22531,7 +22548,7 @@ const IVQ = {
       { id: 'need', t: '「結果が必要だ」', hl: `${q.code}に結果を要求`, ...evProb(0.5, [P.hot && ['短気', -0.15], P.vet && ['ベテラン', 0.1]]), ok: [['form', q.code, 1, 2], ['love', q.code, -3]], ng: [['form', q.code, -1, 2], ['love', q.code, -6]], ngWhy: 'プレッシャーに押しつぶされた' },
       { id: 'seat', t: '「安泰なシートはない」', hl: `${q.code}のシートに含み`, ok: [['love', q.code, -12], ['trust', 3]] } ]; } },
   rival: { w: () => 3,
-    q: () => { const me = myTeam(), R = career.teams.slice().sort((a, b) => teamPower(b) - teamPower(a)), i = R.findIndex(t => t.id === me.id), rv = R[i > 0 ? i - 1 : 1]; return { rv: rv.id, t: `すぐ上にいる${rv.name}をどう見ていますか？` }; },
+    q: () => { const rv = rivalNext(); return { rv: rv.id, t: `すぐ上にいる${rv.name}をどう見ていますか？` }; },
     a: q => [
       { id: 'beat', t: '「次は必ず前でゴールする」', hl: `${(teamOf(q.rv) || {}).name || 'ライバル'}に宣戦布告`, ...ivDecl({ id: 'beat', rv: q.rv }, [['trust', 6], ['love2', 4]], [['trust', -4], ['pop', -2]]) },
       { id: 'resp', t: '「敬意を持っている」', hl: 'ライバルに敬意', ok: [['pop', 1]] },
@@ -22833,6 +22850,7 @@ function makeEvent(){
   if(!career || career.round >= career.calendar.length || career.ev) return;
   try{ evFollowUps(); }catch(err){ quiet(err, true); }
   career.iv = null;
+  sisRivalFix();
   const me = myTeam(), D = me.drivers, P = popOf(me);
   const F = career.evFacts && career.evFacts.season === career.season ? career.evFacts : { my: [] };
   F.my = (F.my || []).filter(r => D.includes(r.code));
@@ -22844,7 +22862,8 @@ function makeEvent(){
     if(why && (!party || ['win1', 'pod1', 'start100', 'win'].indexOf(why) < ['win1', 'pod1', 'start100', 'win'].indexOf(party.why))) party = { code: r.code, why }; }
   const noPts = L => L && L.my && L.my.length && L.my.every(r => !r.pos || r.pos > 10);
   const fm = c => formOf(evD(c));
-  const X = { ...F, party, critic: LG.length >= 2 && noPts(LG[LG.length - 1]) && noPts(LG[LG.length - 2]),
+  const X = { ...F, my: F.my.map(r => ({ ...r, ext: (r.ext || []).filter(x => !isSis(x.ot)), close: r.close && isSis(r.close.ot) ? null : r.close })), party, critic:   // 姉妹チームの選手との接触・接戦では、口論・挑発・握手・名勝負・インタビューを起こさない（2027-01-02）
+    LG.length >= 2 && noPts(LG[LG.length - 1]) && noPts(LG[LG.length - 2]),
     extC: D.filter(c => { const d = evD(c), r = myR.find(x => x.code === c); return d && d.con && d.con.yrs === 1 && !d.leave && d.extAsk !== career.season && ((r && r.pos && r.pos <= 5) || loveOf(d) >= 65); }),
     sickC: D.filter(c => evD(c) && !evD(c).inj),
     slumpC: D.filter(c => evD(c) && fm(c) <= -1 && !fmodOn(evD(c))),
@@ -23024,13 +23043,13 @@ function borrow(){
   const due = loanDue(L), rt = loanRate(L);
   L.prin = r1(loanPrin(L) + LOAN.step);
   career.money = r1(career.money + LOAN.step); L.bal = r1(L.bal + due);
-  saveCareer(); renderHQ(`${money(LOAN.step)}を借りました（利息${Math.round(rt*100)}%）。返済額は${money(due)}で、毎戦${money(LOAN.pay)}ずつ自動で返します。`);
+  saveCareer(); renderHQ();
 }
 function repayAll(){
   const L = career.loan; if(!L || L.bal <= 0 || career.money < L.bal) return;
   if(!confirmTwice('repay', L.bal)) return;
   career.money = r1(career.money - L.bal); const b = L.bal; L.bal = 0; L.prin = 0;
-  saveCareer(); renderHQ(`借入を${money(b)}全額返しました。`);
+  saveCareer(); renderHQ();
 }
 function sellFac(k){
   const t = myTeam(), lv = facLv(t, k); if(lv <= 0 || (career.facRen && career.facRen[k])) return;   // 改修を決める前は売れない
@@ -23040,8 +23059,8 @@ function sellFac(k){
   if(k === 'acad' && lv === 1){                                  // 閉校：在籍生は移籍市場へ、候補は去る
     const out = acadList(); out.forEach(c => { const d = career.drivers[c]; acadExit(d, 'out'); delete d.acad; d.faYrs = 0; career.fa.push(c); });
     acadState().list = []; acadState().cand.forEach(acadDropCand); acadState().cand = [];
-    saveCareer(); renderHQ(`アカデミーを閉校しました${out.length ? `（在籍生${out.length}人は移籍市場へ）` : ''}。`); return; }
-  saveCareer(); renderHQ(`${FAC_K[k].n}をLv${lv - 1}に下げ${back ? `、${money(back)}を受け取りました` : 'ました'}。`);
+    saveCareer(); renderHQ(); return; }
+  saveCareer(); renderHQ();
 }
 /* ---------- オーナー目標（シーズンごとのコンストラクターズの目標順位と、オーナーの信頼度） ---------- */
 function teamPower(t){
@@ -23194,6 +23213,18 @@ const GOAL_N = {
 };
 // 完走は、ほとんどの車が完走するので「リタイアは1回まで」（2台×戦数 −1）を目標にする
 function pickW(w){ let x = Math.random()*Object.values(w).reduce((a, b) => a + b, 0); for(const [k, v] of Object.entries(w)){ x -= v; if(x < 0) return k; } return Object.keys(w)[0]; }
+/* 競う相手のチーム：戦力が1つ上（自チームが1位なら2位）。姉妹チームは相手にしない（2027-01-02） */
+function rivalNext(){ const R = powerOrder().filter(t => !isSis(t.id)), i = R.findIndex(t => t.id === career.team); return R[i > 0 ? i - 1 : 1] || R[0]; }
+/* すでに決まっている目標や出来事の相手が姉妹チームだったら、ほかのチームに替える（前のセーブ・シーズン中に姉妹チームになったとき） */
+function sisRivalFix(){
+  if(!career || !career.sister || !sisTeam()) return;
+  const n = rivalNext(), G = career.goals, o = career.owner; if(!n) return;
+  if(G && G.season === career.season && G.round === career.round) (G.list || []).forEach(g => { if(g.id === 'beat' && isSis(g.rv)) g.rv = n.id; });
+  if(o){ const g = o.goal; if(g && g.kind === 'rival'){ if(isSis(g.team)) g.team = n.id; if(g.over && (isSis(g.over) || g.over === g.team)) g.over = null; }
+    (o.subs || []).forEach(q => { if(q.k === 'rival' && isSis(q.team)){ q.team = n.id; q.sup = false; } }); }
+  const e = career.ev; if(e && !e.done && ['clash', 'victim', 'culprit', 'taunt', 'duel', 'handshake', 'staff', 'protest', 'poach', 'gp2offer'].includes(e.kind) && (isSis(e.ot) || isSis(e.team))) career.ev = null;
+  const v = career.iv; if(v && !v.done && (v.qs || []).some(q => q.rv && isSis(q.rv)) && !(v.ans || []).length) v.qs.forEach(q => { if(q.rv && isSis(q.rv)){ q.rv = n.id; q.t = `すぐ上にいる${n.name}をどう見ていますか？`; } });
+}
 function makeOwnerGoal(){
   const order = powerOrder(), r = order.findIndex(t => t.id === career.team) + 1, target = clamp(r + 1, 1, 10);
   const sc = career.calendar.length/6, starts = career.calendar.length*2, sn = v => Math.max(1, Math.round(v*sc));
@@ -23202,7 +23233,7 @@ function makeOwnerGoal(){
   else if(Math.random() < GOAL_ALT_P) kind = pickW(r <= 2 ? { wins: 2, podiums: 3, points: 2 } : r <= 3 ? { podiums: 3, points: 2 } : r <= 4 ? { podiums: 1, points: 2 } : { points: 1 });
   if(kind === 'rank') return { kind, n: target };
   if(kind === 'rival'){
-    const t = order[r - 2] || order[r], over = order[r - 3];
+    const t = rivalNext(), up = order.slice(0, r - 1).filter(x => !isSis(x.id)), over = up[up.length - 2];
     return { kind, team: t.id, over: over ? over.id : null };
   }
   if(kind === 'finish') return { kind, n: starts - 1, great: starts, near: starts - 3 };
@@ -23305,8 +23336,8 @@ function makeOwnerSub(k, r, order){
   const me = myTeam(), sc = career.calendar.length/6;
   if(k === 'rival'){
     // PUの供給元が近い強さ（戦力の順位で2つ以内）なら「供給元に勝つ」。それ以外は1つ上（いなければ1つ下）のチーム
-    const sup = career.pu && !puWorks(me) ? teamOf(puMakerOf(me)) : null, sr = sup ? order.indexOf(sup) + 1 : 99;
-    const t = sup && Math.abs(sr - r) <= 2 ? sup : (order[r - 2] || order[r]);
+    const sup0 = career.pu && !puWorks(me) ? teamOf(puMakerOf(me)) : null, sup = sup0 && !isSis(sup0.id) ? sup0 : null, sr = sup ? order.indexOf(sup) + 1 : 99;
+    const t = sup && Math.abs(sr - r) <= 2 ? sup : rivalNext();
     return { k, team: t.id, sup: t === sup };
   }
   if(k === 'results'){                                     // 強豪は表彰台、中団と下位は入賞の回数（2台合計）
@@ -23347,6 +23378,7 @@ function ownerSubStat(s){
 function ensureOwnerGoals(){
   if(!career || !career.owner) return;
   const o = career.owner;
+  sisRivalFix();
   if(!o.pers) o.pers = career.team === OWN_ID ? 'thrift' : (OWNER_PERS_OF[career.team] || 'thrift');
   if(!o.goal && o.target && o.target < 9 && career.round > 0){ o.goal = { kind: 'rank', n: o.target }; o.goalSeason = career.season; }   // シーズンの途中のキャリアは、出ていた順位の目標のまま
   if(!o.goal || o.goalSeason !== career.season){ o.goal = makeOwnerGoal(); o.goalSeason = career.season; if(o.goal.kind === 'rank') o.target = o.goal.n; }
@@ -23509,7 +23541,7 @@ function renovateFac(k){
   const R = career.facRen && career.facRen[k], t = myTeam(); if(!R) return;
   if(career.money < R.cost) return;
   if(!confirmTwice('facren' + k, R.cost)) return;
-  renderHQ(renovateFacDo(k));
+  renovateFacDo(k); renderHQ();
 }
 function renovateFacDo(k){
   const R = career.facRen && career.facRen[k], t = myTeam(); if(!R || career.money < R.cost) return '';
@@ -23524,7 +23556,7 @@ function skipRenovateFacDo(k){
 function skipRenovateFac(k){
   const R = career.facRen && career.facRen[k], t = myTeam(); if(!R) return;
   if(!confirmTwice('facdown' + k)) return;
-  renderHQ(skipRenovateFacDo(k));
+  skipRenovateFacDo(k); renderHQ();
 }
 /* ---------- アカデミー（自チームだけの施設） ----------
    ・毎年オフ（開設した年はすぐ）に16〜18歳の候補が届き、枠の数まで入団させられる。候補は次のオフに入れ替わる
@@ -23546,7 +23578,7 @@ function acadTagHtml(code){
   if(d.acad) return `<span class="acadTag now" title="${esc(myTeam().name)}のアカデミーに在籍中（${SY(d.acad.s)}年入団）">${ACAD_CAP_ICO}アカデミー在籍</span>`;
   const o = acadOrigin(d); if(!o) return '';
   const t = teamOf(o.t), yrs = o.s0 != null ? (o.s0 === o.s1 ? `${SY(o.s0)}年` : `${SY(o.s0)}〜${SY(o.s1)}年`) : `${SY(o.s1)}年に昇格`;
-  return `<span class="acadTag" title="${esc(t ? t.name : '')}のアカデミー出身（${yrs}）${o.how === 'grad' ? '。リザーブに昇格' : ''}">${ACAD_CAP_ICO}${t && o.t !== career.team ? esc(t.name) + ' ' : ''}アカデミー出身</span>`;
+  return `<span class="acadTag" title="${esc(t ? t.name : '')}のアカデミー出身（${yrs}）${o.how === 'grad' ? '。チームに昇格' : ''}">${ACAD_CAP_ICO}${t && o.t !== career.team ? esc(t.name) + ' ' : ''}アカデミー出身</span>`;
 }
 /* 逸材（2026-11-25）：ごく低い確率で、16〜18歳ですでに総合B（70〜79）やA（80〜84）の候補が来る。施設のLvが高いほど少しだけ来やすい
    1人あたりの確率：B 1.2〜2.0%・A 0.18〜0.3%（Lv1〜5）。毎年3〜5人なので、Bは十数年に1回、Aは数十年に1回くらい */
@@ -23580,7 +23612,7 @@ function acadJoin(code){
   if(!d || !d.acadC || acadList().length >= acadSlots(lv)) return;
   delete d.acadC; d.acad = { s: career.season, o0: ovr(d) }; loveJoin(d, 50);
   A.list.push(code); A.cand = A.cand.filter(c => c !== code);
-  saveCareer(); renderHQ(`${esc(d.name)}（${ageNow(d)}歳）がアカデミーに入りました。`);
+  saveCareer(); renderHQ();
 }
 function acadPromote(code){
   const t = myTeam(), d = career.drivers[code]; if(!d || !d.acad) return;
@@ -23590,13 +23622,29 @@ function acadPromote(code){
   const sal = r1(Math.max(0.2, d.sal*ACAD_SAL_K));
   acadExit(d, 'grad'); delete d.acad; d.acadGrad = career.season; acadState().list = acadState().list.filter(c => c !== code);
   t.reserves.push({ code, role, since: career.season*100 + career.round }); d.con = { yrs: 2, sal }; d.rival = false; loveJoin(d, 60);
-  saveCareer(); renderHQ(`アカデミーの${esc(d.name)}をリザーブに昇格させました（2年契約・年俸 ${money(pr(sal))}/戦）。`);
+  saveCareer(); renderHQ();
+}
+/* アカデミーから直接、正ドライバーへ（2027-01-02）。条件は「リザーブに上げてすぐ昇格」と同じ（2年契約・契約金なし・年俸は市場価値・チーム愛 +10）
+   how：外れる選手の行き先。'res'＝リザーブ（rc があれば、そのリザーブを放出して枠を空ける）・'fa'＝移籍市場。引退を申し出ている選手は引退する。確認はシートで済んでいる */
+function acadToSeat(code, slot, how, rc){
+  const t = myTeam(), d = career.drivers[code], out = t.drivers[slot], o = career.drivers[out]; if(!d || !d.acad || !o || luBusy()) return;
+  resFix(t);
+  const ret = retireAsked(out);
+  if(how === 'res' && !ret){ if(rc){ releaseReserve(rc); releaseReserve(rc); } if(t.reserves.length >= MAX_RES) return; }
+  acadExit(d, 'grad'); delete d.acad; d.acadGrad = career.season; acadState().list = acadState().list.filter(c => c !== code);
+  t.drivers[slot] = code; d.con = { yrs: 2, sal: d.sal }; d.rival = false; loveJoin(d, 60); d.loveD = 0; loveAdd(d, 10);
+  if(career.train) delete career.train[out];
+  if(career.sub && (career.sub.for === out || career.sub.res === out)) career.sub = null;
+  if(ret){ retireOut(out); career.retireAsk = career.retireAsk.filter(a => a.code !== out); }
+  else if(how === 'res'){ t.reserves.push({ code: out, role: Object.keys(RES_ROLES).find(k => !t.reserves.some(r => r.role === k)) || 'sim', since: career.season*100 + career.round }); if(!o.con) o.con = { yrs: 1, sal: o.sal }; const dl = demoteLove(o); o.rival = false; loveAdd(o, -dl); }
+  else { delete o.con; o.rival = false; o.love = null; career.fa.push(out); }
+  saveCareer(); renderHQ();
 }
 function acadRelease(code){
   const d = career.drivers[code]; if(!d || !d.acad) return;
   if(!confirmTwice('acadrel' + code)) return;
   acadExit(d, 'out'); delete d.acad; acadState().list = acadState().list.filter(c => c !== code); d.faYrs = 0; career.fa.push(code);
-  saveCareer(); renderHQ(`アカデミーの${esc(d.name)}を放出しました（移籍市場へ）。`);
+  saveCareer(); renderHQ();
 }
 function acadRaceGrow(){                                         // レース後：在籍生は毎戦2項目が少しずつ伸びる
   const lv = myFac('acad'), out = {};
@@ -23609,7 +23657,7 @@ function acadCancelBuild(){                                      // 建設の取
   if(!career.acadBuild) return;
   if(!confirmTwice('acadcancel', -ACAD_COST[1])) return;
   delete career.acadBuild; career.money = r1(career.money + ACAD_COST[1]);
-  saveCareer(); renderHQ(`アカデミーの建設を取りやめました（${money(ACAD_COST[1])}が戻りました）。`);
+  saveCareer(); renderHQ();
 }
 function acadOffseason(rep){                                     // オフ：年を取ったあと。期限切れの在籍生を市場へ、候補を入れ替える
   if(career.acadBuild){ delete career.acadBuild; myTeam().fac.acad = Math.max(1, myFac('acad')); rep.acadOpen = true; }   // 建設したアカデミーが開校
@@ -23745,7 +23793,7 @@ function buySlot(){
   if(!confirmTwice('buyslot', cost)) return;                                    // 2回押して確定
   career.money = r1(career.money - cost);
   career.slotBuy = { s: career.season, r: career.round, n: slotBuysSeason() + 1 };
-  saveCareer(); renderHQ(`開発枠を1つ追加しました（${money(cost)}）。今戦だけ使えます。`);
+  saveCareer(); renderHQ();
 }
 const slotsUsed = () => { const u = career.devUsed; return u && u.s === career.season && u.r === career.round ? u.n : 0; };
 const slotsLeft = () => Math.max(0, devSlots() - slotsUsed());
@@ -23850,7 +23898,7 @@ function signDesigner(id){
   career.dsFa = career.dsFa.filter(x => x !== id);
   me.ds = id; d.con = { yrs: dsSignYrs, sal };
   career.money = r1(career.money - fee);
-  saveCareer(); renderHQ(`${d.name}（${DS_TYPES[d.type].n}）を設計責任者に迎えました。契約金 ${money(fee)}・年俸 ${money(pr(sal))}/戦・${dsSignYrs}年契約。${old ? `${old.name}は移籍市場に移りました。` : ''}`);
+  saveCareer(); renderHQ();
 }
 // 契約年数ごとの年俸（若手は短い契約、ベテランは長い契約のほうが安い：ドライバーと同じ考え方。50歳を境にする）
 const dsAsk = (d, yrs) => r1(Math.max(0.2, d.sal*((d.age < 50 ? [0.97, 1, 1.08] : [1.08, 1, 0.95])[yrs - 1] || 1)));
@@ -23860,13 +23908,13 @@ function renewDesigner(yrs){
   if(career.money < fee) return;
   if(!confirmTwice('dsrenew' + yrs, fee)) return;
   career.money = r1(career.money - fee); d.con = { yrs, sal: ask };
-  saveCareer(); renderHQ(`設計責任者 ${d.name} と${yrs}年の契約を更改しました（年俸 ${money(pr(ask))}/戦）。`);
+  saveCareer(); renderHQ();
 }
 function releaseDesigner(){
   const me = myTeam(), d = dsOf(me); if(!d) return;
   if(!confirmTwice('dsrel')) return;
   delete d.con; career.dsFa.push(d.id); me.ds = null;
-  saveCareer(); renderHQ(`設計責任者 ${d.name} との契約を終えました。後任が決まるまでは技術陣で開発を回します。移籍市場の「設計責任者」から契約できます。`);
+  saveCareer(); renderHQ();
 }
 /* ---------- 設計責任者の引き抜き（2026-11） ----------
    ① ライバルからの申し出：シーズンの終わりに、能力の高い自チームの設計責任者（能力 DSP_LV 以上・契約が残っている）へ、
@@ -23877,7 +23925,7 @@ const DSP_LV = 6.5;
 const DSP_FEE_K = 2;   // 設計責任者の違約金はドライバーの式の2倍（年俸が低いわりにマシン開発への影響が大きいため）
 const dspFee = d => r1((d.con ? d.con.sal : d.sal)*(3 + Math.max(0, d.con ? d.con.yrs : 0))*DSP_FEE_K);
 let dsOffUI = { open: false, pick: null };
-const dsOfferValid = () => { const o = career.dsOffer; if(!o) return false; const t = teamOf(o.team), me = myTeam(); return !!t && !!career.ds[o.id] && me.ds === o.id && t.id !== me.id; };
+const dsOfferValid = () => { const o = career.dsOffer; if(!o) return false; const t = teamOf(o.team), me = myTeam(); return !!t && !!career.ds[o.id] && me.ds === o.id && t.id !== me.id && !isSis(t.id); };
 function dsOfferMake(){
   career.dsOffer = null;
   const me = myTeam(), d = dsOf(me); if(!d || !d.con || d.con.yrs <= 0 || d.lv < DSP_LV) return null;
@@ -23906,14 +23954,13 @@ function dsOfferAccept(pickId){
   rv.ds = d.id; d.con = { yrs: 2 + Math.floor(Math.random()*2), sal: r1(d.sal*1.1) };
   me.ds = n.id; n.con = { yrs: 2, sal: n.sal }; n.faYrs = 0;
   career.money = r1(career.money + o.fee); career.dsOffer = null; dsOffUI = { open: false, pick: null };
-  saveCareer(); renderHQ(`設計責任者 ${d.name}は${rv.name}へ移りました。違約金 ${money(o.fee)} を受け取り、${n.name}（${DS_TYPES[n.type].n}）が契約金なしで加入しました（2年・年俸 ${money(pr(n.sal))}/戦）。`);
+  saveCareer(); renderHQ();
 }
 function dsOfferRefuse(){
   const o = career.dsOffer; if(!o) return;
   const rv = teamOf(o.team), d = career.ds[o.id];
   career.dsOffer = null; dsOffUI = { open: false, pick: null };
-  saveCareer(); hqToast('ok', '申し出を断りました', `設計責任者 ${d ? d.name : ''}は契約どおりチームに残ります。`);   // 2026-12：断っても緑のお知らせ
-  renderHQ(`${rv ? rv.name : 'ライバル'}の申し出を断りました。設計責任者 ${d ? d.name : ''}は契約どおりチームに残ります。`);
+  saveCareer(); renderHQ();
 }
 // 「引き抜きの申し出」の欄（poachSecHtml）に出す、設計責任者への獲得の申し出。ドライバーと同じ形のカード（2026-12）
 function dsOfferHtml(inProgress){
@@ -24352,12 +24399,12 @@ function upgradeFac(k){
     if(!ok){ saveCareer(); renderHQ(`オーナーが施設の強化を認めませんでした（許可の見込み ${Math.round(p*100)}%）。次のレースのあとにもう一度頼めます。`); return; }
   }
   career.money = r1(career.money - cost);
-  if(k === 'acad' && lv === 0){ career.acadBuild = career.season; saveCareer(); renderHQ(`アカデミーの建設を始めました（${money(cost)}）。来季から開校します。`); return; }
+  if(k === 'acad' && lv === 0){ career.acadBuild = career.season; saveCareer(); renderHQ(); return; }
   t.fac[k] = lv + 1;
   // 2026-12：強化したばかりの施設は新しいので、「来季改修」の予告を取り消す。今季のうちに強化した施設は、このシーズンの終わりにも予告されない
   const hadWarn = !!(career.facWarn && career.facWarn[k]); if(hadWarn) delete career.facWarn[k];
   (career.facUp = career.facUp || {})[k] = career.season;
-  saveCareer(); facFx = { k, t: Date.now() }; renderHQ(`${FAC_K[k].n}をLv${lv + 1}に強化しました（${money(cost)}）。${hadWarn ? '新しくなったので、来季の改修は要らなくなりました。' : ''}`);
+  saveCareer(); facFx = { k, t: Date.now() }; renderHQ();
 }
 /* ---------- 成長と衰え ----------
    各ドライバーは年齢（age）と、隠れた伸びしろ（pot：総合の上限の目安）を持つ。
@@ -24998,7 +25045,7 @@ function faceEdge(shape){
   return FACE_EDGE[shape] = L;
 }
 // 輪郭に沿った帯：use(点) が真の部分に、内側へ th(0〜1の位置：1があごの先) の太さで描く。out：外へふくらませる量
-function faceBand(shape, use, th, out = 0){
+function faceBand(shape, use, th, out = 0, top = 0, k = 1){   // top：あごのとがった輪郭で、ひげの内側の線をこの高さで丸くする（2027-01-02。前は輪郭と同じV字だった）
   const E = faceEdge(shape), i0 = Math.max(0, E.findIndex(use)), P = E.slice(i0), O = [], I = [], n = P.length - 1;
   let len = 0; const S = P.map((p, i) => i ? (len += Math.hypot(p[0] - P[i-1][0], p[1] - P[i-1][1])) : 0);
   P.forEach((p, i) => {
@@ -25006,8 +25053,34 @@ function faceBand(shape, use, th, out = 0){
     const m = Math.hypot(dx, dy) || 1, nx = dy/m, ny = -dx/m, u = S[i]/len, t = th(u), g = out*Math.min(1, u*4);
     O.push([p[0] - nx*g, p[1] - ny*g]); I.push([Math.min(32, p[0] + nx*t), p[1] + ny*t]);
   });
+  if(top && (shape === 'chin' || shape === 'heart')) I.forEach(q => { const u = top - 0.03*(q[0] - 32)**2; q[1] = -k*Math.log(Math.exp(-q[1]/k) + Math.exp(-u/k)); });
   const mir = A => A.slice(0, -1).reverse().map(([x, y]) => [64 - x, y]), f = ([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1);
   return 'M' + [...O, ...mir(O), ...I.slice(0, -1).map(([x, y]) => [64 - x, y]), ...I.slice().reverse()].map(f).join('L') + 'Z';
+}
+/* 髪を頭の形に合わせる（2027-01-02）：髪型は丸い輪郭（round）に合わせて描いてあるので、頭の中心（32, 28）から見た輪郭の差の分だけ、点を動かす。
+   前は全部の輪郭に同じ形を重ねていて、逆三角・角ばった顔では角の肌がはみ出し、細い顔ではこめかみにすき間があった */
+const FACE_TOP = { square: [16.4, 22.5, 11], chin: [16, 24.5, 11], long: [17.4, 24, 10], heart: [15.4, 23.4, 10.6] }, FACE_ELL = { round: [29.5, 16.2, 17.2], oval: [29.5, 14.8, 18.6], wide: [30.4, 17.6, 16] };
+const faceRC = {};
+function faceRad(shape, a){   // a：真上から測った角度（0〜90°）。中心から輪郭までの長さ
+  const P = faceRC[shape] || (faceRC[shape] = (() => { const T = FACE_TOP[shape], L = [];
+    if(T) for(let i = 0; i <= 40; i++){ const t = i/40, u = 1 - t; L.push([32 - (u*u*32 + 2*u*t*T[0] + t*t*T[0]), 28 - (u*u*T[2] + 2*u*t*T[2] + t*t*T[1])]); }
+    else { const [cy, rx, ry] = FACE_ELL[shape] || FACE_ELL.round; for(let i = 0; i <= 40; i++){ const q = Math.PI/2*i/40; L.push([rx*Math.sin(q), 28 - cy + ry*Math.cos(q)]); } }
+    if(T) L.push([32 - T[0], 0]); return L.map(([x, y]) => [Math.atan2(x, y), Math.hypot(x, y)]); })());
+  for(let i = 1; i < P.length; i++) if(P[i][0] >= a){ const [a0, r0] = P[i-1], [a1, r1] = P[i]; return r0 + (r1 - r0)*(a1 > a0 ? (a - a0)/(a1 - a0) : 0); }
+  return P[P.length - 1][1];
+}
+function facePt(shape, x, y){
+  const dx = x - 32, dy = 28 - y, a = Math.min(Math.PI/2, Math.atan2(Math.abs(dx), Math.max(0, dy))), r = Math.hypot(dx, Math.max(0, dy)) || 1, r0 = faceRad('round', a), up = Math.max(0, dy);
+  if(r < r0*0.97){ const kx = faceRad(shape, Math.PI/2)/faceRad('round', Math.PI/2); return [32 + dx*kx, y - (faceRad(shape, 0) - faceRad('round', 0))*Math.min(1, up/15.7)]; }   // 額の生えぎわ：左右と上下を別々に合わせる（まん中がとがらない）
+  const d = (faceRad(shape, a) - r0)*Math.min(1, r/r0);
+  return [x + dx/r*d, y - Math.max(0, dy)/r*d];
+}
+const faceHC = {};
+function faceHairFit(h, shape, k){   // h：髪の絵（M・L・Q・Z の線と円だけ）
+  if(!h || shape === 'round' || !(FACE_TOP[shape] || FACE_ELL[shape])) return h;
+  const n = v => +v.toFixed(2);
+  return faceHC[k] || (faceHC[k] = h.replace(/ d="([^"]+)"/g, (_, d) => ` d="${d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => facePt(shape, +x, +y).map(n).join(' '))}"`)
+    .replace(/cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g, (_, x, y, r) => { const q = facePt(shape, +x, +y); return `cx="${n(q[0])}" cy="${n(Math.max(q[1], Math.min(+y, +r + 0.8)))}" r="${r}"`; }));
 }
 function faceSvg(f, o = {}){
   const size = o.size || 48, age = o.age ?? 26, small = size < 32;
@@ -25050,6 +25123,8 @@ function faceSvg(f, o = {}){
     wide:   `<ellipse cx="32" cy="30.4" rx="17.6" ry="16"/>`,
     heart:  `<path d="M15.4 23.4 Q15.4 10.6 32 10.6 Q48.6 10.6 48.6 23.4 Q48.6 32 42 40 Q37 46.6 32 47.4 Q27 46.6 22 40 Q15.4 32 15.4 23.4Z"/>`
   }[f.shape] || '';
+  if(f.facial === 'stubble' && !small) P.push(`<clipPath id="${id}n"><rect x="26.5" y="42" width="11" height="9"/></clipPath><g clip-path="url(#${id}n)"><g transform="translate(0 2)" fill="${faceShade(skin, -0.34)}">${head}</g></g>`);   // 無精ひげ：首と同じ濃さであごが溶けて見えないよう、あごの下に影を付ける
+  if(!o.cap && !['bald', 'buzz', 'twoblock'].includes(f.hair)) P.push(`<clipPath id="${id}h"><rect width="64" height="27.6"/></clipPath><g clip-path="url(#${id}h)" fill="${hair}" stroke="${hair}" stroke-width="1.9">${head}</g>`);   // 髪の生えぎわと頭のすき間を埋める
   P.push(`<g fill="${skin}">${head}</g>`);
   // 頬の赤み・そばかす
   if(!small) P.push(`<ellipse cx="22.5" cy="37" rx="3" ry="1.8" fill="#ff7a7a" opacity=".18"/><ellipse cx="41.5" cy="37" rx="3" ry="1.8" fill="#ff7a7a" opacity=".18"/>`);
@@ -25057,14 +25132,14 @@ function faceSvg(f, o = {}){
   // ひげ（あごの部分。口より先に描く）
   if(f.facial && f.facial !== 'none' && f.facial !== 'mustache'){
     const chinY = faceEdge(f.shape).slice(-1)[0][1], low = p => p[1] >= 31.5, ease = u => u*u*(3 - 2*u);
-    const full = out => faceBand(f.shape, low, u => 0.5 + 3.5*ease(Math.min(1, u*1.35)), out);
+    const full = out => faceBand(f.shape, low, u => 0.5 + 3.5*ease(Math.min(1, u*1.35)), out, chinY - 5.4, 1.1);
     if(f.facial === 'stubble' && !small) P.push(`<path d="${full(0)}" fill="${hair}" opacity=".22"/>`);
     if(f.facial === 'beard') P.push(`<path d="${full(0.5)}" fill="${hair}"/>`);
     if(f.facial === 'goatee') P.push(`<ellipse cx="32" cy="${(chinY - (f.shape === 'chin' ? 3.3 : 2.6)).toFixed(1)}" rx="${f.shape === 'chin' ? 3 : 3.4}" ry="2.6" fill="${hair}"/>`);
-    if(f.facial === 'chin') P.push(`<path d="${faceBand(f.shape, p => p[0] >= 22.6, u => 2.3*Math.sin(u*Math.PI/2), 0.3)}" fill="${hair}"/>`);
-    if(f.facial === 'chinstrap') P.push(`<path d="${faceBand(f.shape, low, u => 0.7 + 1.5*Math.min(1, u*2), 0.2)}" fill="${hair}"/>`);
+    if(f.facial === 'chin') P.push(`<path d="${faceBand(f.shape, p => p[0] >= 22.6, u => 2.3*Math.sin(u*Math.PI/2), 0.3, chinY - 3.4, 0.7)}" fill="${hair}"/>`);
+    if(f.facial === 'chinstrap') P.push(`<path d="${faceBand(f.shape, low, u => 0.7 + 1.5*Math.min(1, u*2), 0.2, chinY - 3.3, 0.8)}" fill="${hair}"/>`);
     if(f.facial === 'sideburns'){                                       // もみあげ：耳の前。輪郭の端から内側へ
-      const E = faceEdge(f.shape).filter(p => p[1] >= 25 && p[1] <= 33.8), t = E.map(([x, y]) => [x + 2.3, y]).reverse(), top = f.hair === 'bald' ? [] : [[19.4, 22.6], [15.7, 22.6], [15.7, 26]], d = 'M' + [...top, ...E.filter(p => !top.length || p[1] > 26.5), ...t].map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z';
+      const E = faceEdge(f.shape).filter(p => p[1] >= 25 && p[1] <= 33.8), t = E.map(([x, y]) => [x + 2.3, y]).reverse(), slim = f.shape === 'oval' || f.shape === 'long', top = f.hair === 'bald' ? [] : slim ? [[E[0][0] + 3, 22.6], [E[0][0], 22.6]] : [[19.4, 22.6], [15.7, 22.6], [15.7, 26]], d = 'M' + [...top, ...E.filter(p => !top.length || slim || p[1] > 26.5), ...t].map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z';
       P.push(`<g fill="${hair}"><path d="${d}"/><path d="${d}" transform="translate(64 0) scale(-1 1)"/></g>`);
     }
   }
@@ -25135,12 +25210,12 @@ function faceSvg(f, o = {}){
     spiky:  `<path d="M15.4 28 L13.4 16 L18.8 15.2 L17.4 7.4 L23.6 11.6 L26.6 4.4 L31 10.6 L36.2 4.6 L38.4 11.6 L44.8 7.6 L44.6 15 L50.6 16 L48.6 28 Q46 19.4 40 18.6 Q32 20.6 24 18.6 Q18 19.4 15.4 28Z"/>`,
     buzz:   `<path d="M16 25.6 Q15.6 10.4 32 10.2 Q48.4 10.4 48 25.6 Q45 17.4 32 16.8 Q19 17.4 16 25.6Z" opacity=".85"/>`,
     fringe: `<path d="M14.8 31 Q12.8 8.4 32 8.2 Q51.2 8.4 49.2 31 Q48.4 23 46.2 20.6 L44.2 23.6 L41 19.8 L37.4 23.4 L33.4 19.8 L29.6 23.4 L25.8 19.8 L22.4 23.6 L19.4 20.4 Q16.4 23.6 14.8 31Z"/>`,
-    curly:  [[18,21,5],[21,14.5,5.4],[27.4,10.6,5.6],[34.6,10,5.8],[41.4,12.8,5.6],[46,19.2,5.2],[47.6,26,4],[16.4,27,4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + `<path d="M17 24 Q24 16 32 17 Q40 16 47 24 L47 18 L17 18Z"/>`,
+    curly:  [[18,21,5],[21,14.5,5.4],[27.4,10.6,5.6],[34.6,10,5.8],[41.4,12.8,5.6],[46,19.2,5.2],[47.6,26,4],[16.4,27,4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + `<path d="M17 24 Q24 16 32 17 Q40 16 47 24 L47 12.6 L17 12.6Z"/>`,
     slick:  `<path d="M16 27 Q14.6 9.8 32 9.4 Q49.4 9.8 48 27 Q45.4 14.6 32 14.2 Q21.4 14.4 16 27Z"/><path d="M22 13.6 Q30 10.6 41 12.4" fill="none" stroke="#fff" stroke-width="1" opacity=".3"/>`,
     long:   `<path d="M14.6 32 Q12.6 8.4 32 8.2 Q51.4 8.4 49.4 32 Q47.6 21 41 17.6 Q33 20.8 25.6 17.2 Q18 21 14.6 32Z"/>`,
     wave:   `<path d="M15 29 Q12.4 9.4 32 8.8 Q51.6 9.4 49 29 Q48 21.4 44.6 19 Q42 21.6 38.6 18.6 Q35 21.6 31.4 18.6 Q27.6 21.6 24 18.6 Q20.6 21.4 18.6 19.6 Q16.2 23 15 29Z"/>`,
     bald:   '',
-    twoblock: `<path d="M16 26 Q15.8 14 32 12 Q48.2 14 48 26 Q46 20 42 18.6 L22 18.6 Q18 20 16 26Z" opacity=".6"/><path d="M19.4 19.2 Q18.6 8.6 32 8.2 Q45.4 8.6 44.6 19.2 Q38 21.4 32 19.4 Q25.6 21.4 19.4 19.2Z"/>`,
+    twoblock: `<path d="M15.7 26.4 Q15 10.6 32 10.4 Q49 10.6 48.3 26.4 Q46 20 42 18.6 L22 18.6 Q18 20 15.7 26.4Z" opacity=".6"/><path d="M19.4 19.2 Q18.6 8.6 32 8.2 Q45.4 8.6 44.6 19.2 Q38 21.4 32 19.4 Q25.6 21.4 19.4 19.2Z"/>`,
     pony:   `<path d="M15.8 27 Q14.4 9.4 32 9 Q49.6 9.4 48.2 27 Q45.6 15 32 14.6 Q21 14.8 15.8 27Z"/><circle cx="46.4" cy="20.6" r="1.6" fill="${hairD}"/>`,
     bun:    `<circle cx="32" cy="6.2" r="5"/><path d="M16 27 Q14.6 9.8 32 9.4 Q49.4 9.8 48 27 Q45.4 14.6 32 14.2 Q21.4 14.4 16 27Z"/>`,
     afro:   [[17,22,6],[20,13.6,6.6],[27,8.4,6.8],[37,8.4,6.8],[44,13.6,6.6],[47,22,6],[32,6.6,6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + `<path d="M16 26 Q24 17 32 18 Q40 17 48 26 L48 16 L16 16Z"/>`,
@@ -25180,7 +25255,7 @@ function faceSvg(f, o = {}){
     P.push(`<path d="M12.8 23.2 Q32 18.6 51.2 23.2 Q51.6 ${bb - 1.2} 46 ${bb - 0.4} Q32 ${bb + 1.4} 18 ${bb - 0.4} Q12.4 ${bb - 1.2} 12.8 23.2Z" fill="${c2}"/>`);   // 手前に出たつば
     P.push(`<path d="M12.8 23.2 Q32 18.6 51.2 23.2 Q32 20.6 12.8 23.2Z" fill="${c2d}" opacity=".55"/><path d="M17 ${bb - 1.1} Q32 ${bb + 0.6} 47 ${bb - 1.1}" fill="none" stroke="#fff" stroke-width=".6" opacity=".25"/>`);
   }
-  else if(H) P.push(`<g fill="${hair}">${H}</g>`);
+  else if(H) P.push(`<g fill="${hair}">${faceHairFit(H, f.shape, f.shape + f.hair + hairD)}</g>`);
   // 眼鏡（2026-12：設計責任者の顔だけ。ドライバーには描かない。o.glasses は dsFace が渡す）
   if(f.glasses && o.glasses){ const gl = `<rect x="19.6" y="27" width="10.8" height="8.2" rx="3" transform="${eyeT}"/>`; P.push(`<g fill="rgba(255,255,255,.18)" stroke="#2a2a33" stroke-width="${small ? 1.6 : 1.2}">${gl}<g transform="translate(64 0) scale(-1 1)">${gl}</g></g><path d="M${30.4 - EW} ${30.4 + EH} Q32 ${29.4 + EH} ${33.6 + EW} ${30.4 + EH}" fill="none" stroke="#2a2a33" stroke-width="1.1"/>`); }
   P.push('</g>');
@@ -25390,7 +25465,14 @@ const gp2Hist = d => d && d.gp2 ? `<p class="gp2Hist"><b>${SY(d.gp2.s)}年 ${gp2
 const GPE_P = 0.5, GPE_BACK = 0.25, GPE_BID = 0.5;
 function recLastTeams(){
   if(!career || !career.teams) return;
-  career.teams.forEach(t => [...t.drivers, ...resList(t)].forEach(c => { const d = career.drivers[c]; if(d){ d.lastT = t.id; d.lastTS = career.season; } }));
+  // 2027-01-02：最後の役割がリザーブだった選手は「元○○リザーブ」。lastT は移籍の判断にも使うので、他チームのリザーブでは変えず、表示だけの exR に分ける
+  // exP：いまのチームの前にいたチームと役割（契約したあとも、選手の詳細に経歴として出す）
+  const keep = (d, t) => { const q = d.exR ? { t: d.exR.t, s: d.exR.s, res: 1 } : d.lastT ? { t: d.lastT, s: d.lastTS } : null; if(q && q.t !== t.id) d.exP = q; };
+  career.teams.forEach(t => {
+    t.drivers.forEach(c => { const d = career.drivers[c]; if(!d) return; keep(d, t); delete d.exR; d.lastT = t.id; d.lastTS = career.season; });
+    resList(t).forEach(c => { const d = career.drivers[c]; if(!d) return; keep(d, t); d.exR = { t: t.id, s: career.season }; d.lastT = t.id; d.lastTS = career.season; });
+    { const c = aiResOf(t), d = c && career.drivers[c]; if(d && !t.drivers.includes(c)){ keep(d, t); d.exR = { t: t.id, s: career.season }; } }
+  });
 }
 function gpeGiveErs(d){
   d.ab = (d.ab || []).filter(x => x !== 'noers'); if(d.ab.includes('ers')) return;
@@ -25427,11 +25509,14 @@ function gpeOffseason(rep){
 const gpeFresh = d => !!(d && d.gpe && career && career.season <= d.gpe.s + 1);
 const gpeTag = d => gpeFresh(d) ? ` <span class="gpeTag" title="${SY(d.gpe.s)}年 GP-E王者（電気フォーミュラの部門）">GP-E王者</span>` : '';
 const gpeHist = d => d && d.gpe ? `<p class="gp2Hist"><b>${SY(d.gpe.s)}年 GP-E王者</b>（電気フォーミュラの部門）${d.gpe.back ? '・GP-1へ復帰' : ''}</p>` : '';
-const exTeamOf = d => d && d.lastT && career && career.fa.includes(d.code) ? (career.teams || []).find(t => t.id === d.lastT) : null;
-const exTag = d => { const t = exTeamOf(d); if(!t) return ''; const me = t.id === career.team;
-  return ` <span class="exTag${me ? ' me' : ''} noTL" title="${d.lastTS ? SY(d.lastTS) + '年まで' : '以前は'}${esc(t.name)}のドライバー">元${teamLogo(t, 12)}ドライバー</span>`; };
-const exHist = d => { if(!d || !d.lastT) return ''; const t = (career.teams || []).find(x => x.id === d.lastT); if(!t) return '';
-  return `<p class="gp2Hist"><b>${d.lastTS ? SY(d.lastTS) + '年まで' : '以前は'}${teamLogo(t, 12)}${esc(t.name)}</b>${t.id === career.team ? '（自チーム）' : ''}</p>`; };
+// 前に所属したチームと役割 { t, s：最後のシーズン, res：リザーブだった }。記録がない前のセーブの選手は、出走が0ならリザーブだったとみなす
+const exInfo = d => { if(!d || !career) return null; const x = d.exR || (d.lastT ? { t: d.lastT, s: d.lastTS } : null), t = x && (career.teams || []).find(q => q.id === x.t); if(!t) return null;
+  const S = career.stats && career.stats.drivers && career.stats.drivers[d.code]; return { t, s: x.s, res: !!d.exR || !(S && S.starts > 0) && !!d.rookie }; };
+const exTeamOf = d => { const x = d && career && career.fa.includes(d.code) ? exInfo(d) : null; return x ? x.t : null; };
+const exTag = d => { const x = exTeamOf(d) && exInfo(d); if(!x) return ''; const t = x.t, me = t.id === career.team;
+  return ` <span class="exTag${me ? ' me' : ''} noTL" title="${x.s ? SY(x.s) + '年まで' : '以前は'}${esc(t.name)}の${x.res ? 'リザーブ' : 'ドライバー'}">元${teamLogo(t, 12)}${x.res ? 'リザーブ' : 'ドライバー'}</span>`; };
+const exHist = d => { const on = d && teamOfDriver(d.code), p = on ? d.exP : null, q = p && (career.teams || []).find(z => z.id === p.t), x = on ? (q ? { t: q, s: p.s, res: !!p.res } : null) : exInfo(d); if(!x) return ''; const t = x.t;   // チームにいる間は、ひとつ前の所属
+  return `<p class="gp2Hist"><b>${x.s ? SY(x.s) + '年まで' : '以前は'}${teamLogo(t, 12)}${esc(t.name)}</b>${x.res ? 'のリザーブ' : ''}${t.id === career.team ? '（自チーム）' : ''}</p>`; };
 // 市場の1行に出すタグ：2つまで（王者 → 元ドライバー → 新人 → 調子など）。残りは詳細で見られる
 // 2026-12：調子は略称のすぐ後ろの専用の場所（この2つまでの数には入れない）。並びは 状態（覚醒など）→ 区分（GP-E・GP-2王者・元ドライバー・新人）
 const mkTagList = (code, d) => [awkTag(d), brkTag(d), kidTag(d), gpeTag(d), gp2Tag(d), exTag(d), isRookie(code) ? ' <span class="newTag">新人</span>' : ''].filter(Boolean);
@@ -26741,7 +26826,7 @@ function finalClinch(){
   if(!cl.c && ct[1] && ct[0].pts > 0) out.c = { id: ct[0].id, gap: ct[0].pts - ct[1].pts, pts: ct[0].pts };
   return out.d || out.c ? out : null;
 }
-/* 横から見たマシン（2027-01-01）：右向き。座標は地面が y=0・上が −、全長 0〜480。c1：車体、c2：差し色、liv：ラインの種類、o.drv：ヘルメットを描く、o.co：スポンサー、o.name：チーム名の英字、o.no：フィンの番号、o.team：リアウイングの横の板にロゴを付けるチーム */
+/* 横から見たマシン（2027-01-01）：右向き。座標は地面が y=0・上が −、全長 0〜480。c1：車体、c2：差し色、liv：ラインの種類、o.drv：ヘルメットを描く、o.co：スポンサー、o.name：チーム名の英字、o.no：フィンの番号、o.team：リアウイングの横の板にロゴを付けるチーム、o.tcam：吸気口の上のTカメラ（'k' 黒＝ファースト・'y' 黄＝セカンド。上から見た車と同じ） */
 let csSeq = 0;
 const csRgb = c => { c = c.replace('#', ''); if(c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16)); };
 const csNear = (p, q, k = 125) => { const A = csRgb(p), B = csRgb(q); return Math.hypot((A[0] - B[0])*0.9, (A[1] - B[1])*1.25, (A[2] - B[2])*0.75) < k; };   // 見分けにくいほど近い色か
@@ -26803,6 +26888,9 @@ function carSide(c1, c2, liv, o = {}){
   ${o.co ? decal(o.co, 206, -35, 126, 31, 19) : ''}${nm ? `<text transform="translate(325 -46.500) rotate(6)" text-anchor="middle" style='font:italic 700 ${nfs}px "Chakra Petch",sans-serif;letter-spacing:.04em' fill="${nlt ? '#14161a' : '#fff'}" stroke="${nbg}" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">${esc(nm)}</text>` : ''}
   ${csNum(o.no, L === 'tips' ? 153 : 139, L === 'tips' ? -80 : -75.8, L === 'center' ? c2 : c1, L === 'center' ? c1 : c2, id + 'f')}
   <path d="M206 -99 Q216 -103 222 -97 L226 -84 L214 -83Z" fill="#07080a"/><path d="M226 -95 L231 -80 C236 -72 242 -69 250 -68 L240 -67 L222 -70Z" fill="#0b0c0f"/>
+  ${(() => { // Tカメラ：短い足の上に、前が丸く後ろが細い横長のカメラ
+    const y = o.tcam === 'y', d = 'M201 -109.500 Q207 -113.600 215 -113.800 H221 Q226.500 -113.600 226.500 -109.800 Q226.500 -106 221 -105.800 H214 Q206 -106 201 -109.500Z';
+    return `<path d="M210.500 -99 L212 -107 H219.500 L220 -99Z" fill="#15181d"/><path d="${d}" fill="${y ? '#f4e400' : '#0d0e11'}" stroke="${y ? '#000' : '#fff'}" stroke-opacity="${y ? .6 : .55}" stroke-width="1"/><path d="M206 -110.600 Q211 -112.300 216 -112.300 H220" fill="none" stroke="#fff" stroke-width="1.1" opacity="${y ? .75 : .4}" stroke-linecap="round"/><circle cx="222.300" cy="-109.700" r="2.100" fill="#07080a"/><circle cx="222.900" cy="-110.300" r=".7" fill="#9fd4ff"/>`; })()}
   <path d="M236 -68 C238 -74 244 -74 250 -73 L284 -70 L292 -66 L246 -64Z" fill="#090a0c"/>
   ${o.drv ? `<g transform="translate(252 -81)"><path d="M-12.5 9 Q-15 -13 0 -14 Q14 -14 14.4 1 L13 9 Q0 13 -12.5 9Z" fill="${c2}"/><path d="M-13 0 Q-6 -5 -2 -14 L-6 -13 Q-14 -9 -13 0Z" fill="${c1}"/><path d="M0 -6 Q8 -8 14 -4 L14.2 3 Q6 4 1 2Z" fill="#14171c"/><path d="M4 -5 Q9 -6 12.6 -4" stroke="#9fd4ff" stroke-width="1.5" fill="none"/></g>` : ''}
   ${(() => { // ヘイロー：座席の両わきの付け根から細い輪が前へ伸び、前の1本の柱が斜め前へ下りて車体に付く
@@ -27188,10 +27276,9 @@ function upgrade(key, auto){
 /* 戻せない操作（選手の放出・施設の売却など）は、確定待ちのボタンを赤にする（2026-11-28） */
 const ARM_DANGER = [/^sign[A-Z]/, /^pch.+fa$/, /^dsrel$/, /^relres/, /^rrel/, /^acadrel/, /^facsell/, /^facdown/, /^sissell$/, /^puquit$/];
 const armDanger = key => ARM_DANGER.some(r => r.test(key));
-let armDone = null;                                    // 直前に確定した操作（結果のお知らせを出すため）{ key, m0, at }
 function confirmTwice(key, cost = null){
   const now = performance.now();
-  if(armed.key === key && now < armed.until){ armed = { key:'', until:0 }; armDone = { key, m0: career ? career.money : 0, at: now }; return true; }
+  if(armed.key === key && now < armed.until){ armed = { key:'', until:0 }; return true; }
   armed = { key, until: now + 4000, cost }; renderHQ();
   setTimeout(() => { if(armed.key === key && performance.now() >= armed.until){ armed = { key:'', until:0 }; renderHQ(); } }, 4050);
   return false;
@@ -27250,7 +27337,7 @@ function renew(code, yrs, free){
   if(!confirmTwice('renew' + code + yrs + (free ? 'f' : ''), fee)) return;
   career.money = r1(career.money - fee); d.con = { yrs: free ? 1 : yrs, sal: ask }; d.rival = false;
   d.loveD = 0; loveAdd(d, free ? 3 : 8 + (yrs >= 3 ? 4 : 0));                // 更改で信頼に応える（長い契約ほど喜ぶ）
-  saveCareer(); renderHQ(`${code}と${d.con.yrs}年契約を結びました（年俸 ${money(pr(ask))}/戦${fee ? `・更改金 ${money(fee)}` : ''}）。`);
+  saveCareer(); renderHQ();
 }
 // 引き抜きを受けたときにライバルが放出するドライバー（いちばん総合の低いほう）
 function poachOut(o){ const rv = teamOf(o.team); if(!rv) return null; return rv.drivers[ovr(career.drivers[rv.drivers[0]]) <= ovr(career.drivers[rv.drivers[1]]) ? 0 : 1]; }
@@ -27325,7 +27412,7 @@ function retireAccept(code, pick){
     msg = `${code}（${d.name}）が引退しました。おつかれさまでした。後任には${pick}（${n.name}）が${fromRes ? 'リザーブから昇格' : '加入'}します（契約金${fee ? ' ' + money(fee) : 'なし'}・年俸 ${money(pr(n.con.sal))}/戦・${n.con.yrs}年契約）。`;
   }
   career.retireAsk = career.retireAsk.filter(a => a.code !== code);
-  saveCareer(); renderHQ(msg);
+  saveCareer(); renderHQ();
 }
 // 「引退の申し出」のカード（2026-12-29：引き抜きの申し出と同じ形にそろえた。前は「契約」の欄の中の小さなカード）
 function retCard(c, o){                                       // o：team（所属）・failed・tags・dis・hold（引き止めのボタン）・acc（受け入れるボタン）・body（後任の一覧）
@@ -27379,7 +27466,7 @@ function acceptPoach(i, pick){
   if(career.train) delete career.train[o.code];
   career.money = r1(career.money + o.fee); career.offers.splice(i, 1);
   poachUI = { code: null, pick: null };
-  saveCareer(); renderHQ(`${o.code}は${rv.name}へ移籍しました。違約金 ${money(o.fee)} を受け取り、${pick}（${pd.name}・OVR ${pt100(ovr(pd))}）${fromRes ? 'がリザーブからレギュラーに昇格しました' : dfee ? `が契約金 ${money(dfee)}で加入しました` : 'が契約金なしで加入しました'}（${pd.con.yrs}年契約・年俸 ${money(pr(pd.con.sal))}/戦）。`);
+  saveCareer(); renderHQ();
 }
 function refusePoach(i){
   const o = (career.offers || [])[i]; if(!o) return;
@@ -27601,7 +27688,7 @@ function aiContracts(rep){
   try{ aiResOffseason(rep); }catch(e){ quiet(e, true); }            // 2026-12：上位チームのリザーブ
 }
 // 申し出がまだ有効か（レギュラーへの申し出は、まだ自チームのレギュラーなら。リザーブへの申し出は、まだ自チームのリザーブなら）
-const offerValid = o => !!teamOf(o.team) && (o.res ? isRes(myTeam(), o.code) : myTeam().drivers.includes(o.code));
+const offerValid = o => !!teamOf(o.team) && !isSis(o.team) && (o.res ? isRes(myTeam(), o.code) : myTeam().drivers.includes(o.code));
 // リザーブの契約更改の要求額（1戦あたり）：リザーブの割合で、年数・チーム愛で変わる
 const resAskFor = (code, yrs) => { const d = career.drivers[code]; return r1(Math.max(0.2, d.sal*conMult(d.age, yrs)*loveAskK(d))); };   // 更新の要求額：正ドライバーと同じ（割引なし・2026-11-28）
 function renewRes(code, yrs){
@@ -27611,14 +27698,14 @@ function renewRes(code, yrs){
   if(!confirmTwice('rrenew' + code + yrs, fee)) return;
   career.money = r1(career.money - fee); d.con = { yrs, sal: ask };
   d.loveD = 0; loveAdd(d, 6 + (yrs >= 3 ? 3 : 0));
-  saveCareer(); renderHQ(`リザーブ${code}（${d.name}）と${yrs}年で契約を更改しました（年俸 ${money(pr(ask))}/戦・更改金 ${money(fee)}）。`);
+  saveCareer(); renderHQ();
 }
 function releaseRes(code){
   const me = myTeam(), d = career.drivers[code]; if(!d || !isRes(me, code)) return;
   if(!confirmTwice('rrel' + code)) return;
   delete d.con; d.leave = false; d.love = null; me.reserves = me.reserves.filter(r => r.code !== code); career.fa.push(code);
   if(career.sub && career.sub.code === code) career.sub = null;
-  saveCareer(); renderHQ(`リザーブ${code}（${d.name}）との契約を終え、移籍市場に出しました。`);
+  saveCareer(); renderHQ();
 }
 // リザーブの引き抜きを受ける：違約金を受け取り、そのリザーブはライバルのレギュラーになる（ライバルのいちばん総合の低いドライバーが移籍市場へ）
 function acceptResPoach(i){
@@ -27632,7 +27719,7 @@ function acceptResPoach(i){
   d.con = { yrs: 2, sal: d.sal }; d.rival = false; d.love = null;
   if(career.train) delete career.train[o.code];
   career.money = r1(career.money + o.fee); career.offers.splice(i, 1);
-  saveCareer(); renderHQ(`リザーブ${o.code}は${rv.name}のレギュラーとして移籍しました。違約金 ${money(o.fee)} を受け取りました。`);
+  saveCareer(); renderHQ();
 }
 // シーズンの終わりの契約処理：年数を1つ進め、AIは自動で更改し、自チームは更改の交渉とライバルの申し出を用意する
 function contractOffseason(rep){
@@ -27656,7 +27743,7 @@ function contractOffseason(rep){
     if(appeal(d) >= 7 && Math.random() < 0.6*clamp(1.2 - L/100, 0.2, 1.2)){ d.rival = true; rep.con.rival.push(c); } } });
   const cand = me.drivers.map(c => career.drivers[c]).filter(d => d.con.yrs > 0).sort((a, b) => appeal(b) - appeal(a))[0];
   if(cand && Math.random() < clamp((appeal(cand) - 6.5)*0.3, 0, 0.85)*clamp(1.3 - loveOf(cand)/100, 0.3, 1.3)){   // チーム愛が高いと、話が来にくい
-    const rivals = career.teams.filter(t => t.id !== career.team && Math.min(...t.drivers.map(c => ovr(career.drivers[c]))) < ovr(cand));
+    const rivals = career.teams.filter(t => t.id !== career.team && !isSis(t.id) && Math.min(...t.drivers.map(c => ovr(career.drivers[c]))) < ovr(cand));   // 姉妹チームからは来ない（2027-01-02）
     if(rivals.length){
       const rv = rivals[Math.floor(Math.random()*rivals.length)];
       const o = { code: cand.code, team: rv.id, fee: r1(cand.sal*(3 + cand.con.yrs)*(1 + Math.max(0, loveOf(cand) - 50)/100)) };   // 残りたい選手ほど違約金が上がる
@@ -27673,7 +27760,7 @@ function contractOffseason(rep){
   // リザーブの引き抜き：ライバルが、自チームのリザーブをレギュラーとして迎えたいと申し出ることがある（契約が残っている選手だけ）
   const rc = resList(me).map(c => career.drivers[c]).filter(d => d && d.con && d.con.yrs > 0 && !d.retired).sort((a, b) => appeal(b) - appeal(a))[0];
   if(rc && Math.random() < clamp((appeal(rc) - 5.8)*0.35, 0, 0.7)*clamp(1.3 - loveOf(rc)/100, 0.3, 1.3)){
-    const rivals = career.teams.filter(t => t.id !== career.team && Math.min(...t.drivers.map(c => ovr(career.drivers[c]))) < ovr(rc));
+    const rivals = career.teams.filter(t => t.id !== career.team && !isSis(t.id) && Math.min(...t.drivers.map(c => ovr(career.drivers[c]))) < ovr(rc));   // 姉妹チームからは来ない（2027-01-02）
     if(rivals.length){
       const rv = rivals[Math.floor(Math.random()*rivals.length)];
       const o = { code: rc.code, team: rv.id, res: true, fee: r1(rc.sal*(1.5 + rc.con.yrs)*(1 + Math.max(0, loveOf(rc) - 50)/100)) };
@@ -28036,11 +28123,11 @@ function puQuitBlock(){
 }
 function puQuit(){
   const P = career.pu; if(!P) return;
-  if(P.quitNext){ if(!confirmTwice('puquitx')) return; P.quitNext = false; career.money = r1(career.money - PU_QUIT_REFUND); saveCareer(); renderHQ(`ワークスからの撤退を取り消しました（受け取った ${money(PU_QUIT_REFUND)} を戻しました）。`); return; }
+  if(P.quitNext){ if(!confirmTwice('puquitx')) return; P.quitNext = false; career.money = r1(career.money - PU_QUIT_REFUND); saveCareer(); renderHQ(); return; }
   if(puQuitBlock()) return;
   if(!confirmTwice('puquit')) return;
   P.quitNext = true; career.money = r1(career.money + PU_QUIT_REFUND);
-  saveCareer(); renderHQ(`ワークスからの撤退を決めました。今季の終わりまではワークスのままで、来季からはカスタマーとしてPUを買います（工場の設備の売却で +${money(PU_QUIT_REFUND)}）。`);
+  saveCareer(); renderHQ();
 }
 // 自チームの供給元の候補：強いメーカーほど、前年の順位が良くないと供給してくれない。枠がいっぱいのメーカーも断る
 function puOffers(){
@@ -28057,14 +28144,14 @@ function puOffers(){
 function puChoose(mid){
   const P = career.pu, o = puOffers().find(x => x.m.id === mid); if(!o || o.why) return;
   P.sup[career.team] = mid; P.fee[career.team] = o.fee; P.choose = null; syncPU();
-  saveCareer(); renderHQ(`来季のPUは${o.m.name}製に決まりました（供給料 ${money(pr(o.fee))}/戦）。`);
+  saveCareer(); renderHQ();
 }
 function puStartSelf(){
   const P = career.pu, me = myTeam();
   if(puWorks(me) || P.selfNext || career.money < PU_SELF_COST) return;
   if(!confirmTwice('puself', PU_SELF_COST)) return;
   career.money = r1(career.money - PU_SELF_COST); P.selfNext = true;
-  saveCareer(); renderHQ(`自社PUの開発を始めました。来季からワークスになります。`);
+  saveCareer(); renderHQ();
 }
 if(career){ career.teams.forEach(resFix); career.teams.forEach(t => { if(t.id === 'nor' && t.pal === 6) t.pal = 18; }); ensurePU(); }   // ノルド・アークは白→シルバー（スカーレットと見分けにくかったため）
 /* ---------- リザーブドライバーと負傷 ----------
@@ -28137,7 +28224,7 @@ function subSheetOpen(){
       career.subPick = Object.assign({}, career.subPick || {}, subDraft);
       slots.filter(x => x.sis).forEach(x => { if(career.sisSub && career.sisSub.for === x.code) career.sisSub = null; });
       const txt = slots.map(x => `${x.code}の代わりに${subDraft[x.code]}`).join('、');
-      close(); saveCareer(); hqToast('ok', '代役を決めました', `${txt}が走ります。`); renderHQ(`代役を決めました：${txt}が走ります。`); };
+      close(); saveCareer(); renderHQ(); };
   };
   const close = () => { subDraft = null; m.remove(); };
   m.onclick = ev => { if(ev.target === m) close(); };
@@ -28196,7 +28283,7 @@ function signReserve(code, outCode){
   t.reserves.push({ code, role, since: career.season*100 + career.round }); career.fa = career.fa.filter(c => c !== code); loveJoin(d, 40);
   d.con = { yrs: signYrs, sal: csal }; bidDone(d); d.rival = false;
   career.money = r1(career.money - fee);
-  saveCareer(); renderHQ(`${code}（${d.name}）とリザーブ契約を結びました（年俸 ${money(pr(csal))}/戦・契約金 ${money(fee)}）。`);
+  saveCareer(); renderHQ();
 }
 // リザーブ×の要求への返事（ok：のむ／ng：断る。断ると3戦はやる気が下がり、シミュレーター作業の効果が半分）
 function answerResDemand(ok){
@@ -28204,9 +28291,9 @@ function answerResDemand(ok){
   career.resDemand = null;
   if(!isRes(t, q.code)){ saveCareer(); renderHQ(); return; }
   if(ok){
-    if(q.kind === 'renew'){ const d = career.drivers[q.code]; if(d.con) d.con.yrs = Math.min(d.con.yrs, 1); saveCareer(); renderHQ(`${q.code}は今季限りでチームを離れます（契約は更新しません）。`); return; }
+    if(q.kind === 'renew'){ const d = career.drivers[q.code]; if(d.con) d.con.yrs = Math.min(d.con.yrs, 1); saveCareer(); renderHQ(); return; }
     const c = q.code; delete career.drivers[c].con; career.fa.push(c); t.reserves = t.reserves.filter(r => r.code !== c); if(career.sub && career.sub.res === c) career.sub = null;
-    saveCareer(); renderHQ(q.kind === 'move' ? `${c}の移籍を認め、移籍市場に出しました。` : `${c}との契約を解除しました。`); return;
+    saveCareer(); renderHQ(); return;
   }
   career.resSulk = { code: q.code, until: career.season*100 + career.round + 3 };
   saveCareer(); renderHQ(`${q.code}の要求を断りました。しばらくやる気が下がり、シミュレーター作業の効果が半分になります。`);
@@ -28216,12 +28303,12 @@ function releaseReserve(c){
   if(!confirmTwice('relres' + c)) return;
   if(retireAsked(c)){                                                  // 引退を申し出ていたリザーブは、放出ではなく引退（2026-11-24）
     t.reserves = t.reserves.filter(r => r.code !== c); retireOut(c); career.retireAsk = career.retireAsk.filter(a => a.code !== c);
-    saveCareer(); renderHQ(`リザーブの${c}（${career.drivers[c].name}）が引退しました。おつかれさまでした。`); return;
+    saveCareer(); renderHQ(); return;
   }
   delete career.drivers[c].con; career.fa.push(c); t.reserves = t.reserves.filter(r => r.code !== c); if(career.sub && career.sub.res === c) career.sub = null;
-  saveCareer(); renderHQ(`リザーブの${c}を放出しました。`);
+  saveCareer(); renderHQ();
 }
-const canPromote = (t, c) => { const e = resEntry(t, c); return !!e && (e.since == null || Math.floor(e.since/100) !== career.season || career.round - e.since % 100 >= 2); };   // 加入から2戦（シーズンをまたいだら可）
+const canPromote = (t, c) => !!resEntry(t, c);   // 2027-01-02：加入から2戦待つ決まりはなくした（すぐ昇格・すぐ戻せる）
 function promoteReserve(slot, r){
   const t = myTeam(); if(!r || !canPromote(t, r)) return;
   if(!confirmTwice('promo' + r + slot)) return;
@@ -28233,7 +28320,7 @@ function promoteReserve(slot, r){
   if(career.train) delete career.train[out];
   if(retireAsked(out)){                                                // 引退を申し出ていた選手：入れ替わりで引退する（移籍市場には出ない・2026-11-24）
     retireOut(out); career.retireAsk = career.retireAsk.filter(a => a.code !== out);
-    saveCareer(); renderHQ(`${r}をレギュラーに昇格しました（チーム愛 +10）。引退を申し出ていた${out}（${o.name}）は、これで引退しました。おつかれさまでした。`);
+    saveCareer(); renderHQ();
     return;
   }
   // 外れたレギュラーは、昇格したリザーブと入れ替わりでリザーブへ（同じ役割・契約はそのまま・降格にがっかり）。
@@ -28241,7 +28328,7 @@ function promoteReserve(slot, r){
     t.reserves.push({ code: out, role, since: career.season*100 + career.round });
     if(!o.con) o.con = { yrs: 1, sal: o.sal };
     const dl = demoteLove(o); o.rival = false; loveAdd(o, -dl);
-    saveCareer(); renderHQ(`${r}をレギュラーに昇格しました（チーム愛 +10）。${out}は入れ替わりでリザーブに回りました。契約はそのままで、チーム愛 −${dl}。`);
+    saveCareer(); renderHQ();
   }
 }
 /* ---------- ラインアップ表と移動のシート（2026-12） ----------
@@ -28257,14 +28344,16 @@ function luWhere(code){
   return '';
 }
 const luBusy = () => { try{ return sisBusy() || !!(careerRace && careerRace.round === career.round && !careerRace.done && race.state !== 'idle'); }catch(e){ return false; } };
-const resWait = (t, c) => { const e = resEntry(t, c); if(!e || e.since == null || Math.floor(e.since/100) !== career.season) return 0; return Math.max(0, 2 - (career.round - e.since % 100)); };
 // 選手ごとの小さな印（チップの下に出す）
-function luTags(code){
+let luCalm = false;   // オフシーズンの体制の画面：用件は上の「決めること」に出すので、表の赤い札は出さない（2027-01-02）
+const LU_CALM = /引退の申し出|獲得の申し出|引き抜きの申し出|更新を拒否|契約満了/;
+function luTags(code){ const T = luTags0(code); return luCalm ? T.filter(t => !LU_CALM.test(t[1])) : T; }
+function luTags0(code){
   const me = myTeam(), d = career.drivers[code], T = [];
   if(!d) return T;
   if(d.inj) T.push(['bad', `${d.injWhy === 'sick' ? '体調不良' : '負傷'} あと${d.inj}戦`]);
   const w = luWhere(code);
-  if(w === 'res'){ const n = resWait(me, code); if(n) T.push(['', `昇格まで${n}戦`]);
+  if(w === 'res'){
     const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.res === code ? career.sub : null; if(sb) T.push(['go', `次戦 ${sb.for}の代わり`]); }
   if(w === 'm0' || w === 'm1'){ const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.for === code ? career.sub : null; if(sb) T.push(['', `次戦は${sb.res}が代走`]); }
   if(isLoan(code)) T.push(['', '送り込み中']);
@@ -28292,16 +28381,18 @@ function luDsChip(){
   const tags = [];
   if(dsOfferValid()) tags.push(['bad', '引き抜きの申し出']);
   if(d.con){ if(d.con.yrs <= 0) tags.push(['bad', '契約満了']); else if(d.con.yrs <= 1) tags.push(['', '契約 残り1年']); }
+  if(luCalm) for(let i = tags.length - 1; i >= 0; i--) if(LU_CALM.test(tags[i][1])) tags.splice(i, 1);
   return `<button type="button" class="luChip luDs${tags.some(t => t[0] === 'bad') ? ' need' : ''}" data-luds="1" aria-label="設計責任者 ${esc(d.name)}"><span class="luSeat">設計責任者</span>
     <span class="luFace">${dsFace(d, 34, teamSuit(me))}</span><span class="luTx"><b class="luDsN">${esc(nm)}</b><span class="luOv">${gradeTag(d.lv, true)}</span></span>
     <i class="luTag dsT t-${d.type}">${esc(T.n)}</i>${tags.map(([c, t]) => `<i class="luTag ${c}">${esc(t)}</i>`).join('')}</button>`;
 }
-function luBoardHtml(busy){
+function luBoardHtml(busy, flow){ luCalm = !!flow; try{ return luBoardHtml0(busy, flow); }finally{ luCalm = false; } }
+function luBoardHtml0(busy, flow){
   const me = myTeam(), S = sisTeam(), R = (resFix(me), resList(me)), A = acadList(), aN = acadSlots(myFac('acad')), aC = acadCands().length;   // aN：アカデミーの枠（開設前は0）
   const row = (lab, chips, extra = '') => `<div class="luRow"><div class="luLab">${lab}</div><div class="luChips">${chips}</div>${extra}</div>`;
   const resChips = [0, 1].map(i => R[i] ? luChip(R[i], `リザーブ${i + 1}`) : `<button type="button" class="luChip empty add" data-luadd="1" ${busy ? 'disabled' : ''}><span class="luSeat">リザーブ${i + 1}</span><span class="muted">＋ 加える</span></button>`).join('');
   return `<div class="sec luBoard"><h2>ラインアップ</h2>
-    ${busy ? '<p class="note" style="margin:0 0 6px">レースの途中は動かせません（見るだけ）。</p>' : ''}
+    ${flow ? '<p class="ofLuP">顔を押すと、入れ替えや戦績を見られます。</p>' : ''}${busy ? '<p class="note" style="margin:0 0 6px">レースの途中は動かせません（見るだけ）。</p>' : ''}
     ${row(`${teamLogo(me, 16)}自チーム`, me.drivers.map((c, i) => luChip(c, i ? 'セカンド' : 'ファースト')).join(''))}
     ${row('設計責任者', luDsChip())}
     ${row('リザーブ', resChips)}
@@ -28325,9 +28416,9 @@ function luActs(code){
         if(career.money < minFee) L.push({ g: '契約を更改する', t: '更改金なしで1年だけ', mv: [], cost: [`年俸 ${money(pr(r1(askFor(code, 1)*1.25)))}/戦（高め）`], why: B(''), run: two(() => renew(code, 1, true)) }); }
     }
     if(!asked) L.push({ g: d.con && d.con.yrs <= 0 ? '更改しない（後任を選ぶ）' : '移籍市場から', t: d.con && d.con.yrs <= 0 ? `後任を移籍市場から選ぶ${d.leave ? '（更新を拒否）' : ''}` : '移籍市場の選手と入れ替える', mv: [], cost: [`${code}は放出するか、リザーブへ下げます`], why: B(''), pick: { kind: 'm', slot, out: code } });
-    L.push({ p: mate, h: '役割を入れ替える', g: '自チームの中で', t: `${mate}と${slot ? 'ファースト' : 'セカンド'}を入れ替える`, mv: [[code, seatOf(code), slot ? 'ファースト' : 'セカンド'], [mate, seatOf(mate), slot ? 'セカンド' : 'ファースト']], cost: [], why: B(''), run: () => { me.drivers.reverse(); saveCareer(); renderHQ(`${code}を${slot ? 'ファースト' : 'セカンド'}にしました。`); } });
-    R.forEach(r => { const n = resWait(me, r);
-      L.push({ p: r, h: 'これからずっと', g: 'リザーブと', t: `リザーブの${r}を正ドライバーにする`, mv: [[r, 'リザーブ', LU_SEAT[w]], [code, LU_SEAT[w], 'リザーブ']], cost: [`${code}のチーム愛 −${demoteLove(d)}（降格）`, `${r}のチーム愛 +10`, '契約金なし'], why: B(n ? `${r}は加入から2戦たつと昇格できます（あと${n}戦）` : ''), run: two(() => promoteReserve(slot, r)) });
+    L.push({ p: mate, h: '役割を入れ替える', g: '自チームの中で', t: `${mate}と${slot ? 'ファースト' : 'セカンド'}を入れ替える`, mv: [[code, seatOf(code), slot ? 'ファースト' : 'セカンド'], [mate, seatOf(mate), slot ? 'セカンド' : 'ファースト']], cost: [], why: B(''), run: () => { me.drivers.reverse(); saveCareer(); renderHQ(); } });
+    R.forEach(r => {
+      L.push({ p: r, h: 'これからずっと', g: 'リザーブと', t: `リザーブの${r}を正ドライバーにする`, mv: [[r, 'リザーブ', LU_SEAT[w]], [code, LU_SEAT[w], 'リザーブ']], cost: [`${code}のチーム愛 −${demoteLove(d)}（降格）`, `${r}のチーム愛 +10`, '契約金なし'], why: B(''), run: two(() => promoteReserve(slot, r)) });
       const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.for === code && career.sub.res === r;
       L.push({ p: r, h: sb ? '代走を取り消す' : '次戦だけ', sub: sb ? 2 : 1, g: 'リザーブと', t: sb ? `次戦の${r}の代走を取り消す` : `次戦だけ${r}を代わりに走らせる`, mv: sb ? [] : [[r, 'リザーブ', `次戦だけ${LU_SEAT[w]}`]], cost: sb ? [] : ['次のレースが終わると元に戻ります'], why: B(!sb && isInj(r) ? `${r}は負傷中です` : ''), run: () => setSub(sb ? '' : code, r) }); });
     if(S) S.drivers.forEach((c, j) => { L.push({ p: c, h: '入れ替える', g: '姉妹チームと', t: `姉妹チームの${c}と入れ替える`, mv: [[c, '姉妹チーム', LU_SEAT[w]], [code, LU_SEAT[w], '姉妹チーム']], cost: [`${code}の契約はそのまま（走っている間の年俸は姉妹チームが払う）`], why: B(sisSwapBlock(code)), run: two(() => sisSwap(code, j)) }); });
@@ -28336,18 +28427,18 @@ function luActs(code){
     if(d.con && d.con.yrs <= 0){
       if(!d.leave) [1, 2, 3].forEach(y => { const a = resAskFor(code, y), fee = r1(a*RENEW_K);
         L.push({ g: '契約を更改する', t: `${y}年で更改`, mv: [], cost: [`年俸 ${money(pr(a))}/戦`, `更改金 ${money(fee)}`], why: B(career.money < fee ? `資金が足りません（更改金 ${money(fee)}）` : ''), run: two(() => renewRes(code, y)) }); });
-      L.push({ g: '更改しない', t: `更改せずに放出${d.leave ? '（更新を拒否）' : ''}`, mv: [[code, 'リザーブ', '移籍市場']], cost: [], why: B(''), danger: true, run: two(() => releaseRes(code)) });
     }
     L.push({ g: '移籍市場から', t: '移籍市場の選手と入れ替える', mv: [], cost: [`${code}は放出します`], why: B(''), pick: { kind: 'r', out: code } });
-    me.drivers.forEach((m, slot) => { const n = resWait(me, code);
-      L.push({ p: m, h: 'これからずっと', g: '自チームの正ドライバーに', t: `${m}と入れ替えて正ドライバーにする`, mv: [[code, 'リザーブ', slot ? 'セカンド' : 'ファースト'], [m, slot ? 'セカンド' : 'ファースト', 'リザーブ']], cost: [`${m}のチーム愛 −${demoteLove(career.drivers[m])}（降格）`, `${code}のチーム愛 +10`, '契約金なし'], why: B(n ? `加入から2戦たつと昇格できます（あと${n}戦）` : ''), run: two(() => promoteReserve(slot, code)) }); });
+    me.drivers.forEach((m, slot) => {
+      L.push({ p: m, h: 'これからずっと', g: '自チームの正ドライバーに', t: `${m}と入れ替えて正ドライバーにする`, mv: [[code, 'リザーブ', slot ? 'セカンド' : 'ファースト'], [m, slot ? 'セカンド' : 'ファースト', 'リザーブ']], cost: [`${m}のチーム愛 −${demoteLove(career.drivers[m])}（降格）`, `${code}のチーム愛 +10`, '契約金なし'], why: B(''), run: two(() => promoteReserve(slot, code)) }); });
     me.drivers.forEach(m => { const sb = career.sub && career.sub.season === career.season && career.sub.round === career.round && career.sub.for === m && career.sub.res === code;
       L.push({ p: m, h: sb ? '代走を取り消す' : '次戦だけ', sub: sb ? 2 : 1, g: '次戦だけ', t: sb ? `次戦の${m}の代走を取り消す` : `次戦だけ${m}の代わりに走る`, mv: sb ? [] : [[code, 'リザーブ', `次戦だけ${seatOf(m)}`]], cost: sb ? [] : ['次のレースが終わると元に戻ります'], why: B(!sb && d.inj ? '負傷中です' : ''), run: () => setSub(sb ? '' : m, code) }); });
     if(S) S.drivers.forEach((c, j) => {
       L.push({ p: c, h: '入れ替える', g: '姉妹チームと', t: `姉妹チームの${c}と入れ替える`, mv: [[code, 'リザーブ', '姉妹チーム'], [c, '姉妹チーム', 'リザーブ']], cost: [], why: B(sisSwapResBlock(code, c)), run: two(() => sisSwapRes(code, j)) }); });
     if(S) S.drivers.forEach((c, j) => {
       L.push({ p: c, h: `${code}を送る`, bt: `${code}を姉妹チームへ送る`, g: '姉妹チームへ送る', t: `姉妹チームへ送る（${c}は移籍市場へ）`, mv: [[code, 'リザーブ', '姉妹チーム'], [c, '姉妹チーム', '移籍市場']], cost: [`${c}は姉妹チームを離れます`, `${code}の契約はそのまま（走っている間の年俸は姉妹チームが払う）`], why: B(isLoan(c) ? `${c}は送り込んだ選手です（先に自チームに戻してください）` : ''), run: two(() => sisSend(code, j)) }); });
-    L.push({ g: '契約', t: '放出する', mv: [[code, 'リザーブ', retireAsked(code) ? '引退' : '移籍市場']], cost: ['契約を終えます'], why: B(''), danger: true, run: two(() => releaseReserve(code)) });
+    { const out = d.con && d.con.yrs <= 0, ret = retireAsked(code);   // 放出のボタンは1つだけ（2027-01-02：契約満了のときに2つ出ていた）。契約満了のときは、更新の拒否・チーム愛も消す releaseRes を使う
+      L.push({ g: '契約', t: out && !d.leave && !ret ? '更改せずに放出する' : '放出する', mv: [[code, 'リザーブ', ret ? '引退' : '移籍市場']], cost: out ? [] : ['契約を終えます'], why: B(''), danger: true, run: two(() => out && !ret ? releaseRes(code) : releaseReserve(code)) }); }
   }
   if(w[0] === 's' && S){
     const j = +w[1];
@@ -28361,6 +28452,15 @@ function luActs(code){
   }
   if(w === 'acad'){
     const sal = r1(Math.max(0.2, d.sal*ACAD_SAL_K));
+    me.drivers.forEach((m, slot) => {                                // 正ドライバーへ（2027-01-02）
+      const seat = slot ? 'セカンド' : 'ファースト', mine = `${code}：2年契約・年俸 ${money(pr(d.sal))}/戦・契約金なし`, bt = `${code}を正ドライバーにする`, base = { p: m, g: '正ドライバーへ', bt, t: `${m}と代えて正ドライバーにする` };
+      if(retireAsked(m)){ L.push({ ...base, h: '引退', mv: [[code, 'アカデミー', seat], [m, seat, '引退']], cost: [mine, `${m}は引退します`], why: B(''), run: () => acadToSeat(code, slot, 'fa') }); return; }
+      const dl = `${m}は契約・年俸そのまま・チーム愛 −${demoteLove(career.drivers[m])}（降格）`, up = `${code}のチーム愛 +10`;
+      if(R.length < MAX_RES) L.push({ ...base, h: 'リザーブへ', mv: [[code, 'アカデミー', seat], [m, seat, 'リザーブ']], cost: [mine, up, dl], why: B(''), run: () => acadToSeat(code, slot, 'res') });
+      else R.forEach(r => { const ret = retireAsked(r), dem = career.resDemand && career.resDemand.code === r;
+        L.push({ ...base, h: 'リザーブへ', h2: `${r}は${ret ? '引退' : '放出'}`, mv: [[code, 'アカデミー', seat], [m, seat, 'リザーブ'], [r, 'リザーブ', ret ? '引退' : '移籍市場']], cost: [mine, up, dl, `リザーブの${r}は${ret ? '引退します' : '契約を終えて移籍市場へ'}`], why: B(dem ? `${r}の要求に先に返事をしてください` : ''), run: () => acadToSeat(code, slot, 'res', r) }); });
+      L.push({ ...base, h: '放出する', mv: [[code, 'アカデミー', seat], [m, seat, '移籍市場']], cost: [mine, up, `${m}は契約を終えて移籍市場へ`], why: B(''), run: () => acadToSeat(code, slot, 'fa') });
+    });
     if(R.length < MAX_RES) L.push({ g: 'リザーブへ', t: 'リザーブに昇格させる', mv: [[code, 'アカデミー', 'リザーブ']], cost: [`2年契約・年俸 ${money(pr(sal))}/戦`], why: B(''), run: two(() => acadPromote(code)) });
     else R.forEach(r => {   // リザーブが埋まっているとき：1人を放出して、その枠に昇格（2026-12：近道）
       const dem = career.resDemand && career.resDemand.code === r;
@@ -28401,16 +28501,18 @@ function luSheetHtml(code){
     return `<button type="button" class="lsT${on ? ' on' : ''}${ok ? '' : ' off'}" data-lup="${esc(c)}" aria-pressed="${on}" ${ok ? '' : 'aria-disabled="true"'} aria-label="${esc(q.name)}"><span class="lsF">${driverFace(c, suitOf(c), 38)}</span><span class="lsTx"><b>${esc(c)}<i class="lsNb lsRk">${gradeTag(ovr(q), true)}</i></b><small>${esc(LU_SEAT[luWhere(c)] || '')}</small>${isInj(c) ? '<small class="luWhy">負傷中</small>' : ''}${sub ? '<small class="lsSub">次戦の代走</small>' : ''}${ok || busy ? '' : `<small class="luWhy">${esc(X[0].a.why)}</small>`}</span></button>`; };
   const mk = pick ? `<button type="button" class="lsT${pick.a.why ? ' off' : ''}" data-lup="mk" ${pick.a.why ? 'aria-disabled="true"' : ''}><span class="lsF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="lsTx"><b>移籍市場</b><small>${d.con && d.con.yrs <= 0 ? '後任を探す' : '新しい選手を探す'}</small></span></button>` : '';
   const how = luP ? L.filter(x => x.a.p === luP) : [], pSel = sel && sel.a.p && sel.a.p === luP;
-  const pan = pSel ? `<div class="lsPan main" id="lsPan">${how.length > 1 ? `<div class="lsSeg" role="group" aria-label="替え方">${how.map(({ a, i }) => `<button type="button" class="${luSel === i ? 'on' : ''}" data-lua="${i}" aria-pressed="${luSel === i}">${esc(a.h)}</button>`).join('')}</div>` : ''}${luPanel(code, sel.a, sel.i)}</div>` : '';
+  const pan = pSel ? `<div class="lsPan main" id="lsPan">${how.length > 1 ? `${w === 'acad' ? `<div class="lsLab" style="margin:0 2px 6px">${esc(luP)}の行き先</div>` : ''}<div class="lsSeg" role="group" aria-label="${w === 'acad' ? `${esc(luP)}の行き先` : '替え方'}">${how.map(({ a, i }) => `<button type="button" class="${luSel === i ? 'on' : ''}" data-lua="${i}" aria-pressed="${luSel === i}">${esc(a.h)}${a.h2 ? `<small>${esc(a.h2)}</small>` : ''}</button>`).join('')}</div>` : ''}${luPanel(code, sel.a, sel.i)}</div>` : '';
   const rs = renew.find(x => x.i === luSel);
   const rw = renew.length ? `${lab('契約を更改する')}<div class="lsSeg" role="group" aria-label="契約年数">${renew.map(({ a, i }) => `<button type="button" class="${luSel === i ? 'on' : ''}" data-lua="${i}" aria-pressed="${luSel === i}">${esc(a.t.replace(/で更改$/, ''))}</button>`).join('')}</div>${rs ? `<div class="lsPan">${luPanel(code, { ...rs.a, bt: rs.a.t + (/更改$/.test(rs.a.t) ? 'する' : '更改する') }, rs.i)}</div>` : ''}` : '';
-  const grid = ppl.length || pick ? `${lab(w === 'acad' ? '入れ替える相手を選ぶ' : renew.length ? '更改せずに替えるなら、相手を選ぶ' : '相手を選ぶ')}<div class="lsG">${ppl.map(tile).join('')}${mk}</div>${pan}` : '';
+  const grid = ppl.length || pick ? `${lab(w === 'acad' ? '誰の場所に入れるか選ぶ' : renew.length ? '更改せずに替えるなら、相手を選ぶ' : '相手を選ぶ')}<div class="lsG">${ppl.map(tile).join('')}${mk}</div>${pan}` : '';
   const etcOk = etc.filter(x => !x.a.danger), etcNg = etc.filter(x => x.a.danger);
-  return `<div class="ciHead"><span class="luHf">${driverFace(code, suitOf(code), 40)}</span><div style="min-width:0;flex:1"><div class="ciT"><b>${esc(code)}を${ppl.length && w !== 'acad' ? '誰と替える？' : 'どうする？'}</b></div><small>${esc(d.name)}<br>いま${esc(LU_SEAT[w] || '')}<i class="lsNb lsRk">OVR ${gradeTag(ovr(d), true)}</i></small></div><button type="button" class="b sm ghost luProfB" data-luprof="d:${esc(code)}" aria-label="${esc(code)}の戦績を見る">戦績</button><button type="button" class="ciX" aria-label="閉じる">×</button></div>
-    <div class="ciBody luBody lsBody">${A.length ? `${busy ? '<p class="note" style="margin:0">レースの途中は動かせません（見るだけ）。</p>' : ''}${go.map(row).join('')}${rw}${w === 'acad' ? etcOk.map(row).join('') : ''}${grid}${w === 'acad' ? '' : etcOk.map(row).join('')}${etcNg.length ? `<div class="lsEtc">${etcNg.map(row).join('')}</div>` : ''}` : '<p class="muted">動かせる先がありません。</p>'}</div>`;
+  return `<div class="ciHead"><span class="luHf">${driverFace(code, suitOf(code), 40)}</span><div style="min-width:0;flex:1"><div class="ciT"><b>${luCon ? `${esc(code)}の契約をどうする？` : `${esc(code)}を${ppl.length && w !== 'acad' ? '誰と替える？' : 'どうする？'}`}</b></div><small>${esc(d.name)}<br>いま${esc(LU_SEAT[w] || '')}<i class="lsNb lsRk">OVR ${gradeTag(ovr(d), true)}</i></small></div><button type="button" class="b sm ghost luProfB" data-luprof="d:${esc(code)}" aria-label="${esc(code)}の戦績を見る">戦績</button><button type="button" class="ciX" aria-label="閉じる">×</button></div>
+    <div class="ciBody luBody lsBody">${A.length ? `${busy ? '<p class="note" style="margin:0">レースの途中は動かせません（見るだけ）。</p>' : ''}${w !== 'acad' && d.leave && d.con && d.con.yrs <= 0 ? `<p class="lsNo">${esc(code)}に契約の更新を断られました</p>` : ''}${go.map(row).join('')}${rw}${w === 'acad' ? etcOk.map(row).join('') : ''}${grid}${w === 'acad' ? '' : etcOk.map(row).join('')}${etcNg.length ? `<div class="lsEtc">${etcNg.map(row).join('')}</div>` : ''}` : '<p class="muted">動かせる先がありません。</p>'}</div>`;
 }
-function luOpen(code){
+let luCon = false;                                                  // 「決めること」から契約を決めるために開いたとき（見出しを「契約をどうする？」に）
+function luOpen(code, con){
   if(!career.drivers[code]) return;
+  luCon = con === true;
   luSel = null; luP = null;
   const old = $('#luModal'); if(old) old.remove();
   const m = document.createElement('div');
@@ -28542,7 +28644,8 @@ function luPickPaint(){
 }
 // オフシーズンの「決めること」：押すと、その選手のシート（選手でない手続きは「そのほかの手続き」へ）
 function ofOtherScroll(){ const o = $('#ofOther') || $('.poachSec'); if(o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function poCardGo(key){ const e = document.querySelector(`#hq [data-pocard="${key}"]`); if(e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); return !!e; }   // 引き抜き・引退の申し出のカードを見せる
+function poCardGo(key){ if(ofTeamOn()){ const k = key === 'ds' ? 'ds' : 'c:' + key; if(ofRows().some(x => x.key === k && !x.done && (x.ret || x.off))){ ofShKey = k; renderHQ(); return true; } }
+  const e = document.querySelector(`#hq [data-pocard="${key}"]`); if(e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); return !!e; }   // 引き抜き・引退の申し出のカードを見せる
 function ofTodoGo(i){
   const t = pendingContracts()[+i]; if(!t) return;
   const m = /([A-Z]{3})/.exec(t), c = m && m[1];
@@ -28553,7 +28656,7 @@ function ofTodoGo(i){
 function setSub(code, res){
   if(!code){ career.sub = null; saveCareer(); renderHQ(); return; }
   career.sub = { season: career.season, round: career.round, for: code, res };
-  saveCareer(); renderHQ(`次戦は${code}の代わりにリザーブの${res}が走ります。`);
+  saveCareer(); renderHQ();
 }
 // 役割を変えられるのは、契約した戦（次のレースの前まで）と、シーズンの最初（第1戦の前）だけ
 const canResRole = R => !!R && (career.round === 0 || R.since === career.season*100 + career.round);
@@ -28561,7 +28664,7 @@ function setResRole(code, role){
   const t = myTeam(), e = resEntry(t, code); if(!e || !RES_ROLES[role] || !canResRole(e)) return;
   const o = t.reserves.find(r => r !== e && r.role === role); if(o && !canResRole(o)) return;
   if(o) o.role = e.role;   // 同じ役割のリザーブとは入れ替える
-  e.role = role; saveCareer(); renderHQ(`${code}の役割を「${RES_ROLES[role].n}」にしました。`);
+  e.role = role; saveCareer(); renderHQ();
 }
 function sign(code, slot){
   if(bidOpen(code)){ bidSheet(code); return; }                    // 争奪戦の選手：先に条件を出す
@@ -28573,7 +28676,7 @@ function sign(code, slot){
   d.con = { yrs: signYrs, sal: csal }; bidDone(d); d.rival = false; delete career.drivers[out].con; career.drivers[out].rival = false; loveJoin(d); career.drivers[out].love = null;
   if(career.train) delete career.train[out];
   career.money = r1(career.money - fee);
-  saveCareer(); renderHQ(`${code}（${d.name}）と${signYrs}年契約しました（契約金 ${money(fee)}）。${out}は放出し、移籍市場に移りました。`);
+  saveCareer(); renderHQ();
 }
 /* 移籍市場の選手とレギュラー契約し、外れるドライバーはリザーブに下ろす。
    下ろされたドライバーの契約（年数・年俸）はそのまま。降格にがっかりしてチーム愛が下がる（demoteLove：強い選手ほど大きい）。
@@ -28603,7 +28706,7 @@ function signDemote(code, slot){
   if(career.train) delete career.train[out];
   if(career.sub && (career.sub.for === out || career.sub.res === out)) career.sub = null;
   career.money = r1(career.money - fee);
-  saveCareer(); renderHQ(`${code}（${d.name}）とレギュラー契約を結びました（年俸 ${money(pr(csal))}/戦・契約金 ${money(fee)}）。${out}はリザーブに回りました。契約はそのままで、チーム愛 −${dl}。`);
+  saveCareer(); renderHQ();
 }
 /* チーム本部の「人気度」の枠を押すと開く：基本スポンサー収入の内訳・スポンサー契約・人気度の仕組み・前戦の収入 */
 function openIncome(){
@@ -28767,7 +28870,7 @@ function takeChoose(adopt){
   if(rec) rec.adopt = !!adopt;
   career.takeAsk = null; saveCareer();
   $('#takeModal').classList.remove('show');
-  renderHQ(adopt ? `チーム名を「${A.brand.name}」に変えました。来季から新しいカラーで走ります。` : `チーム名とカラーは「${me.name}」のままにしました。`);
+  renderHQ();
 }
 /* ---------- タイトルスポンサー（自チームだけ・2026-11-23） ----------
    通常のスポンサー契約（4社から1社）とは別の枠。シーズンの終わりに、ときどき大企業から提案が来る（受けるか断るかだけ選ぶ）。
@@ -28888,7 +28991,7 @@ function titleChoose(accept, quiet){
   const msg = (accept ? (o.renew ? `${o.co}とのタイトルスポンサー契約を${o.years}シーズン延長しました。契約金 ${money(o.bonus)}を受け取りました。` : `${o.co}とタイトルスポンサー契約を結びました。チーム名は「${me.name}」になり、チームカラーも変わりました。契約金 ${money(o.bonus)}を受け取りました。`)
     : (o.renew ? `${o.co}との契約を終えました。チーム名とカラーは「${me.name}」に戻りました。` : `${o.co}からの提案を断りました。`));
   if(quiet) return msg;
-  saveCareer(); renderHQ(msg); return msg;
+  saveCareer(); renderHQ(); return msg;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-title]'); if(b && career && career.titleOffer) titleChoose(b.dataset.title === 'yes'); });
 // 本部の概要に出すカード（契約中の状態／提案）
@@ -29387,7 +29490,7 @@ function owsClick(e){
   if(owsS && 'owsNext' in v){
     if(!owsDirty()){ ownClose(); return; }
     const er = sisBrandErr(owsS.S, owsS.d); if(er){ owsS.err = er; owsTab = 'name'; owsRender(); return; }
-    const { d, base } = owsS, y = window.scrollY; ownClose(); sisBrandSave(d, base); hqToast('ok', '変更しました', `${sisName()}の見た目と名前を保存しました。`); window.scrollTo(0, y); return; }
+    const { d, base } = owsS, y = window.scrollY; ownClose(); sisBrandSave(d, base); window.scrollTo(0, y); return; }
   if('owsReset' in v){ if(!owsS.arm){ owsS.arm = true; owsRender(true); return; } const y = window.scrollY; ownClose(); sisBrandReset(); window.scrollTo(0, y); return; }
   if(owsS) owsS.arm = false;
   if('owsNext' in v){ const i = OWS_TABS.findIndex(t => t[0] === owsTab);
@@ -29621,7 +29724,7 @@ function renderSponsorPick(msg){
     if(career.titleOffer){ const tm = titleChoose(o.type === 'title', true); if(o.type === 'title' || (tm && !titleActive())) note = tm; }   // 選ばなかったタイトルの継続の提案は、ここで契約終了
     for(const x of offers) if(x !== o && isPaySp(x) && !x.renew){ const d = career.drivers[x.drv]; if(d){ delete d.spHold; if(pt100(ovr(d)) >= PAY_FA_MIN*10){ if(!career.fa.includes(x.drv)) career.fa.push(x.drv); } else { d.retired = true; d.lower = true; } } }   // 選ばなかった推し：総合C以上だけ移籍市場へ（それ未満はスポンサーと一緒に去る）   // 選ばなかった推しは移籍市場へ
     career.sponsor = o.type === 'title' ? titleSpObj() : o; career.sponsorOffers = []; spPickSel = -1; payPick = null;
-    saveCareer(); renderHQ(note); window.scrollTo(0, 0);
+    saveCareer(); renderHQ(); window.scrollTo(0, 0);
   };
   // 2026-12：カードを押すと、下からシートを出して「決定」で契約（ペイドライバーは席の空け方もシートの中で選ぶ）
   let m = $('#spModal');
@@ -29677,7 +29780,7 @@ function sisBuy(id){
   career.money = r1(career.money - cost);
   if(career.round > 0){                                                       // シーズンの途中：来季から
     career.sisNext = { id, season: career.season, paid: cost };
-    saveCareer(); renderHQ(`${t.name}の買収を決めました（${money(cost)}）。来季から姉妹チームとして運営します。今季のあいだは予約を取り消せます（全額返金）。`); return;
+    saveCareer(); renderHQ(); return;
   }
   const msg = sisTakeover(t, cost);
   saveCareer(); renderHQ(msg);
@@ -29686,7 +29789,7 @@ function sisCancelNext(){
   const N = career.sisNext; if(!N) return;
   if(!confirmTwice('siscancel', -N.paid)) return;
   career.money = r1(career.money + N.paid); const t = teamOf(N.id); delete career.sisNext;
-  saveCareer(); renderHQ(`${t ? t.name : 'チーム'}の買収の予約を取り消しました（+${money(N.paid)}）。`);
+  saveCareer(); renderHQ();
 }
 // シーズンの終わり：予約していた買収を実行（来季から運営）。条件が合わなくなっていたら返金。戻り値：まとめに出す文
 function sisApplyNext(){
@@ -29768,12 +29871,12 @@ function sisBrandSave(d, base){
   if(d.col !== base.col || d.col2 !== base.col2){ S.col = d.col; S.col2 = d.col2; }   // 色を変えていなければ、元の色の持ち方のまま
   S.liv = d.liv; career.sister.livSet = 1;
   if(JSON.stringify(brandOf(S)) !== JSON.stringify(prev)) teamHistPush(S, prev);   // ラインだけの変更は、名前の履歴に残さない
-  saveCareer(); renderHQ(`姉妹チーム「${S.name}」の変更を保存しました。売却すると元の「${career.sister.orig.name}」に戻ります。`);
+  saveCareer(); renderHQ();
   return true;
 }
 function sisBrandReset(){
   const S = sisTeam(); if(!S || !career.sister.orig) return;
-  const nm = career.sister.orig.name; sisRestoreBrand(S); saveCareer(); renderHQ(`姉妹チームを、元の「${nm}」に戻しました。`);
+  const nm = career.sister.orig.name; sisRestoreBrand(S); saveCareer(); renderHQ();
 }
 function sisBrandHtml(S){
   return `<div class="sisBrand"><button type="button" class="b sm ghost" data-sised="1">カラー・ライン・ロゴ・名前を変更</button>${career.sister.orig ? `<span class="muted">元の名前：${esc(career.sister.orig.name)}（売却すると戻ります）</span>` : ''}</div>`;
@@ -29805,7 +29908,7 @@ function sisSend(code, slot){
   S.drivers[slot] = code; d.loan = { since: career.season*100 + career.round }; d.rival = false;
   if(!d.con) d.con = { yrs: 1, sal: d.sal };
   delete od.con; od.rival = false; career.fa.push(out);
-  saveCareer(); renderHQ(`${code}（${d.name}）を${S.name}に送り込みました。${out}（${od.name}）は移籍市場に出ました。`);
+  saveCareer(); renderHQ();
 }
 /* ---------- 姉妹チームの人事（AIではなくプレイヤーが決める） ----------
    ・契約満了（送り込んだ選手以外）：更改（年数を選ぶ）か、放出して移籍市場から後任を選ぶ。更改金・契約金・年俸は姉妹チームが払う
@@ -29826,8 +29929,7 @@ function sisRenew(code, yrs){
   const S = sisTeam(), d = career.drivers[code]; if(!S || !d || !sisExpired().includes(code) || sisBusy()) return;
   if(!confirmTwice('sisrenew' + code + yrs)) return;
   d.con = { yrs, sal: sisAskSal(code, yrs) }; d.rival = false;
-  hqToast('ok', '更改しました', `${S.name}の${code}と${yrs}年契約（年俸 ${money(pr(d.con.sal))}/戦・姉妹チーム負担）`);
-  saveCareer(); renderHQ(`${S.name}の${code}（${d.name}）と${yrs}年契約を結びました（年俸 ${money(pr(d.con.sal))}/戦。費用は姉妹チームが払います）。`);
+  saveCareer(); renderHQ();
 }
 // 後任を入れる（契約満了で放出・引退を受け入れたとき）。old は席を空ける選手
 function sisFill(slot, pick){
@@ -29841,8 +29943,7 @@ function sisReplace(code, pick){
   const slot = S.drivers.indexOf(code);
   sisFill(slot, pick); delete d.con; d.rival = false; delete d.fromSis; career.fa.push(code);
   sisUI = { key: null, pick: null };
-  hqToast('ok', '後任が決まりました', `${S.name}：${code}が移籍市場へ、${pick}が加入しました。`);
-  saveCareer(); renderHQ(`${S.name}の${code}を放出し、${pick}（${career.drivers[pick].name}）と契約しました（費用は姉妹チームが払います）。`);
+  saveCareer(); renderHQ();
 }
 // 引退の申し出
 function sisRetHold(code){
@@ -29866,20 +29967,18 @@ function sisRetAccept(code, pick){
   d.retired = true; delete d.con; delete d.loan; delete d.fromSis; d.rival = false;
   career.sisAsk = career.sisAsk.filter(a => a.code !== code);
   sisFill(slot, pick); sisUI = { key: null, pick: null };
-  hqToast('ok', '引退を受け入れました', `${S.name}：${code}が引退し、${pick}が加入しました。`);
-  saveCareer(); renderHQ(`${S.name}の${code}（${d.name}）が引退しました。おつかれさまでした。後任に${pick}（${career.drivers[pick].name}）を迎えました（費用は姉妹チームが払います）。`);
+  saveCareer(); renderHQ();
 }
 // 獲得の申し出
 function sisOfferAnswer(code, ok){
   const S = sisTeam(), o = sisOffersV().find(x => x.code === code); if(!S || !o || sisBusy()) return;
   if(ok && !confirmTwice('sisoff' + code + 'y')) return;          // 断るのは1回で決まる（ドライバーと同じ）
   career.sisOffers = career.sisOffers.filter(x => x !== o);
-  if(!ok){ saveCareer(); renderHQ(`${teamOf(o.team).name}の申し出を断りました。${code}は${S.name}に残ります。`); return; }
+  if(!ok){ saveCareer(); renderHQ(); return; }
   const rv = teamOf(o.team), out = poachOut(o), rslot = rv.drivers.indexOf(out), slot = S.drivers.indexOf(code), d = career.drivers[code], od = career.drivers[out];
   rv.drivers[rslot] = code; S.drivers[slot] = out;
   d.con = { yrs: 2, sal: d.sal }; d.rival = false; delete d.fromSis; od.con = { yrs: 1 + Math.floor(Math.random()*2), sal: od.sal }; od.rival = false;
-  hqToast('ok', '移籍を認めました', `${code}は${rv.name}へ。代わりに${out}が${S.name}に加入しました。`);
-  saveCareer(); renderHQ(`${code}（${d.name}）は${rv.name}へ移籍しました。代わりに${out}（${od.name}）が${S.name}に加入しました（違約金 ${money(o.fee)} は姉妹チームが受け取りました）。`);
+  saveCareer(); renderHQ();
 }
 // 移籍市場の選手と、姉妹チームの席で契約（費用は姉妹チーム持ち）
 function sisSignFA(code, slot){
@@ -29890,15 +29989,14 @@ function sisSignFA(code, slot){
   S.drivers[slot] = code; career.fa = career.fa.filter(c => c !== code); d.con = { yrs: signYrs, sal: r1(Math.max(0.2, d.sal*conMult(d.age, signYrs))) }; d.rival = false;
   delete od.con; od.rival = false; delete od.fromSis; career.fa.push(out);
   career.sisAsk = (career.sisAsk || []).filter(a => a.code !== out); career.sisOffers = (career.sisOffers || []).filter(o => o.code !== out);
-  hqToast('ok', '姉妹チームと契約', `${code}が${S.name}に加入し、${out}は移籍市場へ移りました（費用は姉妹チーム持ち）。`);
-  saveCareer(); renderHQ(`${code}（${d.name}）が${S.name}に加入しました（${signYrs}年・年俸 ${money(pr(d.con.sal))}/戦。費用は姉妹チームが払います）。${out}は移籍市場に移りました。`);
+  saveCareer(); renderHQ();
 }
 // 負傷の代役：res＝自チームのリザーブ（null なら移籍市場から自動）
 const sisSubNow = () => { const s = career.sisSub; return s && s.season === career.season && s.round === career.round ? s : null; };
 function sisSetSub(forCode, res){
   if(sisBusy()) return;
   career.sisSub = res ? { season: career.season, round: career.round, for: forCode, res } : null;
-  saveCareer(); renderHQ(res ? `次戦は、姉妹チームの${forCode}の代わりに、自チームのリザーブ${res}が走ります。` : `次戦の${forCode}の代役は、移籍市場の選手（自動）にします。`);
+  saveCareer(); renderHQ();
 }
 function sisInjHtml(code){
   const d = career.drivers[code]; if(!d || !(d.inj > 0)) return '';
@@ -29953,8 +30051,7 @@ function sisSwap(myCode, slot){
   if(!back) loveJoin(o);
   if(career.train){ delete career.train[myCode]; delete career.train[sisCode]; }
   if(career.sub && (career.sub.for === myCode || career.sub.res === myCode || career.sub.for === sisCode)) career.sub = null;
-  hqToast('ok', '入れ替えました', `${sisCode}が自チームの${mySlot ? 'セカンド' : 'ファースト'}に、${myCode}が${S.name}に移りました。`);
-  saveCareer(); renderHQ(`${myCode}（${d.name}）と${sisCode}（${o.name}）を入れ替えました。${sisCode}は自チームの${mySlot ? 'セカンド' : 'ファースト'}、${myCode}は${S.name}で走ります（${myCode}の契約はそのまま、走っている間の年俸は${S.name}が払います）。`);
+  saveCareer(); renderHQ();
 }
 /* リザーブと姉妹チームのドライバーを入れ替える：リザーブは姉妹チームへ（送り込んだ選手）、姉妹チームの選手はリザーブへ（同じ役割を引き継ぐ） */
 function sisSwapResBlock(resCode, sisCode){
@@ -29980,8 +30077,7 @@ function sisSwapRes(resCode, slot){
   if(!back) loveJoin(o, 40);
   if(career.sub && (career.sub.res === resCode || career.sub.for === sisCode)) career.sub = null;
   if(career.train) delete career.train[sisCode];
-  hqToast('ok', '入れ替えました', `${sisCode}がリザーブに、${resCode}が${S.name}に移りました。`);
-  saveCareer(); renderHQ(`リザーブの${resCode}（${r.name}）と${sisCode}（${o.name}）を入れ替えました。${sisCode}はリザーブ、${resCode}は${S.name}で走ります。`);
+  saveCareer(); renderHQ();
 }
 function sisRecall(code){
   const S = sisTeam(), me = myTeam(); if(!S || !isLoan(code)) return;
@@ -30033,7 +30129,7 @@ function sisSetTech(lv){
   lv = clamp(lv | 0, 0, 3);
   if(sisLocked() && lv > 1){ renderHQ('今季は技術規則の調査の処分で、技術提携はレベル1までです。'); return; }
   career.sister.tech = lv; saveCareer();
-  renderHQ(`技術提携を「${SIS_TECH[lv].n}」にしました。${lv ? `次のレースの開始時から反映され、毎戦 ${money(pr(SIS_TECH[lv].cost))} かかります。` : ''}`);
+  renderHQ();
 }
 function sisCard(me){
   const S = sisTeam(), ico = '<span class="facIco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5l6 2.2v5.3c0 4.2-2.5 7-6 8.5-3.5-1.5-6-4.3-6-8.5V5.7zM17.5 6.5l3.5 1.3v4.2c0 4-2.2 6.7-5.5 8.2"/></svg></span>';
@@ -30620,7 +30716,7 @@ function openLivery(){
     m.querySelector('.livGo').onclick = () => {
       me.liv = D.liv === 'std' ? undefined : D.liv;
       if(!T){ me.col = D.col; me.col2 = D.col2; }
-      close(); saveCareer(); hqToast('ok', 'マシンのカラーを変えました', '次のレースから、この見た目で走ります。'); renderHQ();
+      close(); saveCareer(); renderHQ();
     };
     requestAnimationFrame(draw);
     try{ popFit(m); }catch(e){ quiet(e); }
@@ -31104,7 +31200,7 @@ function luDsActs(){
   if(!d) return L;
   if(dsOfferValid()){ const o = career.dsOffer, rv = teamOf(o.team);
     L.push({ g: 'まず決めること', t: `${rv ? rv.name : 'ライバル'}の獲得の申し出を受ける（後任を選ぶ）`, mv: [[nm, '設計責任者', rv ? rv.name : 'ライバル']], cost: [`違約金 +${money(o.fee)} を受け取ります`, '後任は移籍市場（＋相手が放出する設計者）から契約金なしで選びます'], why: B(''), go: true,
-      run: () => { dsOffUI = { open: true, pick: null }; renderHQ(); setTimeout(() => { const e = document.querySelector('[data-dsoffopen],[data-dsoffpick],[data-dsoffacc]'); const blk = e && e.closest('.poCard'); (blk || $('#ofOther') || document.body).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); } });
+      run: () => { dsOffUI = { open: true, pick: null }; if(ofTeamOn()){ poCardGo('ds'); return; } renderHQ(); setTimeout(() => { const e = document.querySelector('[data-dsoffopen],[data-dsoffpick],[data-dsoffacc]'); const blk = e && e.closest('.poCard'); (blk || $('#ofOther') || document.body).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); } });
     L.push({ g: 'まず決めること', t: '申し出を断る', mv: [], cost: [`${nm}は契約どおりチームに残ります`], why: B(''), run: () => dsOfferRefuse() }); }
   if(d.con && d.con.yrs <= 0){
     [1, 2, 3].forEach(y => { const a = r1(dsAsk(d, y)*1.05), fee = r1(a*RENEW_K);
@@ -31123,28 +31219,21 @@ function luDsOpen(){
   if(!d){ goMkt(); return; }
   luDsSel = null;
   const old = $('#luModal'); if(old) old.remove();
-  const m = document.createElement('div'); m.className = 'modal show ciModal'; m.id = 'luModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  const m = document.createElement('div'); m.className = 'modal show ciModal lsM'; m.id = 'luModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
   setTeamColor(m, me);
   document.body.appendChild(m);
   const close = () => m.remove(), T = DS_TYPES[d.type] || DS_TYPES.bal;
-  const gcOf = a => a.danger || /^契約$|更改しない/.test(a.g) ? '#e4092a' : /まず/.test(a.g) ? '#f5c518' : /更改/.test(a.g) ? '#7b4fd6' : /移籍市場/.test(a.g) ? '#1e6fd9' : '#8a929c';
-  const seatC = t => /設計責任者/.test(t) ? '#f5c518' : /移籍市場/.test(t) ? '#1e6fd9' : '#e4092a';
-  const chip = t => `<span class="luSc" style="--sc:${seatC(t)}">${esc(t)}</span>`;
   const paint = () => {
-    const A = luDsActs(); let g0 = '';
-    const okL = A.map((a, i) => [a, i]).filter(([a]) => !a.why), ngL = A.map((a, i) => [a, i]).filter(([a]) => a.why), fold = okL.length > 0 && ngL.length > 0;
-    const rowHtml = (a, i, gTag) => { const on = luDsSel === i, self = a.mv[0];
-      const route = self && !a.why ? `<span class="luRoute">${chip(self[1])}<i>→</i>${chip(self[2])}</span>` : '';
-      return `<div class="luAct luC${a.why ? ' off' : ''}${on ? ' on' : ''}${a.danger ? ' dng' : ''}${a.pick || a.go ? ' nav' : ''}" style="--gc:${gcOf(a)}"><button type="button" class="luActB" data-ldsa="${i}" ${a.why ? 'aria-disabled="true"' : ''} aria-expanded="${on}"><span class="luAt">${gTag ? `<small class="luGT">${esc(a.g)}</small>` : ''}<b>${esc(a.t)}</b>${a.why ? `<small class="luWhy">${esc(a.why)}</small>` : (a.pick || a.go || !a.mv.length) && a.cost.length ? `<small class="muted">${esc(a.cost.join('・'))}</small>` : ''}${route}</span></button>
-        ${on && !a.why ? `<div class="luPrev">${a.mv.map(([c, f, t]) => `<div class="luMv"><b>${esc(c)}</b>${chip(f)}<span class="luAr">→</span>${chip(t)}</div>`).join('')}
-          ${a.cost.length ? `<ul class="luCost">${a.cost.map(x => `<li class="${/\+/.test(x) ? 'pos' : ''}">${esc(x)}</li>`).join('')}</ul>` : ''}<button type="button" class="b go luGo" data-ldsgo="${i}">決定</button></div>` : ''}</div>`; };
-    const list = fold ? okL : A.map((a, i) => [a, i]);
-    const items = list.map(([a, i]) => { const head = a.g !== g0 ? `<div class="luG luGc" style="--gc:${gcOf(a)}">${esc(a.g)}</div>` : ''; g0 = a.g; return head + rowHtml(a, i, false); }).join('')
-      + (fold ? `<details class="luOffD"><summary>今はできない操作（${ngL.length}）</summary>${ngL.map(([a, i]) => rowHtml(a, i, true)).join('')}</details>` : '');
-    m.innerHTML = `<div class="ciSheet"><div class="ciHead"><span class="luHf">${dsFace(d, 40, teamSuit(me))}</span><div style="min-width:0;flex:1"><small>いまの場所：設計責任者 ・ ${esc(T.n)} ・ 能力 ${gradeTag(d.lv, true)} ・ 契約 ${d.con ? (d.con.yrs > 0 ? `残り${d.con.yrs}年` : '満了') : '—'}</small><div class="ciT"><b>${esc(d.name)}</b></div></div><button type="button" class="ciX" aria-label="閉じる">×</button></div>
-      <div class="ciBody luBody">${items}</div></div>`;
+    // 2027-01-02：選手のシート（luSheetHtml）と同じ形。年数は横に並べ、赤い「契約を終える」は一番下
+    const A = luDsActs(), X = A.map((a, i) => ({ a, i })), rn = X.filter(x => /^契約を更改する/.test(x.a.g)), dn = X.filter(x => x.a.danger), ot = X.filter(x => !rn.includes(x) && !dn.includes(x)), busy = luBusy();
+    const pan = ({ a, i }, bt) => `<div class="lsPan">${a.mv.map(([c, f, t]) => `<p class="lsOne"><b>${esc(c)}</b>${esc(f)} → ${esc(t)}</p>`).join('')}${a.cost.length ? `<ul class="luCost">${a.cost.map(x => `<li class="${/\+/.test(x) ? 'pos' : ''}">${esc(x)}</li>`).join('')}</ul>` : ''}${a.why ? `<p class="luWhy lsWhy">${esc(a.why)}</p>` : `<button type="button" class="b go luGo${a.danger ? ' dng' : ''}" data-ldsgo="${i}">${esc(bt || a.t)}</button>`}</div>`;
+    const row = x => { const { a, i } = x, on = luDsSel === i; return `<div class="lsRow${a.danger ? ' dng' : ''}${a.why ? ' off' : ''}"><button type="button" data-ldsa="${i}" ${a.why ? 'aria-disabled="true"' : ''} ${a.pick || a.go ? '' : `aria-expanded="${on}"`}><span>${esc(a.t)}</span>${a.why && !busy ? `<small class="luWhy">${esc(a.why)}</small>` : (a.pick || a.go) && a.cost.length ? `<small>${esc(a.cost[0])}</small>` : ''}</button>${on ? pan(x) : ''}</div>`; };
+    const rs = rn.find(x => x.i === luDsSel);
+    const items = `${busy ? '<p class="note" style="margin:0">レースの途中は変えられません（見るだけ）。</p>' : ''}${rn.length ? `<div class="lsLab">契約を更改する</div><div class="lsSeg" role="group" aria-label="契約年数">${rn.map(({ a, i }) => `<button type="button" class="${luDsSel === i ? 'on' : ''}" data-ldsa="${i}" data-ldsw="1" aria-pressed="${luDsSel === i}">${esc(a.t.replace(/で更改$/, ''))}</button>`).join('')}</div>${rs ? pan(rs, rs.a.t + 'する') : ''}` : ''}${ot.map(row).join('')}${dn.length ? `<div class="lsEtc">${dn.map(row).join('')}</div>` : ''}`;
+    m.innerHTML = `<div class="ciSheet"><div class="ciHead"><span class="luHf">${dsFace(d, 40, teamSuit(me))}</span><div style="min-width:0;flex:1"><div class="ciT"><b>${esc(String(d.name).split('・').pop())}${rn.length ? 'の契約をどうする？' : 'をどうする？'}</b></div><small>${esc(d.name)}<br>設計責任者・${esc(T.n)}<i class="lsNb lsRk">能力 ${gradeTag(d.lv, true)}</i>・契約 ${d.con ? (d.con.yrs > 0 ? `残り${d.con.yrs}年` : '満了') : '—'}</small></div><button type="button" class="ciX" aria-label="閉じる">×</button></div>
+      <div class="ciBody luBody lsBody">${items}</div></div>`;
     m.querySelector('.ciX').onclick = close;
-    m.querySelectorAll('[data-ldsa]').forEach(b => b.onclick = () => { const i = +b.dataset.ldsa, a = luDsActs()[i]; if(!a || a.why) return;
+    m.querySelectorAll('[data-ldsa]').forEach(b => b.onclick = () => { const i = +b.dataset.ldsa, a = luDsActs()[i]; if(!a || (a.why && !b.dataset.ldsw) || luBusy()) return;
       if(a.pick){ close(); goMkt(); return; }
       if(a.go){ close(); a.run(); return; }
       luDsSel = luDsSel === i ? null : i; paint(); });
@@ -31396,11 +31485,11 @@ function homeBind(el){
   const nm = el.querySelector('#homeName'); if(nm && P) nm.onchange = () => { P.name = nm.value.trim().slice(0, 16) || P.name; saveCareer(); renderHQ(); };
   el.querySelectorAll('[data-hmode]').forEach(b => b.onclick = () => { P.mode = b.dataset.hmode; saveCareer(); renderHQ(); });
   { const s1 = el.querySelector('#homeNat'); if(s1 && P) s1.onchange = () => { P.nat = s1.value; saveCareer(); renderHQ(); }; }
-  { const s2 = el.querySelector('#homeNat2'); if(s2 && H) s2.onchange = () => { H.nat = s2.value; saveCareer(); renderHQ(H.nat ? `ホームGPの開催国を${natName(H.nat)}にしました。${H.stage === 'open' ? '同じ国のGPと重ならないのは、来季のカレンダーからです。' : ''}` : 'ホームGPの開催国の指定をやめました。'); }; }
+  { const s2 = el.querySelector('#homeNat2'); if(s2 && H) s2.onchange = () => { H.nat = s2.value; saveCareer(); renderHQ(); }; }
   el.querySelectorAll('[data-htype]').forEach(b => b.onclick = () => { P.type = b.dataset.htype; saveCareer(); renderHQ(); });
   el.querySelectorAll('[data-hseat]').forEach(b => b.onclick = () => { P.seat = +b.dataset.hseat; saveCareer(); renderHQ(); });
   el.querySelectorAll('[data-hround]').forEach(b => b.onclick = () => { P.round = +b.dataset.hround; saveCareer(); renderHQ(); });
-  el.querySelectorAll('[data-hround2]').forEach(b => b.onclick = () => { H.round = +b.dataset.hround2; saveCareer(); renderHQ(H.stage === 'open' ? `ホームGPの開催を、来季から第${H.round + 1}戦にします。` : ''); });
+  el.querySelectorAll('[data-hround2]').forEach(b => b.onclick = () => { H.round = +b.dataset.hround2; saveCareer(); renderHQ(); });
   el.querySelectorAll('[data-hedit]').forEach(b => b.onclick = () => homeEdOpen(b.dataset.hedit));
   el.querySelectorAll('[data-hbuild]').forEach(b => b.onclick = homeBuild);
   { const R = career.homeReno;
@@ -31434,14 +31523,13 @@ function homeRenoDecide(){
   career.money = r1(career.money - cost);
   H.renoNext = { name: R.name.trim(), nat: R.nat || '', seat: R.seat, mode: R.mode, type, course, judge, paid: cost };
   delete career.homeReno;
-  hqToast('ok', '改修を決めました', `今季の終わりに工事をして、来季から「${H.renoNext.name}」で開催します（${money(cost)}）。`);
-  saveCareer(); renderHQ(`ホームサーキットの改修を決めました（${money(cost)}）。今季の終わりに工事をして、来季から新しいサーキットで開催します。`);
+  saveCareer(); renderHQ();
 }
 function homeRenoCancel(){
   const H = career.home; if(!H || !H.renoNext) return;
   if(!confirmTwice('homerenox')) return;
   const v = H.renoNext.paid || 0; career.money = r1(career.money + v); delete H.renoNext;
-  saveCareer(); renderHQ(`ホームサーキットの改修を取り消しました（${money(v)} を戻しました）。`);
+  saveCareer(); renderHQ();
 }
 function homeRenoHtml(ico){
   const H = career.home, R = career.homeReno, cost = homeRenoCost(R), poor = cost != null && career.money < cost, on = armed.key === 'homereno', can = cost != null && !poor && R.name.trim();
@@ -31471,7 +31559,7 @@ function homeBuild(){
   career.money = r1(career.money - cost);
   career.home = { stage: 'build', name: P.name.trim(), nat: P.nat || '', mode: P.mode, type, seat: P.seat, round: P.round, course, judge: P.mode === 'self' ? P.judge : null, paid: cost, since: career.season, races: 0, best: 99, wins: 0 };
   delete career.homePlan;
-  saveCareer(); renderHQ(`ホームサーキット「${career.home.name}」の建設を始めました（${money(cost)}）。今季の終わりに完成し、来季の第${P.round + 1}戦から開催します。`);
+  saveCareer(); renderHQ();
 }
 /* ---------- コース作成の画面でホームGPのコースを作る ---------- */
 function homeEdOpen(kind){
@@ -31635,7 +31723,7 @@ function homeEdDecide(){
     msg = `コースを決めました。判定は「${COURSE_TYPES[j.type].name}」です。`;
   }
   homeEd = null; homeEdHtml = ''; bgDirty = true; dirty = true; document.body.classList.remove('homeEd', 'heFull'); heSetSheet(false); $('#homeEdBox').hidden = true;
-  saveCareer(); hqTab = 'fac'; showHQ(); renderHQ(msg);
+  saveCareer(); hqTab = 'fac'; showHQ(); renderHQ();
 }
 /* 施設タブのPUワークスのカード（レベルは1だけ）。建てると来季からワークス（自社製PU）になる。中身はマシン開発タブの「自社PUを始める」と同じ */
 function puFacCard(me){
@@ -31787,11 +31875,8 @@ function renderHQ(msg){
   try{ armDecorate($('#hq')); }catch(e){ quiet(e); }
   if(act) hqResultToast(String(msg));
   else if(msg) hqMsgToast(msg);
-  else if(armDone && performance.now() - armDone.at < 1500 && hqToastAt < armDone.at){   // 確定したのに結果の文がない操作：資金の動きだけでも知らせる
-    const d = r1(career.money - armDone.m0);
-    hqToast('ok', '確定しました', d ? `資金 ${money(armDone.m0)} → ${money(career.money)}（${d > 0 ? '+' : '−'}${money(Math.abs(d))}）` : '変更を反映しました。');
-  }
-  if(armDone && performance.now() - armDone.at >= 1500) armDone = null;
+  /* 黒いお知らせ（hqToast）の決まり（2027-01-02）：自分で選んだとおりになっただけで、画面を見れば分かることは出さない（契約・代役・入れ替え・施設・お金の出し入れなど）。
+     出すのは、操作できなかった理由、やってみないと分からない結果、選んだこと以外に起きた変化だけ */
   try{ pcInline(); }catch(e){ quiet(e); }
   try{ ivToastShow(); }catch(e){ quiet(e); }
   return r;
@@ -32307,6 +32392,73 @@ function offBarHtml(i, n, lab){
     ${n ? `<button type="button" class="ofLeft" data-oftodojump="1"><b class="num">${n}</b>件<small>残り</small></button>` : '<span class="ofLeft ok">✓<small>決めることなし</small></span>'}
     <button type="button" class="b go ofNx" data-ofnext="1" ${n ? 'disabled' : ''}>${lab}</button></div></div>`;
 }
+/* ---------- 体制の画面の「決めること」（2027-01-02） ----------
+   ・1人（1件）を1行にまとめる。引退と契約満了が重なっても1件。文は「いま何が起きているか」
+   ・「決める」：契約だけなら選手・設計責任者のシート、申し出とPUは ofShHtml のシート（いつものカードをそのまま中に出す）
+   ・決めた行は消さずに「✓ 結果」で残す（ofSeen は保存しない。開き直すと、残っている分だけになる） */
+let ofSeen = null, ofShKey = '', ofShOld = '';
+const ofTeamOn = () => { const F = career && career.offFlow; return !!(F && !F.peek && offFlowOn() && OFF_STEPS[F.step] && OFF_STEPS[F.step].k === 'team' && !(typeof mkPick !== 'undefined' && mkPick)); };
+function ofPend(){                                                  // まだ決めていない相手 { key, ret：引退の申し出, off：獲得の申し出, con：契約満了 }
+  const me = myTeam(), S = sisTeam(), L = [], exp = c => { const d = career.drivers[c]; return !!(d && d.con && d.con.yrs <= 0); };
+  pendingContracts();                                               // 無効になった申し出を片付ける
+  const add = (c, slot, sis) => { const A = (sis ? sisAsks() : retireAsks()).find(a => a.code === c), o = (sis ? sisOffersV() : career.offers || []).find(x => x.code === c), con = sis ? sisExpired().includes(c) : exp(c);
+    if(A || o || con) L.push({ key: 'c:' + c, code: c, slot, sis, seat: luWhere(c), ret: !!A, failed: !!(A && A.failed), off: o ? o.team : '', con }); };
+  me.drivers.forEach((c, i) => add(c, i, false)); resList(me).forEach(c => add(c, -1, false));
+  { const d = dsOf(me), o = dsOfferValid(); if(d && (o || (d.con && d.con.yrs <= 0))) L.push({ key: 'ds', ds: d.id, off: o ? career.dsOffer.team : '', con: !!(d.con && d.con.yrs <= 0) }); }
+  if(career.pu && career.pu.choose && !puWorks(me)) L.push({ key: 'pu', pu: career.pu.sup[career.team] || '' });
+  if(S) S.drivers.forEach((c, i) => add(c, i, true));
+  return L;
+}
+function ofRows(){                                                  // 表示する行（決めた行も、決める前と同じ場所に残す）
+  const L = ofPend();
+  if(!ofSeen || ofSeen.c !== career || ofSeen.s !== career.season) ofSeen = { c: career, s: career.season, L: [] };
+  L.forEach(x => { const q = ofSeen.L.find(y => y.key === x.key && y.ds === x.ds); if(q) Object.assign(q, x, { wasRet: q.wasRet || x.ret, wasCon: q.wasCon || x.con, done: false }); else ofSeen.L.push({ ...x, wasRet: x.ret, wasCon: x.con }); });
+  ofSeen.L.forEach(q => { q.done = !L.some(x => x.key === q.key && x.ds === q.ds); });
+  return ofSeen.L;
+}
+function ofDoneTxt(q){                                              // 決めた結果（いまの状態から書く）
+  const me = myTeam(), S = sisTeam();
+  if(q.key === 'pu'){ const t = teamOf(career.pu.sup[career.team]); return puWorks(me) ? '自社製にしました' : t ? `${esc(t.name)}製に決めました` : '決めました'; }
+  const conTx = y => `${y}年契約で残ります`;
+  if(q.key === 'ds'){ const d = dsOf(me); return d && d.id === q.ds ? (q.wasCon && d.con ? conTx(d.con.yrs) : 'チームに残ります') : d ? `後任は${esc(String(d.name).split('・').pop())}` : 'チームを離れました'; }
+  const c = q.code, d = career.drivers[c], T = q.sis ? S : me, here = luWhere(c);
+  if(here){ const y = d && d.con ? d.con.yrs : 0; return q.wasCon && y > 0 ? conTx(y) : q.wasRet ? 'もう1シーズン走ります' : 'チームに残ります'; }
+  const nx = T && q.slot >= 0 ? T.drivers[q.slot] : '', a = d && d.retired ? '引退しました' : 'チームを離れました';
+  return nx && nx !== c ? `${a}。後任は${esc(nx)}` : a;
+}
+function ofListHtml(){
+  const R = ofRows(), n = R.filter(x => !x.done).length, me = myTeam(), S = sisTeam();
+  if(!R.length) return '<div class="sec ofL" id="ofTodo"><div class="ofLH"><b>決めること</b><span class="ok">✓ ありません</span></div><p class="ofLP">このまま次へ進めます。</p></div>';
+  const row = q => { let f = '', nm = '', sub = '', tx = '';
+    if(q.key === 'pu'){ const t = teamOf(q.done ? career.pu.sup[career.team] : q.pu); f = t ? teamLogo(t, 32) : ''; nm = 'パワーユニット'; sub = t && !q.done ? `いまは${esc(t.name)}製` : '来季の供給元'; tx = '来季の供給元を選びます'; }
+    else if(q.key === 'ds'){ const d = (career.ds || {})[q.ds]; if(!d) return ''; f = dsFace(d, 42, teamSuit(me)); nm = `${esc(String(d.name).split('・').pop())}<i>${gradeTag(d.lv, true)}</i>`; sub = '設計責任者'; }
+    else { const d = career.drivers[q.code]; if(!d) return ''; f = driverFace(q.code, teamSuit(q.sis && S ? S : me), 42); nm = `${q.code}<i>${gradeTag(ovr(d), true)}</i>`; sub = `${LU_SEAT[q.seat] || ''}・${ageNow(d)}歳`; }
+    const con = career.drivers[q.code] && career.drivers[q.code].leave ? '契約の更新を断られました' : '契約が切れました';
+    if(q.done) tx = '✓ ' + ofDoneTxt(q);
+    else if(q.ret) tx = q.failed ? '引退が決まりました' : '引退を申し出ています';
+    else if(q.off){ const t = teamOf(q.off); tx = `${t ? esc(t.name) : 'ライバル'}が引き抜きを希望`; }
+    else if(q.con) tx = con;
+    return `<div class="ofR noTL${q.done ? ' ok' : ''}"><span class="ofRf">${f}</span><span class="ofRx"><b>${nm}</b><small>${sub}</small><em>${tx}</em></span>${q.done ? '' : `<button type="button" class="b go" data-ofrow="${esc(q.key)}" aria-label="${q.code || (q.key === 'pu' ? 'パワーユニット' : '設計責任者')}について決める">${q.failed ? '後任を選ぶ' : '決める'}</button>`}</div>`; };
+  const auto = R.some(q => !q.done && q.code && !q.sis && q.con && !q.ret && !(career.drivers[q.code] || {}).leave);
+  return `<div class="sec ofL" id="ofTodo"><div class="ofLH"><b>決めること</b>${n ? `<span>残り${n}件</span>` : '<span class="ok">✓ すべて決めました</span>'}</div><p class="ofLP">${n ? 'すべて決めると、次へ進めます。' : 'このまま次へ進めます。'}</p>${R.map(row).join('')}
+    ${auto ? '<button type="button" class="ofLA" data-ofauto="team">ドライバーの契約更新はおまかせにする</button>' : ''}</div>`;
+}
+function ofRowGo(key){
+  const q = ofRows().find(x => x.key === key && !x.done); if(!q) return;
+  if(key === 'pu' || q.ret || q.off){ ofShKey = key; renderHQ(); return; }
+  if(key === 'ds') luDsOpen(); else luOpen(q.code, true);
+}
+function ofShHtml(P){                                               // 申し出・PUを決めるシート。ボタンは本部のカードと同じものなので、#hq の中に置く（直下：固定表示がずれないように）
+  const q = ofShKey ? ofRows().find(x => x.key === ofShKey && !x.done) : null;
+  if(!q || !(q.key === 'pu' || q.ret || q.off)){ ofShKey = ofShOld = ''; return ''; }
+  let body = '', ttl = '';
+  if(q.key === 'pu'){ ttl = '来季のパワーユニット（PU）を選ぶ'; body = puChoiceHtml(); }
+  else { const t = document.createElement('template'); t.innerHTML = P.poach || ''; const E = [...t.content.querySelectorAll(`[data-pocard="${q.code || 'ds'}"]`)]; body = E.map(e => e.outerHTML).join('');
+    const nm = q.code || String(((career.ds || {})[q.ds] || {}).name || '').split('・').pop(); ttl = q.ret ? `${esc(nm)}の引退の申し出` : `${esc(nm)}への引き抜きの申し出`; }
+  if(!body){ ofShKey = ofShOld = ''; return ''; }
+  const still = ofShOld === q.key; ofShOld = q.key;
+  return `<div class="modal show ciModal lsM ofSh${still ? ' ciStill' : ''}" id="ofSh" role="dialog" aria-modal="true" aria-label="${ttl}"><div class="ciSheet"><div class="ciHead"><div style="min-width:0;flex:1"><div class="ciT"><b>${ttl}</b></div></div><button type="button" class="ciX" data-ofshx="1" aria-label="閉じる">×</button></div><div class="ciBody">${body}</div></div></div>`;
+}
 function offFlowHtml(P){
   const F = career.offFlow, i = clamp(F.step, 0, OFF_STEPS.length - 1), S = OFF_STEPS[i], todo = offStepTodo(S.k), prev = OFF_STEPS[i - 1];
   const bar = offHeadHtml(i, true);
@@ -32320,11 +32472,13 @@ function offFlowHtml(P){
     if(!subs.some(x => x[0] === offSub)) offSub = 'mkt';
     const cur = subs.find(x => x[0] === offSub);
     // 2026-12：シーズン中と同じラインアップ表で決める（市場の選手は表の「入れ替え」から選ぶ）
-    body = `${P.poach || ''}${bidCardHtml()}${luBoardHtml(false)}${P.conCard ? `<div id="ofOther"><h3 class="ofH3">そのほかの手続き</h3>${P.conCard}</div>` : ''}`;   // 2026-12：「移籍市場で詳しく探す」ボタンは廃止
+    // 2027-01-02：初めての人にも分かるように作り直し。①決めること（1件1行）→②ラインアップ→③ほしい選手（任意）。申し出・PUのカードは「決める」の先（ofShHtml）へ
+    body = `${ofListHtml()}${luBoardHtml(false, true)}${bidCardHtml(true)}`;
   }
   else if(S.k === 'fac') body = P.fac;
   else if(S.k === 'camp') body = P.camp || '<p class="note">合宿に送れる選手がいません。</p>';
-  return `<div class="ofWrap">${bar}${offTodoHtml(S.k)}<div class="ofBody">${body}</div></div>${offBarHtml(i, todo.length)}`;   // バーは #hq の直下に置く（タブ切り替えの動きで、固定表示がずれないように）
+  const team = S.k === 'team'; if(!team) ofShKey = '';
+  return `<div class="ofWrap">${bar}${team ? '' : offTodoHtml(S.k)}<div class="ofBody">${body}</div></div>${offBarHtml(i, team ? ofRows().filter(x => !x.done).length : todo.length)}${team ? ofShHtml(P) : ''}`;   // バーは #hq の直下に置く（タブ切り替えの動きで、固定表示がずれないように）
 }
 // AIチームの契約満了・移籍（オフシーズンの流れで、自チームの体制が決まったあとに1回だけ）
 function offAiRun(){
@@ -32337,6 +32491,8 @@ function offAiRun(){
   saveCareer();
 }
 function offFlowWire(el){
+  el.querySelectorAll('[data-ofrow]').forEach(b => b.onclick = () => ofRowGo(b.dataset.ofrow));
+  { const m = el.querySelector('#ofSh'), x = () => { ofShKey = ''; if(dsOffUI.open) dsOffUI = { open: false, pick: null }; renderHQ(); }; if(m){ setTeamColor(m); m.onclick = ev => { if(ev.target === m) x(); }; m.querySelector('[data-ofshx]').onclick = x; } }
   el.querySelectorAll('[data-ofnext]').forEach(b => b.onclick = () => {
     const F = career.offFlow; if(!F) return; const S = OFF_STEPS[F.step];
     if(offStepTodo(S.k).length) return;
@@ -33068,7 +33224,7 @@ function hqReserveHtml(me, inProgress){
         ${rOpen ? `<p class="abDesc">${rabChip(d.rab)}${esc(RABIL[d.rab].d)}${resSulking(me, r) ? '（いまは要求を断られて、やる気が下がっています）' : ''}</p>` : ''}
         <div class="dcActs">
           <div class="resActs"><span class="tl">次戦だけ代わりに走らせる</span>${me.drivers.map(c => `<button type="button" class="b sm ${subFor === c ? 'go' : ''}" data-subfor="${c}" data-subres="${r}" ${d.inj || inProgress ? 'disabled' : ''}>${subFor === c ? `${c}の代わりに起用中` : `${c}の代わりに`}</button>`).join('')}${subFor ? '<button type="button" class="b sm ghost" data-subfor="">取り消し</button>' : ''}${d.inj ? `<small class="muted resWhy">負傷中のため走れません（あと${d.inj}戦）</small>` : inProgress ? '<small class="muted resWhy">レースの途中は変更できません</small>' : ''}</div>
-          <div class="resActs"><span class="tl">正ドライバーに昇格（ずっと・契約金なし。外れた選手はリザーブへ）</span>${me.drivers.map((c, slot) => { const on = armed.key === 'promo' + r + slot; const dl = demoteLove(career.drivers[c]); return `<button type="button" class="b sm ${on ? 'go' : ''}" data-promo="${slot}" data-prcode="${r}" ${inProgress || !canPromote(me, r) ? 'disabled' : ''} title="${c}はリザーブに回ります（契約はそのまま・チーム愛 −${dl}）">${on ? 'もう一度押して確定' : `${c}と入れ替え（チーム愛 −${dl}）`}</button>`; }).join('')}${canPromote(me, r) ? '' : '<span class="muted resWhy">加入から2戦たつと昇格できます</span>'}</div>
+          <div class="resActs"><span class="tl">正ドライバーに昇格（ずっと・契約金なし。外れた選手はリザーブへ）</span>${me.drivers.map((c, slot) => { const on = armed.key === 'promo' + r + slot; const dl = demoteLove(career.drivers[c]); return `<button type="button" class="b sm ${on ? 'go' : ''}" data-promo="${slot}" data-prcode="${r}" ${inProgress ? 'disabled' : ''} title="${c}はリザーブに回ります（契約はそのまま・チーム愛 −${dl}）">${on ? 'もう一度押して確定' : `${c}と入れ替え（チーム愛 −${dl}）`}</button>`; }).join('')}</div>
           <div class="resActs resRel"><span class="tl">契約を終える</span><button type="button" class="b sm ghost ${armed.key === 'relres' + r ? 'go' : ''}" data-relres="${r}" ${inProgress ? 'disabled' : ''}>${armed.key === 'relres' + r ? 'もう一度押して放出' : '放出する（移籍市場へ）'}</button></div>
         </div>
       </div>`;
@@ -33112,6 +33268,7 @@ function hqAcademyHtml(me, inProgress){
         <div class="dcAbs">${(d.ab || []).length ? d.ab.map(id => abChip(id)).join('') : '<span class="muted" style="font-size:11.5px">特殊能力なし</span>'}</div>
         <div class="dcActs"><div class="resActs">
           <button type="button" class="b sm ${onP ? 'go' : ''}" data-acadpr="${c}" ${resFull || inProgress ? 'disabled' : ''}>${onP ? 'もう一度押して確定' : `リザーブに昇格（年俸 ${money(pr(r1(Math.max(0.2, d.sal*ACAD_SAL_K))))}/戦）`}</button>
+          <button type="button" class="b sm" data-acadseat="${c}" ${inProgress ? 'disabled' : ''}>正ドライバーに昇格</button>
           <button type="button" class="b sm ghost ${onR ? 'go' : ''}" data-acadrel="${c}" ${inProgress ? 'disabled' : ''}>${onR ? 'もう一度押して確定' : '放出'}</button>
         </div>${resFull ? `<small class="muted">リザーブが${MAX_RES}人います。上のラインアップ表で選手を押すと、リザーブを1人放出して昇格させる近道があります</small>` : inProgress ? '<small class="muted">レースの途中は昇格・放出できません</small>' : ''}</div>
       </div>`; };
@@ -33627,6 +33784,7 @@ function hqBindMarket(el){
   el.querySelectorAll('[data-relres]').forEach(b => b.onclick = () => releaseReserve(b.dataset.relres));
   el.querySelectorAll('[data-acadjoin]').forEach(b => b.onclick = () => acadJoin(b.dataset.acadjoin));
   el.querySelectorAll('[data-acadcancel]').forEach(b => b.onclick = () => acadCancelBuild());
+  el.querySelectorAll('[data-acadseat]').forEach(b => b.onclick = () => luOpen(b.dataset.acadseat));
   el.querySelectorAll('[data-acadpr]').forEach(b => b.onclick = () => acadPromote(b.dataset.acadpr));
   el.querySelectorAll('[data-acadrel]').forEach(b => b.onclick = () => acadRelease(b.dataset.acadrel));
   el.querySelectorAll('[data-rdem]').forEach(b => b.onclick = () => answerResDemand(b.dataset.rdem === '1'));
@@ -38038,7 +38196,7 @@ function profPanel(key){
           ${d.st && d.age != null ? `<div class="prGt"><span class="prGtL">成長タイプ</span>${(S => `<span class="gtWrap" data-gttip="${esc(d.retired ? `成長タイプ：${S.t.n}。${S.t.d}。` : gtTip(d))}" role="button" tabindex="0" aria-label="成長の見方を表示"><b>${S.t.n}</b>${S.sure ? '' : '<small>推定</small>'}${d.retired ? '' : (P => `<span class="gtPh ${P.c}">${P.n}</span>`)(gtPhase(d, S.t))}<i aria-hidden="true">?</i></span>`)(gtShown(d))}</div>` : ''}
           <div class="dst3${known ? '' : ' est'}">${statCells(d, { known })}</div>
           <div class="prAbs">${d.ab.map(x => `<p class="abDesc">${abChip(x, false)}<span>${esc(ABIL[x].d)}</span></p>`).join('')}${d.rab ? `<p class="abDesc">${rabChip(d.rab)}<span>${esc(RABIL[d.rab].d)}（リザーブ時に効く）</span></p>` : ''}${d.ab.length || d.rab ? '' : '<p class="muted">特殊能力なし</p>'}</div>
-          ${d.st && !d.retired ? `${gp2Fresh(d) ? '' : gp2Hist(d)}${gpeFresh(d) ? '' : gpeHist(d)}${t || exTeamOf(d) ? '' : exHist(d)}` : ''}${known || !d.st ? '' : '<p class="muted prEst">能力はランクで表示しています。</p>'}</div>
+          ${d.st && !d.retired ? `${gp2Fresh(d) ? '' : gp2Hist(d)}${gpeFresh(d) ? '' : gpeHist(d)}${exTeamOf(d) ? '' : exHist(d)}` : ''}${known || !d.st ? '' : '<p class="muted prEst">能力はランクで表示しています。</p>'}</div>
         ${kidBox(id)}${stBox}<div class="prBox"><h4>戦績<span class="muted">今季 ${career.dpts[id] || 0}pts${pos ? `・${pos}位` : ''}</span></h4>${nums(s, [['DOTD', s.dotd || 0], ['リタイア', s.dnf]])}
           ${seasons.length ? `<div class="wrapx"><table class="stand"><tr><th>シーズン</th><th>チーム</th><th class="n">ポイント</th><th class="n">順位</th><th class="n">優勝</th></tr>${seasons.map(([sn, x]) => { const T = teamAt(x.team, +sn); return `<tr><td>${SY(sn)}</td><td>${T ? teamLogo(T, 14) + esc(T.name) : '—'}</td><td class="n">${x.pts}</td><td class="n">${x.pos ? x.pos + '位' : '<span class="muted">途中</span>'}</td><td class="n">${x.wins || 0}</td></tr>`; }).join('')}</table></div>` : '<p class="note">まだレースの記録がありません。</p>'}</div>
         <div class="prBox prWide"><h4>OVRの推移<span class="muted">横軸は年齢</span></h4>${ovrChartHtml(d, known)}</div>
@@ -38365,6 +38523,12 @@ function hallHtml(){
     ${H.length ? tools : ''}${rooms}${liveB}
   </div>`;
 }
+// 所属したチームの一覧：古い順（2027-01-02）。同じチームに戻ったときは、在籍した時期ごとに1行ずつ分ける
+function hallStints(I){
+  const L = [];
+  I.ys.forEach(sn => { const id = (I.s.seasons[sn] || {}).team; if(!id) return; const q = L[L.length - 1]; if(q && q.id === id && (sn === q.last + 1)){ q.last = sn; q.n++; } else L.push({ id, first: sn, last: sn, n: 1 }); });
+  return L;
+}
 // 展示を開く：大きなプレート・シーズンごとの順位・持っている歴代記録
 function hallOpen(code){
   const h = hallOf(code), I = hallInfo(code), d = I.d; if(!d) return;
@@ -38393,7 +38557,7 @@ function hallOpen(code){
       <div class="chartHead">ドライバーズ順位の歩み</div>
       <div class="rmBars hallBars">${bars}</div>
       <div class="chartHead">所属したチーム</div>
-      <div class="hallTeams">${I.teams.map(x => { const t = teamAt(x.id, x.last); return t ? `<span>${teamLogo(t, 16)}${esc(t.name)}<small>${x.first === x.last ? SY(x.first) : `${SY(x.first)}〜${SY(x.last)}`}・${x.n}年</small></span>` : ''; }).join('')}</div>
+      <div class="hallTeams">${hallStints(I).map(x => { const t = teamAt(x.id, x.last); return t ? `<span>${teamLogo(t, 16)}${esc(t.name)}<small>${x.first === x.last ? SY(x.first) : `${SY(x.first)}〜${SY(x.last)}`}・${x.n}年</small></span>` : ''; }).join('')}</div>
       ${kidBox(code) ? `<div class="hallKid">${kidBox(code)}</div>` : ''}
       ${recs.length ? `<div class="chartHead">持っている歴代記録</div><div class="hallRecs">${recs.join('')}</div>` : ''}
       <button type="button" class="b sm" data-hprof="${code}" style="margin-top:10px">通算の戦績を見る</button>
@@ -38677,11 +38841,11 @@ const bidPromTxt = d => d && d.prom && d.prom.s === career.season && d.prom.role
 const bidFit = (deal, seat) => deal.role === 'res' || (deal.role === 'ace' ? seat === 'ファースト' : seat === 'ファースト' || seat === 'セカンド');
 // 争奪戦のカード（オフシーズンの「体制」と移籍市場の上）
 const bidTags = (c, d) => { const L = mkTagList(c, d); return L.length ? `<div class="bidTg">${L.join('')}</div>` : ''; };   // 移籍市場と同じタグ（GP-2王者・元◯◯など）
-function bidCardHtml(){
+function bidCardHtml(flow){
   const L = offFlowOn() && career.bids && career.bids.s === career.season ? career.bids.list.filter(x => career.drivers[x.c]) : []; if(!L.length) return '';
   const sc = myFac('scout') >= 4;
-  return `<div class="sec bidSec"><h2>争奪戦<span class="kick">${L.filter(x => bidLive(x.c)).length ? '条件を出せるのは1人1回' : '決着'}</span></h2>${L.map(x => { const d = career.drivers[x.c], live = bidLive(x.c), dl = bidDeal(x.c), t = !live && x.res && x.res !== 'mine' ? teamOf(x.res) : x.res === 'mine' ? myTeam() : null;
-    return `<div class="bidR${live ? '' : ' end'}">${driverFace(x.c, t ? teamSuit(t) : FACE_FA_SUIT, 44)}<div class="bidN"><b>${natFlag(x.c, 12)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)}</small>${bidTags(x.c, d)}${live && !dl ? `<span class="bidLg">${x.riv.map(q => teamOf(q.t)).filter(Boolean).map(q => teamLogo(q, 18)).join('')}<small>が獲得に名乗り</small></span>` : dl ? '<small class="bidOk">合意しました。入れる場所を選んでください</small>' : ''}</div><div class="bidA">${live ? `<button type="button" class="b sm go" data-bid="${x.c}">${dl ? '場所を選ぶ' : '条件を出す'}</button>` : `<span class="bidE">${t ? teamLogo(t, 20) + `<small>${x.res === 'mine' ? '獲得' : esc(tShort(t)) + 'へ'}</small>` : ''}</span>`}<button type="button" class="b sm ghost" data-prof="d:${x.c}" aria-label="${esc(d.name)}の戦績を見る">戦績</button></div></div>`; }).join('')}
+  return `<div class="sec bidSec${flow ? ' bidOpt' : ''}">${flow ? `<div class="ofLH"><b>ほしい選手がいれば</b><i>決めなくても進めます</i></div><p class="ofLP">ほかのチームと争って獲得する選手です（争奪戦）。条件を出せるのは1人1回です。</p>` : `<h2>争奪戦<span class="kick">${L.filter(x => bidLive(x.c)).length ? '条件を出せるのは1人1回' : '決着'}</span></h2>`}${L.map(x => { const d = career.drivers[x.c], live = bidLive(x.c), dl = bidDeal(x.c), t = !live && x.res && x.res !== 'mine' ? teamOf(x.res) : x.res === 'mine' ? myTeam() : null;
+    return `<div class="bidR${live ? '' : ' end'}">${driverFace(x.c, t ? teamSuit(t) : FACE_FA_SUIT, 44)}<div class="bidN"><b>${natFlag(x.c, 12)}${esc(d.name)}</b><small>${ageNow(d)}歳 ・ OVR ${gradeQ(ovr(d), sc)}</small>${bidTags(x.c, d)}${live && !dl ? `<span class="bidLg">${x.riv.map(q => teamOf(q.t)).filter(Boolean).map(q => teamLogo(q, 18)).join('')}<small>が獲得に名乗り</small></span>` : dl ? '<small class="bidOk">合意しました。入れる場所を選んでください</small>' : ''}</div><div class="bidA">${live ? `<button type="button" class="b sm${flow && !dl ? '' : ' go'}" data-bid="${x.c}">${dl ? '場所を選ぶ' : '条件を出す'}</button>` : `<span class="bidE">${t ? teamLogo(t, 20) + `<small>${x.res === 'mine' ? '獲得' : esc(tShort(t)) + 'へ'}</small>` : ''}</span>`}<button type="button" class="b sm ghost" data-prof="d:${x.c}" aria-label="${esc(d.name)}の戦績を見る">戦績</button></div></div>`; }).join('')}
     ${L.some(x => bidLive(x.c)) ? '<p class="note" style="margin:8px 0 0">オフシーズンの手続きを終えるまでに決めないと、ほかのチームと契約します。</p>' : ''}</div>`;
 }
 // 条件を出すシート
@@ -39735,7 +39899,7 @@ function makeRealPoints(type){
   return { pts: cands[0].pts, startPos: cands[0].startPos, type, score: cands[0].score, tried: cands.length };
 }
 /* アップデート情報：本部の画面のいちばん下にボタンを置き、押すと更新内容の一覧を出す */
-const APP_VER = '1.22.0';
+const APP_VER = '1.23.0';
 /* 自動更新（2026-11）：ホーム画面に追加したアプリ（iPhoneのホーム画面のWebアプリ）は、前に読んだページを使い続けることがある。
    開いたとき・アプリに戻ってきたときに、サーバーの最新の index.html を（キャッシュを使わずに）取りに行き、
    バージョンかビルド番号が違えば読み込み直す。レースの途中なら、読み込み直さずに知らせるだけ（ボタンで更新） */
@@ -39775,6 +39939,30 @@ if(/github\.io$/.test(location.hostname) || (window.matchMedia && matchMedia('(d
   setInterval(() => { if(updFound && updSafe()){ try{ if(career) saveCareer(); }catch(e){ quiet(e); } updGo(); } }, 5000);
 }
 const UPD_LOG = [
+  { v: '1.23.0', items: [
+    ['ドライバー・移籍', [
+      'アカデミー生を、リザーブを経ずに正ドライバーへ昇格できるように。リザーブも、2戦待たずに昇格できる',
+      'リザーブから外れたドライバーに「元◯◯リザーブ」のタグを表示',
+      '殿堂の所属チームを、在籍した順に表示',
+      'ドライバーの髪型、もみあげ、ひげを、顔の輪郭に合うように'
+    ]],
+    ['オフシーズン', [
+      '「体制」の画面を作り直し、決めることが順番に分かるように',
+      'リザーブの契約更改で、放出のボタンを1つに'
+    ]],
+    ['姉妹チーム', [
+      '姉妹チームから、ドライバーの獲得の申し出が来ないように',
+      '接触の口論、インタビュー、スポンサーやオーナーの目標で、姉妹チームがライバルにならないように'
+    ]],
+    ['マシン・レース', [
+      'マシンのラインを、左右対称のデザインに',
+      '横から見たマシンに、Tカメラを追加（黒がファースト、黄色がセカンド）',
+      'オーバーランしたマシンが、白煙を出したあと加速して見えないように'
+    ]],
+    ['見やすさ・使いやすさ', [
+      '怪我の代役を決めたときなど、確認だけの黒い通知をなくした'
+    ]]
+  ] },
   { v: '1.22.0', items: [
     ['ニュース・演出', [
       'ニュースの写真に、横から見たマシンを追加。走行、バトル、優勝のチェッカーは、上からの写真と両方が出る',
@@ -41185,7 +41373,7 @@ function nfSideCar(t, no, x, y, k, run){
   const L = myLivery(t), [a, b] = teamSuit(t), W = career.last && career.last.wc, co = W && t.id in W ? W[t.id] : wingCoOf(t);
   // 走っているときは、ホイールの模様が回って流れる
   const spin = x => `<g transform="translate(${x} -36.5)"><circle r="29.5" fill="none" stroke="#ffc400" stroke-width="2.6" opacity=".45"/><circle r="22" fill="#2b2e35" opacity=".62"/><circle r="15" fill="none" stroke="#9aa0aa" stroke-width="5" opacity=".22"/><circle r="5" fill="#b9bdc6"/></g>`;
-  return `<g transform="translate(${x} ${y}) scale(${k})">${carSide(a, L.color2 || b, L.liv, { team: t, no: no || '', co, name: wingTeamName(t), drv: true })}${run ? spin(82) + spin(388) : ''}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${k})">${carSide(a, L.color2 || b, L.liv, { team: t, no: no || '', co, name: wingTeamName(t), drv: true, tcam: t.drivers[1] && no && no === carNo(t.drivers[1]) ? 'y' : 'k' })}${run ? spin(82) + spin(388) : ''}</g>`;
 }
 function nfSideBg(id, D, r, pl, wet, still, hz){
   const N = pl.night, sand = !!(pl.th.desert || pl.th.yas), l0 = still ? 4 : 34, l1 = still ? 7 : 130, lg = (k, c) => D.push(`<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1">${c.map(([o, q, a]) => `<stop offset="${o}" stop-color="${q}"${a == null ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`);
